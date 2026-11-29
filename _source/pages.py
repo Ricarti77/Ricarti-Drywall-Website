@@ -6,6 +6,7 @@ from articles import ARTICLES
 import portfolio
 import builders_page
 import homeowners_page
+import hero_variants
 import service_pages
 
 OUT = build.OUT
@@ -166,6 +167,22 @@ FAQ = [
 def faq_html():
     return ''.join('<details%s><summary>%s<span class="rd-plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (' open' if i == 0 else '', q, a) for i, (q, a) in enumerate(FAQ))
 
+BASE_HERO = '''<section class="rd-hero" aria-label="Introduction">
+%(hero)s
+<div class="rd-hero-shade" aria-hidden="true"></div>
+<div class="rd-hero-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="rd-hero-in">
+<div class="rd-hero-txt">
+<p class="rd-eyebrow">Drywall · Insulation · Architectural Finishing</p>
+<h1><span class="rd-display">Perfection <em>Starts Here!</em></span><span class="rd-sub">Premium Drywall, Insulation &amp; Architectural Finishing.</span></h1>
+</div>
+<div class="rd-hero-bar">
+<p class="rd-hero-facts"><span><b>Est. 2009</b> · family-owned</span><span><b>Level 4</b> standard · Level 5 on request</span><span>GTA · Hamilton · Kitchener–Cambridge · Muskoka</span></p>
+<p class="rd-hero-cta"><a class="rd-btn rd-btn-l" href="/estimate">Request an Estimate</a><a class="rd-btn-o rd-btn-ol" href="/estimate?type=builder">Builders — Send Your Drawings</a></p>
+</div>
+</div>
+</section>'''
+
 def home():
     svc_ids = [x['id'] for x in chrome._json_nav['services']]
     expertise = ''.join(
@@ -182,21 +199,7 @@ def home():
             '</picture>')
     body = '''
 <main id="main">
-<section class="rd-hero" aria-label="Introduction">
-%(hero)s
-<div class="rd-hero-shade" aria-hidden="true"></div>
-<div class="rd-hero-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="rd-hero-in">
-<div class="rd-hero-txt">
-<p class="rd-eyebrow">Drywall · Insulation · Architectural Finishing</p>
-<h1><span class="rd-display">Perfection <em>Starts Here!</em></span><span class="rd-sub">Premium Drywall, Insulation &amp; Architectural Finishing.</span></h1>
-</div>
-<div class="rd-hero-bar">
-<p class="rd-hero-facts"><span><b>Est. 2009</b> · family-owned</span><span><b>Level 4</b> standard · Level 5 on request</span><span>GTA · Hamilton · Kitchener–Cambridge · Muskoka</span></p>
-<p class="rd-hero-cta"><a class="rd-btn rd-btn-l" href="/estimate">Request an Estimate</a><a class="rd-btn-o rd-btn-ol" href="/estimate?type=builder">Builders — Send Your Drawings</a></p>
-</div>
-</div>
-</section>
+%(hero_section)s
 
 <nav class="rd-quick" aria-label="Quick access">
 <a href="#services"><span class="rd-num">01</span><b>Services</b></a>
@@ -302,7 +305,7 @@ def home():
 </div>
 </section>
 </main>
-''' % dict(hero=hero,
+''' % dict(hero_section=(hero_variants.section() if hero_variants.VARIANT != 'base' else BASE_HERO % dict(hero=hero)),
            feat=img('hero-kent.jpg', 'A finished bedroom on Kent, Toronto: smooth painted walls and ceiling with a wide window', w=2160, h=1215),
            kent2=img('kent-02.jpg', 'Long stair hall with finished drywall walls, Kent, Toronto'),
            stanton=img('stanton-03.jpg', 'Mineral wool insulation behind steel resilient channel, Stanton, Toronto'),
@@ -313,8 +316,9 @@ def home():
     page = '<div>' + chrome.header('/', over=True) + body + chrome.ig_strip() + chrome.footer() + '</div>'
     build.write_page('', 'Ricarti Drywall | Drywall, insulation and finishing in Toronto and the GTA',
         'Family-owned since 2009. Insulation, steel framing, drywall and Level 4 or Level 5 finishing for homeowners and builders across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka.',
-        page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS, image='hero-d-1600.jpg',
-        helmet='<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
+        page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS + (hero_variants.css() if hero_variants.VARIANT != 'base' else ''),
+        image=('hero-d-1600.jpg' if hero_variants.VARIANT == 'base' else hero_variants.og_image()),
+        helmet=hero_variants.helmet() if hero_variants.VARIANT != 'base' else '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
                '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">')
 
 def closing():

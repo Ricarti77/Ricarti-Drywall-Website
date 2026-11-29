@@ -1304,7 +1304,12 @@
   "Enquiry form": "Formulário de solicitação",
   "Request an estimate or send drawings | Ricarti Drywall": "Peça um orçamento ou envie projetos | Ricarti Drywall",
   "Please do not send it again yet. Email <0>cris@ricartidrywall.ca</0> or call <1>(647) 482-1139</1> and mention your reference, and we will check whether it arrived.": "Por favor, não envie de novo ainda. Escreva para <0>cris@ricartidrywall.ca</0> ou ligue para <1>(647) 482-1139</1> informando sua referência, e verificaremos se ela chegou.",
-  "We use the details you send only to reply to your enquiry and to prepare your estimate. Your enquiry is sent through our website's secure server and our email delivery provider (Resend, United States) to Ricarti Drywall's business email, and we email you a confirmation; files you upload are kept in private storage and are not publicly accessible. We do not sell your information. To see, correct or delete it, email <0>cris@ricartidrywall.ca</0>.": "Usamos os dados que você envia apenas para responder à sua solicitação e preparar o seu orçamento. Sua solicitação é enviada pelo servidor seguro do nosso site e pelo nosso serviço de envio de e-mails (Resend, Estados Unidos) ao e-mail comercial da Ricarti Drywall, e enviamos a você uma confirmação; os arquivos que você envia ficam em armazenamento privado e não são acessíveis publicamente. Não vendemos suas informações. Para consultá-las, corrigi-las ou excluí-las, escreva para <0>cris@ricartidrywall.ca</0>."
+  "We use the details you send only to reply to your enquiry and to prepare your estimate. Your enquiry is sent through our website's secure server and our email delivery provider (Resend, United States) to Ricarti Drywall's business email, and we email you a confirmation; files you upload are kept in private storage and are not publicly accessible. We do not sell your information. To see, correct or delete it, email <0>cris@ricartidrywall.ca</0>.": "Usamos os dados que você envia apenas para responder à sua solicitação e preparar o seu orçamento. Sua solicitação é enviada pelo servidor seguro do nosso site e pelo nosso serviço de envio de e-mails (Resend, Estados Unidos) ao e-mail comercial da Ricarti Drywall, e enviamos a você uma confirmação; os arquivos que você envia ficam em armazenamento privado e não são acessíveis publicamente. Não vendemos suas informações. Para consultá-las, corrigi-las ou excluí-las, escreva para <0>cris@ricartidrywall.ca</0>.",
+  "In progress · October 2025": "Em obra · outubro de 2025",
+  "In progress · December 2025": "Em obra · dezembro de 2025",
+  "Intersecting curved ceiling": "Teto com curvas entrelaçadas",
+  "Coffered ceiling and arched opening": "Teto em caixotões e abertura em arco",
+  "Tiered oval ceiling": "Teto oval escalonado"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -1454,7 +1459,11 @@
   "Contact": "Contato",
   "Services": "Serviços",
   "Homeowners: send a few details and photos. Builders and contractors: send drawings for pricing. Insulation, drywall and finishing across the GTA, Hamilton, Kitchener-Cambridge and Muskoka.": "Proprietários: enviem alguns detalhes e fotos. Construtoras e empreiteiros: enviem projetos para orçamento. Isolamento, drywall e acabamento em toda a GTA, Hamilton, Kitchener-Cambridge e Muskoka.",
-  "Request an estimate or send drawings | Ricarti Drywall": "Peça um orçamento ou envie projetos | Ricarti Drywall"
+  "Request an estimate or send drawings | Ricarti Drywall": "Peça um orçamento ou envie projetos | Ricarti Drywall",
+  "Ceiling with intersecting curved bands and a central oval, in progress on a custom home by Ricarti Drywall, October 2025": "Teto com faixas curvas entrelaçadas e um oval central, em obra numa casa de alto padrão da Ricarti Drywall, outubro de 2025",
+  "Coffered ceiling above an arched opening, in progress on a custom home by Ricarti Drywall, December 2025": "Teto em caixotões sobre uma abertura em arco, em obra numa casa de alto padrão da Ricarti Drywall, dezembro de 2025",
+  "Tiered oval ceiling above a tall arched window, in progress on a custom home by Ricarti Drywall, December 2025": "Teto oval escalonado sobre uma janela alta em arco, em obra numa casa de alto padrão da Ricarti Drywall, dezembro de 2025",
+  "Pause the background slideshow": "Pausar a apresentação de imagens de fundo"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS OU PROJETOS (OPCIONAL)\":\"PROJETOS (PDF)\"",

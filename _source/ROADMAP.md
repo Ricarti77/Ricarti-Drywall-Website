@@ -231,3 +231,10 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Analytics: keep existing data-cta attributes (whatsapp, instagram, facebook, linkedin) for click tracking; no personal data.
 - Out of scope now: GoHighLevel, paid APIs (WhatsApp Cloud API), chat widgets, AI automation, automated replies. CRM integration and centralized communications come in a later phase (Task 012+).
 - Acceptance: links verified on desktop/iOS/Android in all 5 languages; WhatsApp opens the app (mobile) or WhatsApp Web (desktop) with the pre-filled message; no layout shift; Lighthouse accessibility unchanged or better.
+
+## Task 014-A — Real photography hero test (2026-11-28)
+- Branches: preview/hero-a (Option A, Architectural Editorial) and preview/hero-b (Option B, Cinematic Immersion). preview/concept-d remains the approved baseline (unchanged).
+- Build: RD_HERO=a|b sh make.sh (default base = Concept D hero). Code: _source/hero_variants.py.
+- Photos: owner originals in Downloads/01 - Hero Images (not stored in the repo). Web copies made by _source/make_hero_images.py: resized only (no upscaling, no stretching, no generated content), 16:9 crops for desktop, full vertical originals for phones, EXIF/GPS removed. AVIF + JPEG.
+  - hero-rd-1 = 2025-10-09 12:17:36 (intersecting curved ceiling); hero-rd-2 = 2025-12-01 11:35:39 (coffered ceiling + arched opening); hero-rd-3 = 2025-12-15 10:00:59 (tiered oval ceiling).
+- Captions/alt in 5 languages describe what is visible; owner to confirm scope wording and that clients agree to publication.

@@ -1072,7 +1072,12 @@
   "Enquiry form": "Formulario de solicitud",
   "Request an estimate or send drawings | Ricarti Drywall": "Solicite una cotización o envíe planos | Ricarti Drywall",
   "Please do not send it again yet. Email <0>cris@ricartidrywall.ca</0> or call <1>(647) 482-1139</1> and mention your reference, and we will check whether it arrived.": "Por favor, no la envíe de nuevo todavía. Escriba a <0>cris@ricartidrywall.ca</0> o llame al <1>(647) 482-1139</1> e indique su referencia, y verificaremos si llegó.",
-  "We use the details you send only to reply to your enquiry and to prepare your estimate. Your enquiry is sent through our website's secure server and our email delivery provider (Resend, United States) to Ricarti Drywall's business email, and we email you a confirmation; files you upload are kept in private storage and are not publicly accessible. We do not sell your information. To see, correct or delete it, email <0>cris@ricartidrywall.ca</0>.": "Usamos los datos que envía solo para responder a su solicitud y preparar su cotización. Su solicitud se envía a través del servidor seguro de nuestro sitio y de nuestro servicio de envío de correo (Resend, Estados Unidos) al correo empresarial de Ricarti Drywall, y le enviamos una confirmación; los archivos que sube se guardan en un almacenamiento privado y no son accesibles públicamente. No vendemos su información. Para consultarla, corregirla o eliminarla, escriba a <0>cris@ricartidrywall.ca</0>."
+  "We use the details you send only to reply to your enquiry and to prepare your estimate. Your enquiry is sent through our website's secure server and our email delivery provider (Resend, United States) to Ricarti Drywall's business email, and we email you a confirmation; files you upload are kept in private storage and are not publicly accessible. We do not sell your information. To see, correct or delete it, email <0>cris@ricartidrywall.ca</0>.": "Usamos los datos que envía solo para responder a su solicitud y preparar su cotización. Su solicitud se envía a través del servidor seguro de nuestro sitio y de nuestro servicio de envío de correo (Resend, Estados Unidos) al correo empresarial de Ricarti Drywall, y le enviamos una confirmación; los archivos que sube se guardan en un almacenamiento privado y no son accesibles públicamente. No vendemos su información. Para consultarla, corregirla o eliminarla, escriba a <0>cris@ricartidrywall.ca</0>.",
+  "In progress · October 2025": "En obra · octubre de 2025",
+  "In progress · December 2025": "En obra · diciembre de 2025",
+  "Intersecting curved ceiling": "Techo de curvas entrelazadas",
+  "Coffered ceiling and arched opening": "Techo artesonado y abertura en arco",
+  "Tiered oval ceiling": "Techo ovalado escalonado"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -1184,7 +1189,11 @@
   "Custom homes, additions, basements and repairs. A site visit, a written scope with the finish level for each room, a clean site and a final walkthrough. Book a site visit.": "Casas a medida, ampliaciones, sótanos y reparaciones. Una visita, un alcance por escrito con el nivel de acabado de cada habitación, una obra limpia y una revisión final. Agende una visita.",
   "Drywall contractor for homeowners in Toronto | Ricarti Drywall": "Contratista de drywall para propietarios en Toronto | Ricarti Drywall",
   "Homeowners: send a few details and photos. Builders and contractors: send drawings for pricing. Insulation, drywall and finishing across the GTA, Hamilton, Kitchener-Cambridge and Muskoka.": "Propietarios: envíen algunos datos y fotos. Constructoras y contratistas: envíen planos para cotizar. Aislamiento, drywall y acabados en el GTA, Hamilton, Kitchener-Cambridge y Muskoka.",
-  "Request an estimate or send drawings | Ricarti Drywall": "Solicite una cotización o envíe planos | Ricarti Drywall"
+  "Request an estimate or send drawings | Ricarti Drywall": "Solicite una cotización o envíe planos | Ricarti Drywall",
+  "Ceiling with intersecting curved bands and a central oval, in progress on a custom home by Ricarti Drywall, October 2025": "Techo con bandas curvas entrelazadas y un óvalo central, en obra en una casa a medida de Ricarti Drywall, octubre de 2025",
+  "Coffered ceiling above an arched opening, in progress on a custom home by Ricarti Drywall, December 2025": "Techo artesonado sobre una abertura en arco, en obra en una casa a medida de Ricarti Drywall, diciembre de 2025",
+  "Tiered oval ceiling above a tall arched window, in progress on a custom home by Ricarti Drywall, December 2025": "Techo ovalado escalonado sobre una ventana alta en arco, en obra en una casa a medida de Ricarti Drywall, diciembre de 2025",
+  "Pause the background slideshow": "Pausar la presentación de imágenes de fondo"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS O PLANOS (OPCIONAL)\":\"PLANOS (PDF)\"",
