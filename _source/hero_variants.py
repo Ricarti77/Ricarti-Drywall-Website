@@ -11,6 +11,8 @@ never stretched). Originals stay on the owner's computer and are not stored in t
 import os
 
 VARIANT = os.environ.get('RD_HERO', 'base')
+# Option B uses the retouched copies (Task 014-A.1); new names because /images is cached as immutable.
+PFX = 'hero-rt' if VARIANT == 'b' else 'hero-rd'
 
 # Authentic project photographs (owner's originals, Downloads/01 - Hero Images).
 PHOTOS = [
@@ -35,7 +37,7 @@ GRID = '<div class="rd-hero-grid" aria-hidden="true">' + '<span></span>' * 12 + 
 
 
 def _srcset(n, kind, widths, ext):
-    return ', '.join('/images/hero-rd-%d-%s-%d.%s %dw' % (n, kind, w, ext, w) for w in widths)
+    return ', '.join('/images/HEROPFX-%d-%s-%d.%s %dw' % (n, kind, w, ext, w) for w in widths).replace('HEROPFX', PFX)
 
 
 def _p_widths(p):
@@ -51,14 +53,14 @@ def _picture(p, wide, eager, cls='rd-hero-img'):
                 '<source media="(max-width: 700px)" type="image/avif" srcset="%s" sizes="100vw">'
                 '<source media="(max-width: 700px)" srcset="%s" sizes="100vw">'
                 '<source type="image/avif" srcset="%s" sizes="100vw">'
-                '<img class="%s" src="/images/hero-rd-%d-w-1600.jpg" srcset="%s" sizes="100vw" alt="%s" width="2160" height="1215" %s>'
+                '<img class="%s" src="/images/HEROPFX-%d-w-1600.jpg" srcset="%s" sizes="100vw" alt="%s" width="2160" height="1215" %s>'
                 '</picture>') % (_srcset(n, 'p', pw, 'avif'), _srcset(n, 'p', pw, 'jpg'),
                                  _srcset(n, 'w', (1080, 1600, 2160), 'avif'), cls, n,
                                  _srcset(n, 'w', (1080, 1600, 2160), 'jpg'), p['alt'], attrs)
     w, h = 1440, 2560
     return ('<picture>'
             '<source type="image/avif" srcset="%s" sizes="(max-width: 700px) 100vw, 46vw">'
-            '<img class="%s" src="/images/hero-rd-%d-p-1080.jpg" srcset="%s" sizes="(max-width: 700px) 100vw, 46vw" alt="%s" width="%d" height="%d" style="object-position:%s" %s>'
+            '<img class="%s" src="/images/HEROPFX-%d-p-1080.jpg" srcset="%s" sizes="(max-width: 700px) 100vw, 46vw" alt="%s" width="%d" height="%d" style="object-position:%s" %s>'
             '</picture>') % (_srcset(n, 'p', pw, 'avif'), cls, n, _srcset(n, 'p', pw, 'jpg'), p['alt'], w, h, p['pos'], attrs)
 
 
@@ -204,7 +206,7 @@ CSS_B = '''
 
 
 def section():
-    return {'a': section_a, 'b': section_b}[VARIANT]()
+    return {'a': section_a, 'b': section_b}[VARIANT]().replace('HEROPFX', PFX)
 
 
 def css():
@@ -212,7 +214,7 @@ def css():
 
 
 def og_image():
-    return 'hero-rd-3-p-1080.jpg' if VARIANT == 'a' else 'hero-rd-1-w-1600.jpg'
+    return PFX + ('-3-p-1080.jpg' if VARIANT == 'a' else '-1-w-1600.jpg')
 
 
 def helmet():
