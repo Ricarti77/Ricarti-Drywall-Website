@@ -132,7 +132,7 @@ SLIDE = 7  # seconds per photograph
 def section_b():
     layers, bars = [], []
     for i, p in enumerate(PHOTOS):
-        layers.append('<div class="rd-hl rd-hl-%d">%s</div>' % (i + 1, _picture(p, wide=True, eager=(i == 0))))
+        layers.append('<div class="rd-hbl rd-hbl-%d">%s</div>' % (i + 1, _picture(p, wide=True, eager=(i == 0))))
         bars.append('<li class="rd-hb rd-hb-%d"><span class="rd-hb-n">%02d</span><span class="rd-hb-bar"><i></i></span><div class="rd-hb-cap">%s</div></li>' % (i + 1, i + 1, _caption(p)))
     return '''<section class="rd-hero rd-hero-b" aria-label="Introduction">
 <div class="rd-hb-stage">%(layers)s</div>
@@ -152,12 +152,14 @@ def section_b():
 
 _T = SLIDE * len(PHOTOS)
 CSS_B = '''
+.rd-cap-k{margin:0;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--bronze)}
+.rd-cap-t{margin:4px 0 0;color:var(--warm);font:400 15px/1.3 var(--serif);letter-spacing:0}
 .rd-hb-stage{position:absolute;inset:0;overflow:hidden}
-.rd-hl{position:absolute;inset:0;opacity:0}
-.rd-hl-1{opacity:1}
-.rd-hl picture,.rd-hl .rd-hero-img{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;display:block}
-.rd-hero-b .rd-hero-shade{background:linear-gradient(90deg,rgba(14,14,14,.86) 0%%,rgba(14,14,14,.6) 42%%,rgba(14,14,14,.18) 74%%),linear-gradient(180deg,rgba(14,14,14,.62) 0%%,rgba(14,14,14,.1) 22%%,rgba(14,14,14,.1) 50%%,rgba(14,14,14,.88) 100%%)}
-.rd-hb-ctl{position:absolute;right:var(--pad);top:clamp(132px,18vh,190px);display:flex;flex-direction:column;align-items:flex-end;gap:14px;z-index:2}
+.rd-hbl{position:absolute;inset:0;opacity:0}
+.rd-hbl-1{opacity:1}
+.rd-hbl picture,.rd-hbl .rd-hero-img{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;display:block}
+.rd-hero-b .rd-hero-shade{background:linear-gradient(90deg,rgba(14,14,14,.82) 0%%,rgba(14,14,14,.52) 42%%,rgba(14,14,14,.06) 76%%),linear-gradient(180deg,rgba(14,14,14,.62) 0%%,rgba(14,14,14,.1) 22%%,rgba(14,14,14,.1) 50%%,rgba(14,14,14,.88) 100%%)}
+.rd-hb-ctl{position:absolute;right:var(--pad);top:clamp(132px,18vh,190px);display:flex;flex-direction:column;align-items:flex-end;gap:14px;z-index:2;padding:18px 18px 16px;background:rgba(14,14,14,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(241,237,230,.1)}
 .rd-hb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;width:248px}
 .rd-hb{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;color:var(--dim)}
 .rd-hb-n{font:300 14px/1 var(--serif);color:var(--warm);opacity:.55}
@@ -170,10 +172,10 @@ CSS_B = '''
 .rd-hb-pause span{width:10px;height:10px;border-left:2px solid var(--warm);border-right:2px solid var(--warm);box-sizing:border-box}
 .rd-hero-b.is-paused .rd-hb-pause span{width:0;height:0;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent var(--warm);margin-left:2px}
 @media (prefers-reduced-motion:no-preference){
- .rd-hl{animation:rdHl %(t)ds linear infinite both}
- .rd-hl-1{animation-delay:-1s}.rd-hl-2{animation-delay:%(d2)ds}.rd-hl-3{animation-delay:%(d3)ds}
- .rd-hl .rd-hero-img{animation:rdDrift %(t)ds linear infinite both}
- .rd-hl-1 .rd-hero-img{animation-delay:-1s}.rd-hl-2 .rd-hero-img{animation-delay:%(d2)ds}.rd-hl-3 .rd-hero-img{animation-delay:%(d3)ds}
+ .rd-hbl{animation:rdHl %(t)ds linear infinite both}
+ .rd-hbl-1{animation-delay:-1s}.rd-hbl-2{animation-delay:%(d2)ds}.rd-hbl-3{animation-delay:%(d3)ds}
+ .rd-hbl .rd-hero-img{animation:rdDrift %(t)ds linear infinite both}
+ .rd-hbl-1 .rd-hero-img{animation-delay:-1s}.rd-hbl-2 .rd-hero-img{animation-delay:%(d2)ds}.rd-hbl-3 .rd-hero-img{animation-delay:%(d3)ds}
  @keyframes rdHl{0%%{opacity:0}4.8%%{opacity:1}33.3%%{opacity:1}38.1%%{opacity:0}100%%{opacity:0}}
  @keyframes rdDrift{0%%{transform:scale(1.07)}38.1%%{transform:scale(1)}100%%{transform:scale(1)}}
  .rd-hb .rd-hb-bar i{animation:rdBar %(t)ds linear infinite both}
@@ -185,12 +187,12 @@ CSS_B = '''
  @keyframes rdBar{0%%{transform:scaleX(0)}36%%{transform:scaleX(1)}38.1%%{transform:scaleX(1)}38.2%%{transform:scaleX(0)}100%%{transform:scaleX(0)}}
  @keyframes rdCap{0%%{opacity:0;max-height:0;padding-top:0}4.8%%{opacity:1;max-height:60px;padding-top:8px}33.3%%{opacity:1;max-height:60px;padding-top:8px}38.1%%{opacity:0;max-height:0;padding-top:0}100%%{opacity:0;max-height:0;padding-top:0}}
  @keyframes rdNum{0%%{opacity:.55}4.8%%{opacity:1}33.3%%{opacity:1}38.1%%{opacity:.55}100%%{opacity:.55}}
- .rd-hero-b.is-paused .rd-hl,.rd-hero-b.is-paused .rd-hl .rd-hero-img,.rd-hero-b.is-paused .rd-hb i,.rd-hero-b.is-paused .rd-hb-cap,.rd-hero-b.is-paused .rd-hb-n{animation-play-state:paused}
+ .rd-hero-b.is-paused .rd-hbl,.rd-hero-b.is-paused .rd-hbl .rd-hero-img,.rd-hero-b.is-paused .rd-hb i,.rd-hero-b.is-paused .rd-hb-cap,.rd-hero-b.is-paused .rd-hb-n{animation-play-state:paused}
 }
 @media (prefers-reduced-motion:reduce){.rd-hb-pause{display:none}.rd-hb-2,.rd-hb-3{display:none}}
 @media (max-width:1000px){.rd-hb-ctl{top:auto;bottom:150px}}
 @media (max-width:700px){
- .rd-hb-ctl{bottom:auto;top:96px;right:var(--pad);gap:10px}
+ .rd-hb-ctl{bottom:auto;top:96px;right:var(--pad);gap:10px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
  .rd-hb-list{width:auto;flex-direction:row;gap:8px}
  .rd-hb{grid-template-columns:auto;row-gap:6px}
  .rd-hb-n{display:none}.rd-hb-bar{width:28px}.rd-hb-cap{display:none}
