@@ -131,6 +131,8 @@ CSS_A = '''
 
 # ---------------------------------------------------------------- Option B
 SLIDE = 7  # seconds per photograph
+FACTS_B = FACTS.replace('<span><b>Level 4</b> standard · Level 5 on request</span>', '<span>Specialists in <b>Level 4 &amp; Level 5</b> Finishing</span>')
+
 def section_b():
     layers, bars = [], []
     for i, p in enumerate(PHOTOS):
@@ -149,29 +151,29 @@ def section_b():
 <button class="rd-hb-pause" type="button" aria-pressed="false" aria-label="Pause the background slideshow"><span aria-hidden="true"></span></button>
 </div>
 <script>(function(){var s=document.currentScript.closest('.rd-hero-b'),b=s.querySelector('.rd-hb-pause');b.addEventListener('click',function(){var p=s.classList.toggle('is-paused');b.setAttribute('aria-pressed',p?'true':'false')})})();</script>
-</section>''' % dict(layers=''.join(layers), grid=GRID, text=TEXT, facts=FACTS, cta=CTA, bars=''.join(bars))
+</section>''' % dict(layers=''.join(layers), grid=GRID, text=TEXT, facts=FACTS_B, cta=CTA, bars=''.join(bars))
 
 
 _T = SLIDE * len(PHOTOS)
 CSS_B = '''
-.rd-cap-k{margin:0;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--bronze)}
-.rd-cap-t{margin:4px 0 0;color:var(--warm);font:400 15px/1.3 var(--serif);letter-spacing:0}
+.rd-cap-k{margin:0;text-transform:uppercase;letter-spacing:.12em;font-size:9.5px;color:var(--bronze)}
+.rd-cap-t{margin:3px 0 0;color:var(--warm);font:400 12.5px/1.3 var(--serif);letter-spacing:0}
 .rd-hb-stage{position:absolute;inset:0;overflow:hidden}
 .rd-hbl{position:absolute;inset:0;opacity:0}
 .rd-hbl-1{opacity:1}
 .rd-hbl picture,.rd-hbl .rd-hero-img{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;display:block}
-.rd-hero-b .rd-hero-shade{background:linear-gradient(90deg,rgba(14,14,14,.82) 0%%,rgba(14,14,14,.52) 42%%,rgba(14,14,14,.06) 76%%),linear-gradient(180deg,rgba(14,14,14,.62) 0%%,rgba(14,14,14,.1) 22%%,rgba(14,14,14,.1) 50%%,rgba(14,14,14,.88) 100%%)}
-.rd-hb-ctl{position:absolute;right:var(--pad);top:clamp(132px,18vh,190px);display:flex;flex-direction:column;align-items:flex-end;gap:14px;z-index:2;padding:18px 18px 16px;background:rgba(14,14,14,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(241,237,230,.1)}
-.rd-hb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;width:248px}
+.rd-hero-b .rd-hero-shade{background:linear-gradient(90deg,rgba(14,14,14,.84) 0%%,rgba(14,14,14,.7) 26%%,rgba(14,14,14,.38) 46%%,rgba(14,14,14,.08) 64%%,rgba(14,14,14,0) 80%%),linear-gradient(180deg,rgba(14,14,14,.5) 0%%,rgba(14,14,14,0) 16%%,rgba(14,14,14,0) 62%%,rgba(14,14,14,.72) 100%%)}
+.rd-hb-ctl{position:absolute;right:var(--pad);top:clamp(132px,18vh,190px);display:flex;flex-direction:column;align-items:flex-end;gap:11px;z-index:2;padding:14px 14px 13px;background:rgba(14,14,14,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(241,237,230,.1)}
+.rd-hb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;width:198px}
 .rd-hb{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;color:var(--dim)}
-.rd-hb-n{font:300 14px/1 var(--serif);color:var(--warm);opacity:.55}
+.rd-hb-n{font:300 11.5px/1 var(--serif);color:var(--warm);opacity:.55}
 .rd-hb-bar{position:relative;height:1px;background:rgba(241,237,230,.22);overflow:hidden}
 .rd-hb-bar i{position:absolute;inset:0;background:var(--bronze);transform:scaleX(0);transform-origin:left}
 .rd-hb-cap{grid-column:2;max-height:0;overflow:hidden;opacity:0}
-.rd-hb-1 .rd-hb-cap{max-height:60px;opacity:1;padding-top:8px}.rd-hb-1 .rd-hb-bar i{transform:scaleX(1)}.rd-hb-1 .rd-hb-n{opacity:1}
-.rd-hb-pause{width:34px;height:34px;border:1px solid rgba(241,237,230,.35);background:rgba(14,14,14,.3);border-radius:50%%;cursor:pointer;display:grid;place-items:center;padding:0}
+.rd-hb-1 .rd-hb-cap{max-height:72px;opacity:1;padding-top:6px}.rd-hb-1 .rd-hb-bar i{transform:scaleX(1)}.rd-hb-1 .rd-hb-n{opacity:1}
+.rd-hb-pause{width:28px;height:28px;border:1px solid rgba(241,237,230,.35);background:rgba(14,14,14,.3);border-radius:50%%;cursor:pointer;display:grid;place-items:center;padding:0}
 .rd-hb-pause:hover,.rd-hb-pause:focus-visible{border-color:var(--bronze)}
-.rd-hb-pause span{width:10px;height:10px;border-left:2px solid var(--warm);border-right:2px solid var(--warm);box-sizing:border-box}
+.rd-hb-pause span{width:8px;height:8px;border-left:2px solid var(--warm);border-right:2px solid var(--warm);box-sizing:border-box}
 .rd-hero-b.is-paused .rd-hb-pause span{width:0;height:0;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent var(--warm);margin-left:2px}
 @media (prefers-reduced-motion:no-preference){
  .rd-hbl{animation:rdHl %(t)ds linear infinite both}
@@ -187,7 +189,7 @@ CSS_B = '''
  .rd-hb-2 i,.rd-hb-2 .rd-hb-cap,.rd-hb-2 .rd-hb-n{animation-delay:%(d2)ds!important}
  .rd-hb-3 i,.rd-hb-3 .rd-hb-cap,.rd-hb-3 .rd-hb-n{animation-delay:%(d3)ds!important}
  @keyframes rdBar{0%%{transform:scaleX(0)}36%%{transform:scaleX(1)}38.1%%{transform:scaleX(1)}38.2%%{transform:scaleX(0)}100%%{transform:scaleX(0)}}
- @keyframes rdCap{0%%{opacity:0;max-height:0;padding-top:0}4.8%%{opacity:1;max-height:60px;padding-top:8px}33.3%%{opacity:1;max-height:60px;padding-top:8px}38.1%%{opacity:0;max-height:0;padding-top:0}100%%{opacity:0;max-height:0;padding-top:0}}
+ @keyframes rdCap{0%%{opacity:0;max-height:0;padding-top:0}4.8%%{opacity:1;max-height:72px;padding-top:6px}33.3%%{opacity:1;max-height:72px;padding-top:6px}38.1%%{opacity:0;max-height:0;padding-top:0}100%%{opacity:0;max-height:0;padding-top:0}}
  @keyframes rdNum{0%%{opacity:.55}4.8%%{opacity:1}33.3%%{opacity:1}38.1%%{opacity:.55}100%%{opacity:.55}}
  .rd-hero-b.is-paused .rd-hbl,.rd-hero-b.is-paused .rd-hbl .rd-hero-img,.rd-hero-b.is-paused .rd-hb i,.rd-hero-b.is-paused .rd-hb-cap,.rd-hero-b.is-paused .rd-hb-n{animation-play-state:paused}
 }
