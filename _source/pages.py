@@ -128,6 +128,16 @@ HOME_CSS = '''
 .rd-letter img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;max-width:440px}
 .rd-letter blockquote{margin:0;font:300 clamp(23px,2.1vw,29px)/1.42 var(--serif)}
 .rd-sig{margin-top:28px;font:italic 300 30px var(--serif);color:var(--spruce)}
+.rd-founder{max-width:640px}
+.rd-founder p{margin:0 0 1.15em;font:300 clamp(17px,1.35vw,19.5px)/1.75 var(--serif);color:var(--ink)}
+.rd-founder .rd-kicker{font:inherit;font-size:13px;margin-bottom:22px}
+.rd-founder .rd-f-lead{font-size:clamp(22px,2vw,28px);line-height:1.45;margin-bottom:1em}
+.rd-f-em{display:block;margin:1.1em 0 .2em;padding-left:22px;border-left:1px solid var(--bronze);font-style:italic;font-size:1.18em;line-height:1.5;color:var(--ink)}
+.rd-founder .rd-f-slogan{margin:1.8em 0 0;font-style:italic;color:var(--bronze);font-size:clamp(19px,1.6vw,22px)}
+.rd-f-sign{margin-top:26px;padding-top:22px;border-top:1px solid var(--hair);max-width:360px}
+.rd-founder .rd-sig{margin:0;font:italic 300 clamp(34px,3vw,42px)/1.1 var(--serif);color:var(--spruce);letter-spacing:.005em}
+.rd-founder .rd-f-role{margin:8px 0 0;font:400 13.5px/1.6 var(--sans);color:var(--muted)}
+.rd-founder .rd-f-role a{color:inherit;border-bottom:1px solid var(--bronze);text-decoration:none}
 @media (max-width:1000px){.rd-toc{grid-template-columns:repeat(2,minmax(0,1fr))}.rd-toc a{border-right:0;border-bottom:1px solid var(--hair)}.rd-quotes,.rd-cards{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){.rd-cover,.rd-story,.rd-two,.rd-notes,.rd-letter{grid-template-columns:1fr}.rd-cover figure img{aspect-ratio:4/5;max-height:none;min-height:0}.rd-cover-txt{order:0}.rd-story aside{order:3}.rd-quotes,.rd-cards{grid-template-columns:1fr}}
 @media (max-width:700px){.rd-row{grid-template-columns:48px minmax(0,1fr)}.rd-row .d{grid-column:2}.rd-row>span:last-child{display:none}}
@@ -159,9 +169,9 @@ SERVICES = [
 FAQ = [
  ('Do you work for homeowners or only for builders?', 'Both. We take projects directly from homeowners who are building or renovating, and we work as the insulation and drywall trade for builders and general contractors on detached homes, semis and townhouses.'),
  ('Which areas do you serve?', 'The whole Greater Toronto Area, plus Hamilton, Kitchener–Cambridge and the Muskoka region.'),
- ('Are you insured and registered with the WSIB?', 'Yes. We carry [$X million] in liability insurance and are registered with the WSIB. Builders receive our clearance certificate and certificate of insurance before work starts.'),
+ ('Are you insured and registered with the WSIB?', 'Yes. We carry liability insurance and are registered with the WSIB. Builders receive our clearance certificate and certificate of insurance before work starts.'),
  ('What is the difference between a Level 4 and a Level 5 finish?', 'Level 4 is three coats over the joints and screws, and suits most painted rooms. Level 5 adds a skim coat over the entire wall or ceiling, so joints do not show under raking light, gloss paint or dark colours.'),
- ('How long does drywall take on a new house?', 'It depends on size, ceiling height and finish level. For a typical [size] home, plan on [X] weeks from board delivery to paint-ready. You get a schedule with your quote.'),
+ ('How long does drywall take on a new house?', 'It depends on size, ceiling height and finish level. You get a schedule with your quote.'),
  ('How do I get an estimate?', 'Send photos or drawings through the estimate form, or book a site visit. Requests go straight to cris@ricartidrywall.ca.'),
 ]
 
@@ -303,18 +313,7 @@ def home():
 <div class="rd-cards rd-scroll">%(cards)s</div>
 </section>
 
-<section class="rd-wrap rd-sec" aria-label="From the owner">
-<div class="rd-letter">
-<figure style="margin:0">%(thompson)s<figcaption class="rd-cap">On site at Mississauga Heights.</figcaption></figure>
-<div style="max-width:680px">
-<p class="rd-kicker">A note from the owner</p>
-<blockquote>[Draft — rewrite in your own words.] I want to be judged on the last coat, not the quote. Every house we finish carries our name, so I walk every room with you before we leave, and I tell you plainly if a wall needs more work than you were told.</blockquote>
-<p class="rd-sig">Cris</p>
-<p style="margin:0;font-size:14px">Cris Ricarti · Owner, Ricarti Drywall · <a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a></p>
-</div>
-</div>
-</section>
-
+%(owner_note)s
 <section class="rd-wrap rd-sec" aria-labelledby="faq-h">
 <div class="rd-faq-wrap">
 <div><p class="rd-kicker">Questions</p><h2 id="faq-h" class="rd-h2">What people ask before they call.</h2></div>
@@ -322,7 +321,7 @@ def home():
 </div>
 </section>
 </main>
-''' % dict(hero=hero_final.hero(hero) , hshade=hero_final.shade_class(), team=TEAM_HTML(),
+''' % dict(owner_note=FOUNDER_NOTE % dict(thompson=img('onsite-mh.jpg', 'Finisher on stilts taping a ceiling joint, Mississauga Heights')), hero=hero_final.hero(hero) , hshade=hero_final.shade_class(), team=TEAM_HTML(),
            feat=('<picture><source type="image/avif" srcset="/images/feat-mh-1440.avif 1440w, /images/feat-mh-2160.avif 2160w, /images/feat-mh-2880.avif 2880w" sizes="100vw">'
                  '<img src="/images/feat-mh-2160.jpg" srcset="/images/feat-mh-1440.jpg 1440w, /images/feat-mh-2160.jpg 2160w, /images/feat-mh-2880.jpg 2880w" sizes="100vw" alt="Oval coffered ceiling with layered curves over an arched window, Mississauga Heights" width="2880" height="1620" loading="lazy" decoding="async"></picture>'),
            kent2=img('mh-scaffold-oculus.jpg', 'Scaffold rising to a stained-glass oculus in a boarded shaft, Mississauga Heights'),
@@ -337,6 +336,10 @@ def home():
         page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS + media.CSS + TEAM_CSS + hero_final.css(), image=hero_final.og('hero-d-1600.jpg'), extra_schema=[portfolio.schema()],
         helmet=hero_final.helmet('<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
                '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">'))
+
+FOUNDER_NOTE = '<section class="rd-wrap rd-sec" aria-labelledby="founder-h">\n<div class="rd-letter">\n<figure style="margin:0">%(thompson)s<figcaption class="rd-cap">On site at Mississauga Heights.</figcaption></figure>\n<div class="rd-founder">\n<p class="rd-kicker" id="founder-h">A note from the founder</p>\n<p class="rd-f-lead">From my earliest days as a drywall installer, I understood that I was building more than walls and ceilings. Behind every project was someone’s vision, someone’s investment, and often a family’s dream.</p>\n<p>That understanding shaped the way I work — with dedication, respect, an uncompromising attention to detail, and the quiet satisfaction of knowing that we had helped bring another dream to life.</p>\n<p>Over the years, Ricarti Drywall has grown, but the values that inspired its beginning have never changed.</p>\n<p>Today, as I drive through the neighbourhoods of Toronto and beyond, I take great pride in seeing the homes and buildings we have helped create. <em class="rd-f-em">In every one of them, we have left a little piece of who we are.</em></p>\n<p>To me, that is the true measure of our success. Not simply how many projects we have completed, but the legacy of craftsmanship, trust and dedication we leave behind.</p>\n<p class="rd-f-slogan">Perfection Starts Here!</p>\n<div class="rd-f-sign"><p class="rd-sig">Cris Ricarti</p><p class="rd-f-role">Founder &amp; Owner, Ricarti Drywall · <a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a></p></div>\n</div>\n</div>\n</section>\n'
+# Owner note (old draft, superseded by FOUNDER_NOTE): hidden until Cris writes or approves the wording (it was a draft).
+OWNER_NOTE = '<section class="rd-wrap rd-sec" aria-label="From the owner">\n<div class="rd-letter">\n<figure style="margin:0">%(thompson)s<figcaption class="rd-cap">On site at Mississauga Heights.</figcaption></figure>\n<div style="max-width:680px">\n<p class="rd-kicker">A note from the owner</p>\n<blockquote>[Draft — rewrite in your own words.] I want to be judged on the last coat, not the quote. Every house we finish carries our name, so I walk every room with you before we leave, and I tell you plainly if a wall needs more work than you were told.</blockquote>\n<p class="rd-sig">Cris</p>\n<p style="margin:0;font-size:14px">Cris Ricarti · Owner, Ricarti Drywall · <a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a></p>\n</div>\n</div>\n</section>\n'
 
 def closing():
     return ('<section class="rd-band rd-closing" aria-labelledby="close-h"><div><img class="rd-mark" src="/images/lockup-plaster-refined.png" alt="" width="193" height="38" loading="lazy">'

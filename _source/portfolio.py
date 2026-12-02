@@ -34,7 +34,7 @@ def section():
             meta += '<div><dt>Work documented</dt><dd>%s</dd></div>' % work
         photos_label = '%d photos' % n if n != 1 else '1 photo'
         gl = ''.join('<li data-src="/images/%s">%s</li>' % (ph['file'], esc(ph['caption']['en'])) for ph in p['photos'])
-        items.append('''<li class="rd-pf-item" data-cats="%(cats)s">
+        items.append('''<li class="rd-pf-item" id="project-%(id)s" data-cats="%(cats)s">
 <button type="button" class="rd-pf-cover" data-gallery="%(id)s" data-gallery-title="%(name)s" aria-label="Open the %(name)s gallery, %(photos)s"><img src="/images/%(cover)s" srcset="/images/%(small)s 600w, /images/%(cover)s 1000w" sizes="(max-width: 700px) 100vw, 46vw" alt="%(alt)s" width="1000" height="1250" loading="lazy" decoding="async"><span class="rd-pf-view" aria-hidden="true">View gallery</span></button>
 <div class="rd-pf-meta"><span class="rd-pf-n">%(num)02d</span><h3 class="rd-pf-h">%(name)s</h3>%(place)s%(summary)s<dl>%(meta)s</dl>
 <button type="button" class="rd-pf-link" data-gallery="%(id)s" data-gallery-title="%(name)s">View gallery · %(photos)s</button></div>
@@ -50,7 +50,8 @@ def section():
 <div class="rd-pf-filters" role="group" aria-label="Filter projects" hidden>%s</div>
 <p class="rd-pf-status" aria-live="polite" data-one="Showing %%d project" data-many="Showing %%d projects"></p>
 <ol class="rd-pf-grid">%s</ol>
-</section>''' % (filters, '\n'.join(items))
+</section>
+<script>(function(){var m=location.hash.match(/^#project-([a-z0-9-]+)$/);if(!m)return;addEventListener('load',function(){var li=document.getElementById('project-'+m[1]);if(!li)return;li.scrollIntoView({block:'center'});var b=li.querySelector('.rd-pf-cover');if(b)setTimeout(function(){b.click()},350)})})();</script>''' % (filters, '\n'.join(items))
 
 CSS = '''
 .rd-pf-filters{display:flex;flex-wrap:wrap;gap:4px 30px;margin:0 0 clamp(40px,5vw,64px);padding-bottom:14px;border-bottom:1px solid var(--hair)}

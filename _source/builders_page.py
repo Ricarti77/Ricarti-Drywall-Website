@@ -2,10 +2,10 @@
 import media
 FAQ = [
  ('Do you supply materials or labour only?', 'Either. We price supply-and-install or labour only, and say which on the quote.'),
- ('Can you run several houses at once?', 'Yes. Tell us your phasing and we will staff to it. [Confirm current capacity: number of houses at once.]'),
+ ('Can you run several houses at once?', 'Yes. Tell us your phasing and we will staff to it.'),
  ('Do you work on high-rise towers or commercial projects?', 'We do not work on high-rise towers. Our focus is custom homes and low-rise residential (detached homes, semis and townhouses), and we take on selected commercial projects.'),
- ('What are your payment terms?', "[Your terms: deposit, progress draws, invoicing schedule.] Statutory holdback under Ontario's Construction Act applies as usual."),
- ('How do you handle deficiencies?', 'We walk the house with your site supervisor at handover and close the list. Touch-ups after other trades are priced per visit. [Confirm your usual turnaround.]'),
+ ('What are your payment terms?', "Payment terms are set out in writing with the quote. Statutory holdback under Ontario's Construction Act applies as usual."),
+ ('How do you handle deficiencies?', 'We walk the house with your site supervisor at handover and close the list. Touch-ups after other trades are priced per visit.'),
  ('Which areas do you cover?', 'Toronto and the whole Greater Toronto Area, plus Hamilton, Kitchener–Cambridge and the Muskoka region. <a href="/areas">See where we work</a>.'),
 ]
 STRENGTHS = [

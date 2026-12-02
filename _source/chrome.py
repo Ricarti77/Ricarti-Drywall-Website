@@ -70,7 +70,7 @@ T = {
    f_services='Services', f_company='Company', f_contact='Contact',
    services=[(x['url'], x['label']) for x in _json_nav['services']],
    company=[('/homeowners', 'For homeowners'), ('/builders', 'For builders'), ('/areas', 'Service areas'), ('/journal', 'Journal'), ('/reviews', 'Reviews'), ('/estimate', 'Estimate & site visit')],
-   hours='[Mon–Fri hours]', legal='© 2026 [Legal company name] · WSIB [account no.] · [$X M] liability',
+   hours='', legal='© 2026 Ricarti Drywall',
    disclaimer='Translations of this site are provided for convenience and have not been professionally reviewed. If a translated page differs from the English, the English version applies. All content is general information, not a quote or contract.'),
 }
 
@@ -177,7 +177,7 @@ FOOTER = '''<footer class="rd-foot"><div><div class="rd-cols">
 <div class="rd-f-brand"><img src="/images/lockup-plaster-refined.png" alt="Ricarti Drywall" width="203" height="40" loading="lazy" style="height:40px;width:auto;display:block"><em>%(slogan)s</em><p>%(blurb)s</p></div>
 <div><h2>%(fs)s</h2><ul>%(services)s</ul></div>
 <div><h2>%(fc)s</h2><ul>%(company)s</ul></div>
-<div class="rd-f-contact"><address id="contact" style="font-style:normal"><h2>%(fct)s</h2><p style="margin:0;line-height:1.8">56 Hartley Ave<br>York, ON M6E 4E8<br><a href="tel:+16474821139" data-cta="call" data-cta-loc="footer">(647) 482-1139</a><br><a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="footer">cris@ricartidrywall.ca</a><br><span>%(hours)s</span></p></address>%(soc)s</div>
+<div class="rd-f-contact"><address id="contact" style="font-style:normal"><h2>%(fct)s</h2><p style="margin:0;line-height:1.8">56 Hartley Ave<br>York, ON M6E 4E8<br><a href="tel:+16474821139" data-cta="call" data-cta-loc="footer">(647) 482-1139</a><br><a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="footer">cris@ricartidrywall.ca</a></p></address>%(soc)s</div>
 </div>
 <div class="rd-fine"><span>%(legal)s</span><span>%(region)s</span></div>
 <div class="rd-fine" style="border:0;margin-top:0"><nav class="rd-flangs" aria-label="Language">%(langs)s</nav><p>%(disc)s</p></div>
