@@ -1829,7 +1829,9 @@
   "<0><1>Since 2009</1> · family-owned</0><2><3>One crew</3> from insulation to paint-ready</2><4><5>WSIB</5> · $5M liability insurance</4><6><7>Written scope</7> on every project</6>": "<0><1>Dal 2009</1> · azienda di famiglia</0><2><3>Un’unica squadra</3> dall’isolamento alla pittura</2><4><5>WSIB</5> · assicurazione RC da 5 milioni di CAD</4><6><7>Capitolato scritto</7> per ogni progetto</6>",
   "<0>© 2026 Ricarti Drywall · WSIB registered · $5M commercial general liability insurance</0><1>Toronto · GTA · Hamilton · Kitchener–Cambridge · Muskoka</1>": "<0>© 2026 Ricarti Drywall · Registrata presso il WSIB · Assicurazione RC generale commerciale da 5 milioni di CAD</0><1>Toronto · GTA · Hamilton · Kitchener–Cambridge · Muskoka</1>",
   "Professional crews, workplace safety, $5M liability insurance, and documented project scopes.": "Squadre professionali, sicurezza sul lavoro, assicurazione RC da 5 milioni di CAD e capitolati di progetto documentati.",
-  "The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and $5M liability insurance before day one.": "L’impresa di isolamento, orditure in acciaio e cartongesso per case unifamiliari, bifamiliari e blocchi di villette a schiera. Prezzi dai disegni, certificato WSIB e assicurazione da 5 milioni di CAD prima del primo giorno."
+  "The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and $5M liability insurance before day one.": "L’impresa di isolamento, orditure in acciaio e cartongesso per case unifamiliari, bifamiliari e blocchi di villette a schiera. Prezzi dai disegni, certificato WSIB e assicurazione da 5 milioni di CAD prima del primo giorno.",
+  "Drywall · Insulation · Steel Framing · Architectural Finishing": "Cartongesso · Isolamento · Strutture in acciaio · Finiture architettoniche",
+  "<0>Perfection <1>Starts Here!</1></0><2>Premium Drywall, Insulation, Steel Framing &amp; Architectural Finishing.</2>": "<0>Perfection <1>Starts Here!</1></0><2>Cartongesso, isolamento, strutture in acciaio e finiture architettoniche di alta gamma.</2>"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2348,7 +2350,8 @@
   "Cris Ricarti": "Cris Ricarti",
   "Yes. Ricarti Drywall carries $5 million in commercial general liability insurance and is registered with the WSIB. Builders receive our WSIB clearance certificate and certificate of insurance before work begins.": "Sì. Ricarti Drywall ha un’assicurazione di responsabilità civile generale commerciale da 5 milioni di CAD ed è registrata presso il WSIB, l’ente assicurativo contro gli infortuni sul lavoro dell’Ontario. Le imprese ricevono il nostro certificato di regolarità WSIB e il certificato assicurativo prima dell’inizio dei lavori.",
   "Professional crews, workplace safety, $5M liability insurance, and documented project scopes.": "Squadre professionali, sicurezza sul lavoro, assicurazione RC da 5 milioni di CAD e capitolati di progetto documentati.",
-  "The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and $5M liability insurance before day one.": "L’impresa di isolamento, orditure in acciaio e cartongesso per case unifamiliari, bifamiliari e blocchi di villette a schiera. Prezzi dai disegni, certificato WSIB e assicurazione da 5 milioni di CAD prima del primo giorno."
+  "The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and $5M liability insurance before day one.": "L’impresa di isolamento, orditure in acciaio e cartongesso per case unifamiliari, bifamiliari e blocchi di villette a schiera. Prezzi dai disegni, certificato WSIB e assicurazione da 5 milioni di CAD prima del primo giorno.",
+  "Drywall · Insulation · Steel Framing · Architectural Finishing": "Cartongesso · Isolamento · Strutture in acciaio · Finiture architettoniche"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTO O DISEGNI (FACOLTATIVO)\":\"DISEGNI (PDF)\"",

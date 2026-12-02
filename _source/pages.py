@@ -216,8 +216,8 @@ def home():
 <div class="rd-hero-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="rd-hero-in">
 <div class="rd-hero-txt">
-<p class="rd-eyebrow">Drywall · Insulation · Architectural Finishing</p>
-<h1><span class="rd-display">Perfection <em>Starts Here!</em></span><span class="rd-sub">Premium Drywall, Insulation &amp; Architectural Finishing.</span></h1>
+<p class="rd-eyebrow">Drywall · Insulation · Steel Framing · Architectural Finishing</p>
+<h1><span class="rd-display">Perfection <em>Starts Here!</em></span><span class="rd-sub">Premium Drywall, Insulation, Steel Framing &amp; Architectural Finishing.</span></h1>
 </div>
 <div class="rd-hero-bar">
 <p class="rd-hero-facts"><span><b>Est. 2009</b> · family-owned</span><span>Specialists in <b>Level 4 &amp; Level 5</b> Finishing</span><span>GTA · Hamilton · Kitchener–Cambridge · Muskoka</span></p>
