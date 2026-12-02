@@ -14,7 +14,7 @@
 <meta content="Ricarti Drywall | Drywall, aislamiento y acabados en Toronto y el GTA" property="og:title"/>
 <meta content="Empresa familiar desde 2009. Aislamiento, estructura de acero, drywall y acabados Nivel 4 o Nivel 5 para propietarios y constructoras en Toronto, el GTA, Hamilton, Kitchener-Cambridge y Muskoka." property="og:description"/>
 <meta content="https://ricartidrywall.ca/es" property="og:url"/>
-<meta content="https://ricartidrywall.ca/images/hero-d-1600.jpg" property="og:image"/>
+<meta content="https://ricartidrywall.ca/images/hb-3-960.jpg" property="og:image"/>
 <meta content="es_LA" property="og:locale"/>
 <meta content="#161616" name="theme-color"/>
 <link href="/images/monogram-graphite.png" rel="icon" type="image/png"/>
@@ -22,8 +22,7 @@
 <link as="font" crossorigin="" href="/assets/fonts/cormorant-garamond.woff" rel="preload" type="font/woff"/>
 <link as="font" crossorigin="" href="/assets/fonts/archivo.woff" rel="preload" type="font/woff"/>
 <link href="/assets/site.css" rel="stylesheet"/>
-<link as="image" fetchpriority="high" imagesizes="100vw" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" media="(max-width: 700px)" rel="preload" type="image/avif"/>
-<link as="image" fetchpriority="high" imagesizes="100vw" imagesrcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" media="(min-width: 701px)" rel="preload" type="image/avif"/>
+<link as="image" fetchpriority="high" imagesizes="(max-width: 700px) 100vw, 34vw" imagesrcset="/images/hb-3-640.avif 640w, /images/hb-3-960.avif 960w" rel="preload" type="image/avif"/>
 <style>
 .rd-exp-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 .rd-exp-head h2 em{display:block;font-style:italic;color:var(--spruce)}
@@ -287,6 +286,27 @@
 .rd-team .rd-team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:900px){.rd-team-in{grid-template-columns:1fr}}
 @media (max-width:700px){.rd-team .rd-team-grid{grid-template-columns:none}}
+
+.rd-h2-cap{position:absolute;right:var(--pad);top:clamp(108px,15vh,150px);margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(241,237,230,.78);z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+@media (max-width:700px){.rd-h2-cap{top:auto;bottom:calc(100% - 132px);left:var(--pad);right:auto;font-size:10px}}
+
+.rd-hb{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--ink)}
+.rd-hb-p{margin:0;position:relative;overflow:hidden}
+.rd-hb-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rd-hb-1 img{object-position:50% 20%}.rd-hb-2 img{object-position:50% 34%}.rd-hb-3 img{object-position:50% 32%}
+.rd-hb-p figcaption{position:absolute;left:24px;top:clamp(108px,15vh,150px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);text-shadow:0 1px 8px rgba(0,0,0,.6);display:flex;gap:10px;align-items:baseline}
+.rd-hb-n{color:var(--bronze);font-variant-numeric:tabular-nums}
+.rd-hero-shade.rd-hb-shade{background:linear-gradient(90deg,rgba(14,14,14,.6) 0%,rgba(14,14,14,.18) 45%,rgba(14,14,14,0) 70%),linear-gradient(180deg,rgba(14,14,14,.55) 0%,rgba(14,14,14,0) 24%,rgba(14,14,14,0) 46%,rgba(14,14,14,.9) 100%)}
+.rd-hb ~ .rd-h2-cap{top:calc(clamp(108px,15vh,150px) + 30px)}
+@media (max-width:700px){
+ .rd-hb{display:block}
+ .rd-hb-p{position:absolute;inset:0;opacity:0;animation:rdHb 12s infinite}
+ .rd-hb-2{animation-delay:4s}.rd-hb-3{animation-delay:8s}
+ .rd-hb-p figcaption{left:var(--pad);top:132px}
+ .rd-hb ~ .rd-h2-cap{top:160px;bottom:auto}
+}
+@keyframes rdHb{0%{opacity:0}6%{opacity:1}33%{opacity:1}39%{opacity:0}100%{opacity:0}}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.rd-hb-p{animation:none}.rd-hb-3{opacity:1}}
 </style>
 <script type="application/ld+json">
 {
@@ -445,8 +465,8 @@
 </div></dialog>
 <main id="main">
 <section aria-label="Introducción" class="rd-hero">
-<picture><source media="(max-width: 700px)" sizes="100vw" srcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" type="image/avif"><source media="(max-width: 700px)" sizes="100vw" srcset="/images/hero-d-m-720.jpg 720w, /images/hero-d-m-1080.jpg 1080w"><source sizes="100vw" srcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" type="image/avif"><img alt="Una ventana de buhardilla en arco enmarcada por un retorno curvo de drywall, con placas y lista para encintar, en el proyecto Brule en Toronto" class="rd-hero-img" decoding="async" fetchpriority="high" height="1215" sizes="100vw" src="/images/hero-d-1600.jpg" srcset="/images/hero-d-1080.jpg 1080w, /images/hero-d-1600.jpg 1600w, /images/hero-d-2160.jpg 2160w" width="2160"/></source></source></source></picture>
-<div aria-hidden="true" class="rd-hero-shade"></div>
+<div class="rd-hb"><figure class="rd-hb-p rd-hb-1"><picture><source sizes="(max-width: 700px) 100vw, 34vw" srcset="/images/hb-1-640.avif 640w, /images/hb-1-960.avif 960w" type="image/avif"><img alt="Estructura metálica de un techo redondo, Elderwood" decoding="async" height="1800" sizes="(max-width: 700px) 100vw, 34vw" src="/images/hb-1-960.jpg" srcset="/images/hb-1-640.jpg 640w, /images/hb-1-960.jpg 960w" width="960"/></source></picture><figcaption><span class="rd-hb-n">01</span>Steel framing</figcaption></figure><figure class="rd-hb-p rd-hb-2"><picture><source sizes="(max-width: 700px) 100vw, 34vw" srcset="/images/hb-2-640.avif 640w, /images/hb-2-960.avif 960w" type="image/avif"><img alt="El mismo techo redondo con placa y encintado, Elderwood" decoding="async" height="1800" sizes="(max-width: 700px) 100vw, 34vw" src="/images/hb-2-960.jpg" srcset="/images/hb-2-640.jpg 640w, /images/hb-2-960.jpg 960w" width="960"/></source></picture><figcaption><span class="rd-hb-n">02</span>Taped</figcaption></figure><figure class="rd-hb-p rd-hb-3"><picture><source sizes="(max-width: 700px) 100vw, 34vw" srcset="/images/hb-3-640.avif 640w, /images/hb-3-960.avif 960w" type="image/avif"><img alt="El mismo techo redondo con acabado liso, Elderwood" decoding="async" fetchpriority="high" height="1800" sizes="(max-width: 700px) 100vw, 34vw" src="/images/hb-3-960.jpg" srcset="/images/hb-3-640.jpg 640w, /images/hb-3-960.jpg 960w" width="960"/></source></picture><figcaption><span class="rd-hb-n">03</span>Finished</figcaption></figure></div><p class="rd-h2-cap">Un techo, tres etapas · Elderwood</p>
+<div aria-hidden="true" class="rd-hero-shade rd-hb-shade"></div>
 <div aria-hidden="true" class="rd-hero-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="rd-hero-in">
 <div class="rd-hero-txt">
