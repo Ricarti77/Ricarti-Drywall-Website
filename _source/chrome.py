@@ -10,8 +10,8 @@ WA_URL = _SOCIAL['whatsapp']['url'] + '?text=' + _q(_SOCIAL['whatsapp']['message
 SOC_SVG = {
  'whatsapp': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path class="f" d="M9.1 7.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.6.7c-.1.1-.2.3 0 .5.4.7.9 1.3 1.5 1.8.6.5 1.2.9 1.9 1.2.2.1.4 0 .5-.1l.7-.8c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.1-.6 1.4-.5.4-1.1.6-1.8.5-1.2-.2-2.5-.8-3.8-1.9-1.4-1.2-2.4-2.6-2.7-3.9-.2-.7 0-1.4.4-1.9.3-.4.6-.5 1-.5z"/></svg>',
  'instagram': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect class="o" x="3.5" y="3.5" width="17" height="17" rx="5"/><circle class="o" cx="12" cy="12" r="3.9"/><circle class="f" cx="16.9" cy="7.1" r="1.05"/></svg>',
- 'facebook': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect class="o" x="3.5" y="3.5" width="17" height="17" rx="4"/><path class="f" d="M13.4 20.5v-6.3h2.1l.3-2.5h-2.4v-1.6c0-.7.2-1.2 1.2-1.2h1.3V6.7c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.3z"/></svg>',
- 'linkedin': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect class="o" x="3.5" y="3.5" width="17" height="17" rx="4"/><circle class="f" cx="8.6" cy="8.4" r="1.25"/><path class="f" d="M7.5 10.3h2.2v6.9H7.5zM11.2 10.3h2.1v.95c.3-.55 1.05-1.1 2.15-1.1 2.25 0 2.65 1.45 2.65 3.35v3.7h-2.2v-3.3c0-.8 0-1.8-1.1-1.8s-1.3.85-1.3 1.75v3.35h-2.3z"/></svg>',
+ 'facebook': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.6 21.5v-8.2h2.75l.42-3.2H13.6V8.06c0-.93.26-1.56 1.6-1.56h1.7V3.64c-.3-.04-1.31-.13-2.48-.13-2.46 0-4.14 1.5-4.14 4.25v2.36H7.5v3.2h2.78v8.2z"/></svg>',
+ 'linkedin': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="5.4" cy="5.3" r="2.05"/><path class="f" d="M3.65 8.9h3.5v11.4h-3.5zM9.35 8.9h3.35v1.56h.05c.47-.88 1.61-1.8 3.31-1.8 3.54 0 4.2 2.33 4.2 5.36v6.28h-3.5v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67h-3.5z"/></svg>',
 }
 SOC_LABEL = {'whatsapp': 'Message Ricarti Drywall on WhatsApp'}
 SOC_SHORT = {'whatsapp': 'WhatsApp', 'instagram': 'Instagram', 'facebook': 'Facebook', 'linkedin': 'Cris Ricarti · LinkedIn'}
@@ -26,7 +26,7 @@ def social_row(loc, text=False):
         t = '<span class="rd-soc-t">%s</span>' % SOC_SHORT[i] if text else ''
         items.append('<li><a class="rd-soc-%s" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s (opens in a new tab)" title="%s" data-cta="%s" data-cta-loc="%s">%s%s</a></li>'
                      % (i, url, label, label, i, loc, SOC_SVG[i], t))
-    return '<ul class="rd-soc%s">%s</ul>' % (' rd-soc-txt' if text else '', ''.join(items))
+    return '<div class="rd-soc-w"><p class="rd-soc-h">Connect with us</p><ul class="rd-soc">%s</ul></div>' % ''.join(items)
 
 def wa_float():
     return ('<div class="rd-wa-w"><a class="rd-wa" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s (opens in a new tab)" title="%s" data-cta="whatsapp" data-cta-loc="floating">%s<span class="rd-wa-t">WhatsApp</span></a></div>'

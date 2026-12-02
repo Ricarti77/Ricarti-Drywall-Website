@@ -314,20 +314,19 @@ article>header>nav:first-child a{display:inline-block;padding:13px 3px;margin:-1
 /* Task 009: translated labels are longer; keep the Builders/Homeowners header links only where they clear the centred logo */
 @media (max-width:1439px){html:not([lang^="en"]) .rd-hl-x{display:none}}
 /* Task 016 — social & direct contact (icons from content/social.json) */
-.rd-soc{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.rd-soc a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:44px;height:44px;border:1px solid rgba(241,237,230,.22);color:var(--warm);text-decoration:none;transition:border-color .25s var(--ease),color .25s var(--ease),background .25s var(--ease)}
-.rd-soc a:hover,.rd-soc a:focus-visible{border-color:var(--bronze);color:var(--bronze)}
-.rd-soc a:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
-.rd-soc-i{width:20px;height:20px;flex:none}
-.rd-soc-i .o{fill:none;stroke:currentColor;stroke-width:1.4}
+.rd-soc-w{margin:26px 0 0}
+.rd-soc-h{margin:0 0 6px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.rd-soc,.rd-foot .rd-soc{list-style:none;margin:0 0 0 -10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rd-soc a{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;color:var(--warm);text-decoration:none;border:0;background:none;border-radius:2px;transition:color .3s var(--ease),transform .3s var(--ease)}
+.rd-soc a:hover{color:var(--bronze);transform:translateY(-1px)}
+.rd-soc a:focus-visible{color:var(--bronze);outline:1px solid var(--bronze);outline-offset:-4px}
+.rd-soc-i{width:25px;height:25px;flex:none;display:block}
+.rd-soc-i .o{fill:none;stroke:currentColor;stroke-width:1.5}
 .rd-soc-i .f{fill:currentColor;stroke:none}
-.rd-soc-txt a{padding:0 16px 0 13px;font-size:13.5px;letter-spacing:.01em}
-.rd-eq-soc{margin:22px 0 0}
-.rd-eq-soc-k{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze)}
-.rd-eq-soc .rd-soc{margin-top:12px}
-.rd-eq-soc .rd-soc a{color:var(--ink,#1E1D1B);border-color:rgba(30,29,27,.22)}
-.rd-eq-soc .rd-soc a:hover,.rd-eq-soc .rd-soc a:focus-visible{color:#8a6a40;border-color:var(--bronze)}
-.rd-pm-side .rd-soc{margin:14px 0 4px}
+.rd-pm-side .rd-soc-w{margin:20px 0 6px}
+.rd-eq-soc .rd-soc-h{color:#6f675d}
+.rd-eq-soc .rd-soc a{color:var(--ink,#1E1D1B)}
+.rd-eq-soc .rd-soc a:hover,.rd-eq-soc .rd-soc a:focus-visible{color:#8a6a40}
 .rd-wa{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:34;display:flex;align-items:center;gap:0;height:52px;min-width:52px;padding:0 15px;border-radius:26px;background:rgba(30,29,27,.92);border:1px solid rgba(168,134,90,.55);color:var(--warm);text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.18);transition:border-color .25s var(--ease),color .25s var(--ease),opacity .3s,transform .3s var(--ease)}
 .rd-wa .rd-soc-i{width:22px;height:22px}
 .rd-wa-t{max-width:0;overflow:hidden;white-space:nowrap;font-size:13.5px;font-weight:500;transition:max-width .35s var(--ease),margin .35s var(--ease)}
@@ -335,10 +334,7 @@ article>header>nav:first-child a{display:inline-block;padding:13px 3px;margin:-1
 .rd-wa:hover .rd-wa-t,.rd-wa:focus-visible .rd-wa-t{max-width:90px;margin-left:10px}
 .rd-wa:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
 body:has(#rd-form) .rd-wa{display:none}
-@media (max-width:700px){
- .rd-wa{right:12px;bottom:calc(76px + env(safe-area-inset-bottom));height:48px;min-width:48px;padding:0 13px}
- .rd-foot .rd-soc a{min-width:48px;height:48px}
-}
+@media (max-width:700px){.rd-wa{right:12px;bottom:calc(76px + env(safe-area-inset-bottom));height:48px;min-width:48px;padding:0 13px}}
+@media (prefers-reduced-motion:reduce){.rd-soc a,.rd-wa,.rd-wa-t{transition:none}.rd-soc a:hover{transform:none}}
 @media print{.rd-wa{display:none}}
-.rd-foot .rd-soc{display:flex;gap:8px;margin-top:18px}
 @media (min-width:701px){.rd-foot>div{padding-bottom:104px}}

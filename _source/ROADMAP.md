@@ -238,3 +238,4 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Accessibility: 44–48 px targets, translated accessible names + tooltips, "(opens in a new tab)", visible focus ring, decorative SVGs aria-hidden, rel="noopener noreferrer". No third-party scripts.
 - Structured data: Organization sameAs = Instagram + Facebook only; LinkedIn only on the founder Person (Cris Ricarti), never as the company page.
 - Not included: GoHighLevel, paid APIs, chat widgets, automation. WhatsApp final conversation test still pending (owner).
+- 2026-12-02 refinement: borderless standalone brand icons (25 px, ivory → bronze on hover, 46 px click area, focus ring only for keyboard), localized "Connect with us" heading in footer, menu and estimate page (graphite icons on the light estimate page for contrast); floating WhatsApp button unchanged.
