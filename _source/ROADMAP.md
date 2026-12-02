@@ -276,3 +276,11 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Confirmed scopes recorded in content/projects.json (services_performed, 5 languages via _source/confirmed.py) and shown as "Services" on each project; city shown under each project name; ItemList/CreativeWork structured data on the homepage (city only, no addresses or client details).
 - The general scopes do not confirm who executed individual elements (domes, decorative panel mouldings): copy describes what the photographs show.
 - Still open: crew member consent for photos and videos showing faces; confirmation that construction-stage sequences show the same room (Hero B Elderwood ceiling, Elderwood arched window before/after, Sorauren attic).
+
+## FINAL APPROVED HERO SECTION (owner, 2026-12-02) — locked
+- Approved checkpoint: tag `hero-final-approved-2026-12-02` on preview/task-014-final (also branch `checkpoint/hero-final-approved-2026-12-02`).
+- Photograph: Hero Option A, Mississauga Heights sunburst coffered ceiling (images/ha2-d-*, ha2-m-*; centre/right ~10% brighter, left gradient for text). No grid lines, no visible project caption; project named only in the image alt text (5 languages) and the portfolio.
+- Text: eyebrow "Drywall · Insulation · Steel Framing · Architectural Finishing"; slogan "Perfection Starts Here!" (English in all languages); subtitle "Premium Drywall, Insulation, Steel Framing & Architectural Finishing."; facts bar "Est. 2009 · family-owned · Specialists in Level 4 & Level 5 Finishing · GTA · Hamilton · Kitchener–Cambridge · Muskoka"; buttons "Request an Estimate" and "Builders — Send Your Drawings". Translations in tm_*.json.
+- Rule: NO further visual or content changes to the Hero Section without the owner's explicit approval.
+- Backups kept: preview/hero-final-b (one ceiling, three stages) and preview/hero-final-c (site film); original Concept D hero rebuildable with RD_HERO2=d.
+- Not merged into Concept D or main; production unchanged.
