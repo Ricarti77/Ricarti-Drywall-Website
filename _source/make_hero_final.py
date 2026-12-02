@@ -11,8 +11,14 @@ def band(im, cy, ratio):
     W, H = im.size; h = int(W * ratio); t = int(min(max(cy * H - h / 2, 0), H - h)); return im.crop((0, t, W, t + h))
 if 'img' in sys.argv:
     a = Image.open(full('P04_IMG_3804')).convert('RGB')
-    d = band(a, .45, 9 / 16); [save(d, 'ha-d', w) for w in (1080, 1600, 2160)]
-    m = band(a, .42, 2.0); [save(m, 'ha-m', w) for w in (720, 1080)]
+    import numpy as np
+    def lift(im, axis):  # Task 014 final approval: centre/right ~10% brighter, left kept for text contrast
+        f = np.asarray(im).astype(np.float32); n = f.shape[1] if axis == 'x' else f.shape[0]
+        r = np.clip((np.arange(n) / n - .28) / .3, 0, 1) * .10 + 1
+        f *= r[None, :, None] if axis == 'x' else r[::-1][:, None, None] * 0 + (1 + .10 * np.clip(1 - np.abs(np.arange(n) / n - .38) / .4, 0, 1))[:, None, None]
+        return Image.fromarray(np.clip(f, 0, 255).astype(np.uint8))
+    d = lift(band(a, .45, 9 / 16), 'x'); [save(d, 'ha2-d', w) for w in (1080, 1600, 2160)]
+    m = lift(band(a, .42, 2.0), 'y'); [save(m, 'ha2-m', w) for w in (720, 1080)]
     for i, (k, cy) in enumerate((('P01_IMG_8888', .3), ('P01_IMG_6885', .42), ('P01_IMG_8010', .45)), 1):
         im = Image.open(full(k)).convert('RGB'); W, H = im.size
         r = 1800 / 960

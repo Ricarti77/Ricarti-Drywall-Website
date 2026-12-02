@@ -7,7 +7,7 @@ RD_HERO2 selects the concept at build time (unset = approved Concept D hero, unc
 All media are authentic Ricarti Drywall photographs/video from the owner's folder, resized/cropped only.
 The Concept D text, slogan, facts bar, CTAs, grid lines and header are untouched."""
 import os, html
-V = os.environ.get('RD_HERO2', '')
+V = os.environ.get('RD_HERO2', 'a')  # Task 014 final: Option A approved (RD_HERO2=d rebuilds the original Concept D hero)
 esc = lambda s: html.escape(s, quote=True)
 
 A_ALT = 'Sunburst coffered ceiling, finished and ready for paint, on a custom home in Mississauga Heights'
@@ -31,7 +31,7 @@ def _pic(name, ws, alt, w, h, eager, pos='50% 50%', mobile=None):
 
 def hero(default):
     if V == 'a':
-        return (_pic('ha-d', (1080, 1600, 2160), A_ALT, 2160, 1215, True, '50% 50%', mobile=('ha-m', (720, 1080)))
+        return (_pic('ha2-d', (1080, 1600, 2160), A_ALT, 2160, 1215, True, '50% 50%', mobile=('ha2-m', (720, 1080)))
                 + '<p class="rd-h2-cap" aria-hidden="true">%s</p>' % A_CAP)
     if V == 'b':
         panels = ''.join('<figure class="rd-hb-p rd-hb-%d"><picture><source type="image/avif" srcset="/images/hb-%d-640.avif 640w, /images/hb-%d-960.avif 960w" sizes="(max-width: 700px) 100vw, 34vw">'
@@ -96,8 +96,8 @@ def shade_class():
 
 def helmet(default):
     if V == 'a':
-        return ('<link rel="preload" as="image" type="image/avif" imagesrcset="/images/ha-m-720.avif 720w, /images/ha-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
-                '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/ha-d-1080.avif 1080w, /images/ha-d-1600.avif 1600w, /images/ha-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">')
+        return ('<link rel="preload" as="image" type="image/avif" imagesrcset="/images/ha2-m-720.avif 720w, /images/ha2-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
+                '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/ha2-d-1080.avif 1080w, /images/ha2-d-1600.avif 1600w, /images/ha2-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">')
     if V == 'b':
         return '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hb-3-640.avif 640w, /images/hb-3-960.avif 960w" imagesizes="(max-width: 700px) 100vw, 34vw" fetchpriority="high">'
     if V == 'c':
@@ -106,7 +106,7 @@ def helmet(default):
     return default
 
 def og(default):
-    return {'a': 'ha-d-1600.jpg', 'b': 'hb-3-960.jpg', 'c': 'hc-poster-d-1600.jpg'}.get(V, default)
+    return {'a': 'ha2-d-1600.jpg', 'b': 'hb-3-960.jpg', 'c': 'hc-poster-d-1600.jpg'}.get(V, default)
 
 # translations (pt, es, fr, it) for the visible hero text added by the concepts
 TEXT = {

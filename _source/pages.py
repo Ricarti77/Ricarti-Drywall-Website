@@ -210,7 +210,7 @@ def home():
 <h1><span class="rd-display">Perfection <em>Starts Here!</em></span><span class="rd-sub">Premium Drywall, Insulation &amp; Architectural Finishing.</span></h1>
 </div>
 <div class="rd-hero-bar">
-<p class="rd-hero-facts"><span><b>Est. 2009</b> · family-owned</span><span><b>Level 4</b> standard · Level 5 on request</span><span>GTA · Hamilton · Kitchener–Cambridge · Muskoka</span></p>
+<p class="rd-hero-facts"><span><b>Est. 2009</b> · family-owned</span><span>Specialists in <b>Level 4 &amp; Level 5</b> Finishing</span><span>GTA · Hamilton · Kitchener–Cambridge · Muskoka</span></p>
 <p class="rd-hero-cta"><a class="rd-btn rd-btn-l" href="/estimate">Request an Estimate</a><a class="rd-btn-o rd-btn-ol" href="/estimate?type=builder">Builders — Send Your Drawings</a></p>
 </div>
 </div>
@@ -270,7 +270,7 @@ def home():
 <div class="rd-prose">
 <p>Nobody walks into a finished room and admires the drywall. They notice the light from the window, the colour of the paint, the height of the ceiling. If they notice the wall, something has gone wrong: a joint catching the afternoon sun, a ridge along the ceiling, a corner that is not quite straight.</p>
 <details class="rd-more"><summary>Read the full story</summary><div>
-<p>On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so every edge was set with flexible bead and coated by hand, from stilts and from scaffold.</p>
+<p>On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so edges were set with flexible bead and coated by hand, from stilts and from scaffold.</p>
 <p>When the painters arrive, the walls should disappear into the rooms. Which is exactly the point.</p>
 </div></details>
 <p><a class="rd-link" href="/drywall-finishing-toronto">How we finish, and what Level 4 and 5 mean</a></p>

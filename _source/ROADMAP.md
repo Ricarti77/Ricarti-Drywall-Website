@@ -251,3 +251,22 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Videos autoplay muted only when visible, never with reduced motion; pause/play button; no third-party players.
 - Not used: IMG_5964 (private items), 7330C145 (logo burned in), stud-cutting clip (PPE unconfirmed), delivery clip (licence plate / weak), church exterior (no interiors yet).
 - Translations: tm_media.py (captions/alt, section text, derived counts) in PT/ES/FR/IT.
+
+## Task 014 — final consolidation (preview/task-014-final, 2026-12-02), final visual review candidate
+- Hero Option A approved by the owner (Mississauga Heights, sunburst coffered ceiling): centre/right ~10% brighter, left gradient kept; facts bar now "Specialists in Level 4 & Level 5 Finishing" (5 languages). Built by default (hero_final.py, RD_HERO2=a); RD_HERO2=d rebuilds the original Concept D hero. Options B and C kept as backups on preview/hero-final-b and preview/hero-final-c.
+- Portfolio: six projects (Mississauga Heights, Kingsway Crescent, Elderwood, Country Heights, Ellis Park, Sorauren), 69 photos, 5-language captions/descriptions/alt. Kent removed permanently at the owner's request; Brule, Stanton, Lauther, Thompson and the four collections unpublished (data kept), and none of their photos or names appear on any page.
+- Homepage feature is now Mississauga Heights (only work visible in the photographs is described; owner to confirm scope).
+- Retouched copies (originals untouched): Elderwood cover (reframed, floor debris removed, tonal), Sorauren cover (reframed, tonal), homepage feature (crop, tonal, light sharpening). Scripts in _source/retouch.
+- Not merged into Concept D or main. No production, DNS, email or paid-service changes.
+
+## TASK 017 — Instagram Growth, Lead Generation & AI Marketing Automation (documented only, 2026-12-02)
+- Goal: attract genuine customers through Instagram and turn interest into qualified enquiries.
+- Scope to define: content calendar from the Task 014 Instagram inventory (Reels, carousels, transformations, technical demos, ads); profile and highlight structure; lead capture from Instagram to the estimate form / WhatsApp; optional AI-assisted drafting of captions and replies with human approval; reporting.
+- Requirements: crew and client publication permissions first; no fabricated or AI-generated imagery presented as Ricarti work; no automated posting, paid campaigns or paid tools without explicit owner approval.
+- Status: not started. Nothing published or activated.
+
+## TASK 018 — Digital Performance, SEO & Qualified Lead Optimization (documented only, 2026-12-02)
+- Goal: measurable commercial results from the website: more genuine local enquiries, fewer spam and fraudulent submissions.
+- Scope to define: local SEO (Google Business Profile alignment, service-area pages, structured data review); Core Web Vitals and image/video performance; spam and fraud filtering on the estimate form (honeypot, rate limiting, validation, optional challenge); conversion tracking (estimate submissions, calls, WhatsApp, email clicks) with privacy-respecting analytics; lead qualification fields and reporting.
+- Requirements: no paid services or new tracking scripts without owner approval; privacy notice updated before any analytics goes live.
+- Status: not started.

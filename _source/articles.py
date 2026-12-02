@@ -76,7 +76,7 @@ dict(
 <ul><li><b>Foam panels and egg cartons</b> reduce echo inside a room. They do almost nothing to stop sound passing through a wall.</li><li><b>Insulation alone</b> in a standard wall helps a little, but without mass and decoupling the improvement is modest.</li><li><b>Sealing nothing</b>: a high-performance wall with an unsealed gap under the bottom plate leaks noise like an open door.</li></ul>
 <h2>Ceilings are the hard part</h2>
 <p>Footsteps from the floor above are impact noise, carried through the joists. Mineral wool between the joists, resilient channel and two layers of board on the ceiling below make a real difference. Treating the floor above with an underlayment, where that is possible, helps more still.</p>
-<p>On a recent project on Stanton in Toronto we installed mineral wool and steel channel under a sloped ceiling before boarding. If you are planning a room that needs to be quiet, tell us at the <a href="/estimate">site visit</a>; it is far cheaper to build in than to add later.</p>
+<p>If you are planning a room that needs to be quiet, tell us at the <a href="/estimate">site visit</a>; it is far cheaper to build in than to add later.</p>
 '''),
 dict(
  slug='lath-and-plaster-repair-toronto', cat='Older homes', date='2026-11-24', read='5 min',
@@ -96,7 +96,7 @@ dict(
 <h2>Test before you disturb</h2>
 <p>Some older plasters, joint compounds and textured ceiling coatings contain asbestos, and older paint layers may contain lead. Before any demolition or heavy sanding in an older home, have samples tested by a qualified lab. If they come back positive, removal must be handled under Ontario's asbestos regulations by people trained to do it.</p>
 <h2>Keeping the character</h2>
-<p>Plaster walls have a slightly softer, less perfect plane than new drywall, and that is part of an older home's character. When we patch or overboard next to original plaster, we feather the finish so the transition does not show. Crown mouldings and ceiling medallions can be protected and kept, as on a recent ceiling on Lauther Ave in Toronto.</p>
+<p>Plaster walls have a slightly softer, less perfect plane than new drywall, and that is part of an older home's character. When we patch or overboard next to original plaster, we feather the finish so the transition does not show. Crown mouldings and ceiling medallions can be protected and kept.</p>
 <p>Not sure which route suits your house? <a href="/estimate">Book a site visit</a> and we will tell you what we see.</p>
 '''),
 dict(
