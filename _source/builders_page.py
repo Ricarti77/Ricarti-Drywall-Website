@@ -72,8 +72,8 @@ def body():
 <section class="rd-wrap rd-sec" aria-labelledby="caps-h">
 <div class="rd-caps">
 <div class="rd-caps-img">
-<figure class="rd-caps-main">%(img_arch)s<figcaption class="rd-cap">Brule — arched doorway with corner bead.</figcaption></figure>
-<div class="rd-caps-pair"><figure>%(img_ins)s<figcaption class="rd-cap">Stanton — spray foam.</figcaption></figure><figure>%(img_ac)s<figcaption class="rd-cap">Stanton — mineral wool and resilient channel.</figcaption></figure></div>
+<figure class="rd-caps-main">%(img_arch)s<figcaption class="rd-cap">Mississauga Heights — round ceiling with flexible corner bead.</figcaption></figure>
+<div class="rd-caps-pair"><figure>%(img_ins)s<figcaption class="rd-cap">Elderwood — insulated walls before board.</figcaption></figure><figure>%(img_ac)s<figcaption class="rd-cap">Acoustic wall assembly in progress.</figcaption></figure></div>
 </div>
 <div class="rd-caps-txt">
 <p class="rd-kicker">Specialized capabilities</p>
@@ -123,9 +123,9 @@ def body():
 </div></section>
 ''' % dict(motion=media.motion('v-builders-sanding') + media.VIDEO_JS, hero=media.pic('builders-open-floor', '(max-width: 820px) 100vw, 40vw', eager=True), hero_cap=media.caption('builders-open-floor'),
            site=''.join(media.fig(x, '(max-width: 700px) 72vw, 23vw') for x in ['builders-boom-delivery', 'builders-protected-floor', 'builders-tray-finishing', 'builders-commercial-ceilings']),
-           img_arch=img('pf-brule.jpg', 'Arched doorway with corner bead opening onto an arched window, Brule', 1000, 1250, '/images/pf-brule-600.jpg 600w, /images/pf-brule.jpg 1000w', '(max-width: 820px) 100vw, 40vw'),
-           img_ins=img('svc-insulation-480.jpg', 'Spray foam insulation sealing the walls around a window, Stanton', 480, 600),
-           img_ac=img('svc-acoustic-480.jpg', 'A long wall of mineral wool sound insulation behind steel resilient channels, Stanton', 480, 600),
+           img_arch=img('b-mh-bead.jpg', 'Round ceiling edge with flexible corner bead set, Mississauga Heights', 1000, 1250, '/images/b-mh-bead-600.jpg 600w, /images/b-mh-bead.jpg 1000w', '(max-width: 820px) 100vw, 40vw'),
+           img_ins=img('b-ew-insul-480.jpg', 'Insulated walls under open joists and a steel ceiling grid, Elderwood', 480, 600),
+           img_ac=img('b-acoustic-480.jpg', 'Acoustic wall assembly in progress on a shared wall', 480, 600),
            strengths=strengths, caps=caps, steps=steps, areas=areas, faq=faq, send=send)
 
 CSS = '''

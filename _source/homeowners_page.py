@@ -76,8 +76,8 @@ def body():
 <div class="rd-h-why">
 <ul class="rd-h-why-list">%(why)s</ul>
 <div class="rd-h-why-img">
-<div class="rd-h-pair"><figure>%(before)s<figcaption class="rd-cap">Before · Lauther Ave — the old lath-and-plaster ceiling comes down; chandelier wrapped, walls covered.</figcaption></figure>
-<figure>%(after)s<figcaption class="rd-cap">After · the same room — new ceiling taped, original medallion and crown kept.</figcaption></figure></div>
+<div class="rd-h-pair"><figure>%(before)s<figcaption class="rd-cap">Before · Elderwood — the arched window wall in framing.</figcaption></figure>
+<figure>%(after)s<figcaption class="rd-cap">After · the same wall — boarded, with the arch formed and taped.</figcaption></figure></div>
 <blockquote class="rd-b-quote"><p>“Not only was the dry wall installed perfectly they also repaired a lath and plaster wall. Would highly recommend them.”</p><footer>JENNIFER PETURSSON · GOOGLE REVIEW</footer></blockquote>
 </div>
 </div>
@@ -95,7 +95,7 @@ def body():
 <p class="rd-lede">You always know what happens next, and who to call.</p></header>
 <ol class="rd-steps">%(steps)s</ol>
 <div class="rd-h-price">
-<figure>%(thompson)s<figcaption class="rd-cap">Thompson — ceiling work with floors covered.</figcaption></figure>
+<figure>%(thompson)s<figcaption class="rd-cap">Sorauren — finishing under the skylights on stilts.</figcaption></figure>
 <div><h3>What affects your estimate</h3><p class="rd-muted" style="margin:0 0 20px">Every home is different, so we price after we have seen it. These are the things that move the number.</p><dl>%(price)s</dl></div>
 </div>
 </section>
@@ -121,9 +121,9 @@ def body():
 </div></section>
 ''' % dict(motion=media.motion('v-home-protection') + media.VIDEO_JS, hero=media.pic('home-vaulted-bedroom', '(max-width: 820px) 100vw, 40vw', eager=True), hero_cap=media.caption('home-vaulted-bedroom'),
            care=''.join(media.fig(x, '(max-width: 700px) 72vw, 23vw') for x in ['home-protected-hallway', 'home-sealed-room', 'home-lit-niches', 'home-smooth-walls']),
-           before=img('lauther-01.jpg', 'Crew taking down a failing lath-and-plaster ceiling, chandelier wrapped and walls protected, Lauther Ave', 900, 1600),
-           after=img('lauther-02.jpg', 'New drywall ceiling taped around the original plaster medallion and crown moulding, Lauther Ave', 900, 1600),
-           thompson=img('thompson-01.jpg', 'Finisher on stilts skimming a ceiling with floors covered, Thompson', 900, 1600),
+           before=img('ho-before-ew.jpg', 'Arched window wall in framing, Elderwood', 900, 1600),
+           after=img('ho-after-ew.jpg', 'The same arched window wall boarded and taped, Elderwood', 900, 1600),
+           thompson=img('ho-sor-stilts.jpg', 'Two finishers on stilts under the skylights, Sorauren', 900, 1600),
            svc=svc, why=why, steps=steps, price=price, faq=faq, guides=guides)
 
 CSS = '''

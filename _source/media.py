@@ -31,6 +31,8 @@ PHOTOS = {
  'arch-curved-stair': ('05_IMG_9789', 'Curved wall following a staircase.', '50% 45%'),
  'arch-curve-measure': ('05_IMG_8684', 'Checking a curved detail with a tape measure.', '50% 45%'),
  # Acoustic & Soundproofing
+ 'acoustic-wall-assembly': ('06_IMG_0865', 'Acoustic wall assembly in progress on a shared wall.', '50% 50%'),
+ 'acoustic-cavities': ('P01_IMG_3483', 'Insulated wall cavities beside steel studs, Elderwood.', '50% 55%'),
  'acoustic-crew-board': ('06_IMG_0860', 'Crew installing sound-control board on a wall.', '50% 50%'),
  'acoustic-full-wall': ('06_IMG_0859', 'A full wall of sound-control board, before drywall.', '50% 45%'),
  'acoustic-long-room': ('06_IMG_8473', 'Sound-control board along the lower wall of a long room.', '50% 55%'),

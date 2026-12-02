@@ -208,7 +208,7 @@ MEDIA = {
  'insulation': dict(hero='insulation-foam-basement', photos=['insulation-foam-joists', 'insulation-foam-room', 'insulation-walls-joists', 'insulation-foam-steel-grid']),
  'finishing': dict(hero='finishing-vault-skylights', photos=['finishing-stilts-skim', 'finishing-pole-sanding', 'finishing-skylight-vault', 'finishing-tray-ceiling'], video='v-finishing-raking-light'),
  'architectural': dict(hero='arch-sunburst-ceiling', photos=['arch-groin-vault', 'arch-quatrefoil', 'arch-curved-stair', 'arch-curve-measure'], video='v-arch-dome-crew'),
- 'acoustic': dict(hero='acoustic-crew-board', photos=['acoustic-full-wall', 'acoustic-long-room', 'stanton-05', 'svc-acoustic']),
+ 'acoustic': dict(hero='acoustic-crew-board', photos=['acoustic-full-wall', 'acoustic-long-room', 'acoustic-wall-assembly', 'acoustic-cavities']),
  'framing': dict(hero='framing-sunrise', photos=['framing-steel-room', 'framing-ceiling-grid', 'framing-laying-track', 'framing-basement-grid'], video='v-framing-steel-walk'),
 }
 

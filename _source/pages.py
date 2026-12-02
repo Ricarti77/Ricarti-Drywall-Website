@@ -143,7 +143,7 @@ EXPERTISE = [
  ('Architectural Finishing', 'Trimless details, shadow reveals, custom curves, integrated air vents, frameless lighting details, and specialized architectural drywall solutions.',
   'svc2-architectural', 'Interlaced curves set into a tray ceiling, Mississauga Heights', '/architectural-drywall-finishing-toronto', 'Explore Service'),
  ('Acoustic &amp; Soundproofing Systems', 'Acoustic insulation, resilient channels, sound isolation assemblies, and specialized noise control solutions.',
-  'svc2-acoustic', 'A long wall of mineral wool sound insulation behind steel resilient channels, Stanton, Toronto', '/soundproofing-toronto', 'Explore Service'),
+  'svc3-acoustic', 'A long wall of mineral wool sound insulation behind steel resilient channels, Stanton, Toronto', '/soundproofing-toronto', 'Explore Service'),
  ('Metal Stud Framing', 'Precision steel stud framing for custom homes, residential renovations, and selected commercial projects.',
   'svc2-framing', 'Steel stud walls rising along the glazing, Country Heights', '/metal-stud-framing-toronto', 'Explore Service'),
 ]
@@ -281,7 +281,7 @@ def home():
 
 <section class="rd-wrap rd-sec" aria-labelledby="notes-h">
 <div class="rd-notes">
-<figure style="margin:0">%(stanton)s<figcaption class="rd-cap">Stanton, Toronto — mineral wool and steel channel, before board.</figcaption></figure>
+<figure style="margin:0">%(stanton)s<figcaption class="rd-cap">Elderwood — insulated walls under the steel ceiling grid, before board.</figcaption></figure>
 <div>
 <p class="rd-kicker">Field notes · under the board</p>
 <h2 id="notes-h" class="rd-h2">The best work on a job is the work you <em>never see.</em></h2>
@@ -305,7 +305,7 @@ def home():
 
 <section class="rd-wrap rd-sec" aria-label="From the owner">
 <div class="rd-letter">
-<figure style="margin:0">%(thompson)s<figcaption class="rd-cap">On site on Thompson, Toronto.</figcaption></figure>
+<figure style="margin:0">%(thompson)s<figcaption class="rd-cap">On site at Mississauga Heights.</figcaption></figure>
 <div style="max-width:680px">
 <p class="rd-kicker">A note from the owner</p>
 <blockquote>[Draft — rewrite in your own words.] I want to be judged on the last coat, not the quote. Every house we finish carries our name, so I walk every room with you before we leave, and I tell you plainly if a wall needs more work than you were told.</blockquote>
@@ -323,10 +323,10 @@ def home():
 </section>
 </main>
 ''' % dict(hero=hero_final.hero(hero) , hshade=hero_final.shade_class(), team=TEAM_HTML(),
-           feat=img('feat-kingsway.jpg', 'Taped and sanded walls in a sunlit room, Kingsway Crescent', w=2160, h=1215),
+           feat=img('feat2-kingsway.jpg', 'Taped walls around a pair of French doors, Kingsway Crescent', w=2160, h=1215),
            kent2=img('kingsway-review.jpg', 'Finisher reviewing a wall in the window light, Kingsway Crescent'),
-           stanton=img('stanton-03.jpg', 'Mineral wool insulation behind steel resilient channel, Stanton, Toronto'),
-           thompson=img('thompson-01.jpg', 'A finisher on stilts skimming a ceiling, Thompson, Toronto'),
+           stanton=img('notes-ew-insul.jpg', 'Insulated walls under a steel ceiling grid, before board, Elderwood'),
+           thompson=img('onsite-mh.jpg', 'Finisher on stilts taping a ceiling joint, Mississauga Heights'),
            q0=REVIEWS[0][1], n0=REVIEWS[0][0].upper(), expertise=expertise, portfolio=portfolio.section(), cards=''.join(card(a) for a in ARTICLES[:3]),
            quotes=quotes, gmaps=GMAPS, faq=faq_html())
     body += closing() + hero_final.js()

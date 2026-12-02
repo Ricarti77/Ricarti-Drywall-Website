@@ -5,7 +5,7 @@ dict(
  slug='spray-foam-vs-batt-insulation', cat='Insulation', date='2026-11-24', read='6 min',
  title='Spray foam or batts: which goes where, and why',
  desc='Closed-cell foam, open-cell foam, mineral wool and fibreglass batts compared for Toronto homes: where each one earns its cost, and where it does not.',
- image='brule-06.jpg', alt='Closed-cell spray foam applied between roof rafters, Brule, Toronto',
+ image='art-insul.jpg', alt='Insulated walls under open joists, Kingsway Crescent',
  short='Use closed-cell spray foam where space is tight or moisture is a risk: rim joists, cathedral ceilings, below-grade walls. Batts, mineral wool or fibreglass, are the better value in ordinary stud walls and open attic floors. Most good houses use both.',
  body='''
 <p>Most homeowners are told to choose between spray foam and batts as if it were one decision for the whole house. It is not. A well insulated house is usually a mix, and the skill is in putting each material where it works hardest for its cost.</p>
@@ -58,7 +58,7 @@ dict(
  slug='soundproofing-a-room', cat='Sound', date='2026-11-24', read='5 min',
  title='Soundproofing a room: what actually works',
  desc='Mass, decoupling, absorption and sealing: the four things that make a wall or ceiling quieter, and the popular fixes that do very little.',
- image='stanton-05.jpg', alt='Mineral wool sound insulation behind steel resilient channel on a sloped ceiling, Stanton, Toronto',
+ image='art-acoustic.jpg', alt='Acoustic wall assembly in progress on a shared wall',
  short='A quieter wall needs four things: more mass (extra or sound-rated board), decoupling (resilient channel or separate studs), absorption (mineral wool in the cavity) and airtight sealing with acoustic sealant. Foam panels and egg cartons change echo inside a room, not noise through the wall.',
  body='''
 <p>Home offices, media rooms, nurseries next to a busy hallway, basement suites under a family room: more of our homeowner projects now include some kind of sound control. The good news is that the methods are well understood. The bad news is that a lot of what is sold as soundproofing does very little.</p>
@@ -82,7 +82,7 @@ dict(
  slug='lath-and-plaster-repair-toronto', cat='Older homes', date='2026-11-24', read='5 min',
  title='Lath and plaster in older Toronto homes: repair, cover or replace?',
  desc='Patch, skim, overboard with drywall or strip to the studs: how to decide what to do with the plaster walls and ceilings in a pre-war Toronto house.',
- image='lauther-01.jpg', alt='Old plaster ceiling being removed to expose wood lath, Lauther Ave, Toronto',
+ image='art-taping.jpg', alt='Taping an upper wall on stilts, Mississauga Heights',
  short='Small cracks and holes in sound plaster can be patched. Sagging or widely cracked ceilings are usually overboarded with drywall or stripped and replaced. Strip to the studs when the walls are open for wiring, plumbing or insulation anyway. Test for asbestos before disturbing old plaster or textured coatings.',
  body='''
 <p>Much of Toronto's housing was built with plaster over wood lath: thin strips nailed across the studs, with plaster pushed through the gaps to grip. Done well, it lasts a century. When it starts to fail, homeowners face a choice between keeping it and replacing it, and the right answer depends on what is failing and what else is happening in the house.</p>
@@ -103,7 +103,7 @@ dict(
  slug='what-a-drywall-subcontractor-needs-to-price-your-project', cat='For builders', date='2026-11-24', read='4 min',
  title='What your drywall sub needs to price a townhouse block accurately',
  desc='Drawings, finish spec, fire separations, ceiling heights and board-ready dates: the information that turns a drywall bid from a guess into a number you can hold.',
- image='stanton-01.jpg', alt='Open-joist ground floor of a house under construction before insulation and board, Stanton, Toronto',
+ image='art-openfloor.jpg', alt='Open floor with the steel ceiling grid in place, before board, Elderwood',
  short='Send architectural drawings with sections, the finish level by area, fire-rated assemblies between units, ceiling heights and bulkheads, the board-ready date and phasing, and site conditions such as access, heat and hoisting. Missing any of these is where change orders come from.',
  body='''
 <p>Most drywall disputes on new builds start at the bid. A number priced from a floor plan and a guess will be wrong somewhere, and the difference shows up later as an extra. Here is what we ask builders and site supers for, and why.</p>
