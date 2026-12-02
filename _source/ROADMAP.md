@@ -231,3 +231,10 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Analytics: keep existing data-cta attributes (whatsapp, instagram, facebook, linkedin) for click tracking; no personal data.
 - Out of scope now: GoHighLevel, paid APIs (WhatsApp Cloud API), chat widgets, AI automation, automated replies. CRM integration and centralized communications come in a later phase (Task 012+).
 - Acceptance: links verified on desktop/iOS/Android in all 5 languages; WhatsApp opens the app (mobile) or WhatsApp Web (desktop) with the pre-filled message; no layout shift; Lighthouse accessibility unchanged or better.
+
+## Task 016 — implemented on preview/task-016-social (2026-12-02), awaiting approval
+- Central config: _source/content/social.json (URLs, owner type, structured-data role, WhatsApp messages in 5 languages). chrome.py reads it; social_lang.py localizes the WhatsApp pre-filled message per language after translation.
+- Placement: footer contact column (icon row), mobile/desktop menu panel (icon row), estimate page "Prefer a quick message?" (icons + labels), discreet floating WhatsApp button (expands on hover/focus; above the mobile call bar; hidden on the estimate form page; hidden in print).
+- Accessibility: 44–48 px targets, translated accessible names + tooltips, "(opens in a new tab)", visible focus ring, decorative SVGs aria-hidden, rel="noopener noreferrer". No third-party scripts.
+- Structured data: Organization sameAs = Instagram + Facebook only; LinkedIn only on the founder Person (Cris Ricarti), never as the company page.
+- Not included: GoHighLevel, paid APIs, chat widgets, automation. WhatsApp final conversation test still pending (owner).

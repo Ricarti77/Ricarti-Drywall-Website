@@ -2,7 +2,35 @@
 import json as _jn, os as _on
 _json_nav = _jn.load(open(_on.path.join(_on.path.dirname(_on.path.abspath(__file__)), 'content', 'navigation.json')))
 
-IG = 'https://www.instagram.com/ricarti_drywall/'
+_SOCIAL = _jn.load(open(_on.path.join(_on.path.dirname(_on.path.abspath(__file__)), 'content', 'social.json')))
+IG = [x for x in _SOCIAL['profiles'] if x['id'] == 'instagram'][0]['url']
+# Task 016: WhatsApp click-to-chat with a pre-filled message. The English text is replaced per language by social_lang.py after translation.
+from urllib.parse import quote as _q
+WA_URL = _SOCIAL['whatsapp']['url'] + '?text=' + _q(_SOCIAL['whatsapp']['message']['en'])
+SOC_SVG = {
+ 'whatsapp': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path class="f" d="M9.1 7.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.6.7c-.1.1-.2.3 0 .5.4.7.9 1.3 1.5 1.8.6.5 1.2.9 1.9 1.2.2.1.4 0 .5-.1l.7-.8c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.1-.6 1.4-.5.4-1.1.6-1.8.5-1.2-.2-2.5-.8-3.8-1.9-1.4-1.2-2.4-2.6-2.7-3.9-.2-.7 0-1.4.4-1.9.3-.4.6-.5 1-.5z"/></svg>',
+ 'instagram': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect class="o" x="3.5" y="3.5" width="17" height="17" rx="5"/><circle class="o" cx="12" cy="12" r="3.9"/><circle class="f" cx="16.9" cy="7.1" r="1.05"/></svg>',
+ 'facebook': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect class="o" x="3.5" y="3.5" width="17" height="17" rx="4"/><path class="f" d="M13.4 20.5v-6.3h2.1l.3-2.5h-2.4v-1.6c0-.7.2-1.2 1.2-1.2h1.3V6.7c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.3z"/></svg>',
+ 'linkedin': '<svg class="rd-soc-i" viewBox="0 0 24 24" aria-hidden="true"><rect class="o" x="3.5" y="3.5" width="17" height="17" rx="4"/><circle class="f" cx="8.6" cy="8.4" r="1.25"/><path class="f" d="M7.5 10.3h2.2v6.9H7.5zM11.2 10.3h2.1v.95c.3-.55 1.05-1.1 2.15-1.1 2.25 0 2.65 1.45 2.65 3.35v3.7h-2.2v-3.3c0-.8 0-1.8-1.1-1.8s-1.3.85-1.3 1.75v3.35h-2.3z"/></svg>',
+}
+SOC_LABEL = {'whatsapp': 'Message Ricarti Drywall on WhatsApp'}
+SOC_SHORT = {'whatsapp': 'WhatsApp', 'instagram': 'Instagram', 'facebook': 'Facebook', 'linkedin': 'Cris Ricarti · LinkedIn'}
+
+def social_links():
+    """[(id, url, accessible label)] in display order: WhatsApp first, then approved profiles."""
+    return [('whatsapp', WA_URL, SOC_LABEL['whatsapp'])] + [(x['id'], x['url'], x['label']) for x in _SOCIAL['profiles']]
+
+def social_row(loc, text=False):
+    items = []
+    for i, url, label in social_links():
+        t = '<span class="rd-soc-t">%s</span>' % SOC_SHORT[i] if text else ''
+        items.append('<li><a class="rd-soc-%s" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s (opens in a new tab)" title="%s" data-cta="%s" data-cta-loc="%s">%s%s</a></li>'
+                     % (i, url, label, label, i, loc, SOC_SVG[i], t))
+    return '<ul class="rd-soc%s">%s</ul>' % (' rd-soc-txt' if text else '', ''.join(items))
+
+def wa_float():
+    return ('<div class="rd-wa-w"><a class="rd-wa" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s (opens in a new tab)" title="%s" data-cta="whatsapp" data-cta-loc="floating">%s<span class="rd-wa-t">WhatsApp</span></a></div>'
+            % (WA_URL, SOC_LABEL['whatsapp'], SOC_LABEL['whatsapp'], SOC_SVG['whatsapp']))
 SEARCH_SVG = '<svg class="rd-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
 IG_SVG = '<svg class="rd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>'
 
@@ -68,7 +96,8 @@ HEADER = '''<div><a class="rd-skip" href="#main">%(skip)s</a></div>
 <details class="rd-pm-svcd" open><summary><span>%(svc_l)s</span>%(caret)s</summary><ol class="rd-pm-svc">%(svc)s</ol><a class="rd-pm-all" href="/#services">%(svc_all)s →</a></details>
 <div class="rd-pm-side">
 <img src="/images/svc-architectural-480.jpg" alt="" width="480" height="600" loading="lazy" decoding="async">
-<address><a href="tel:+16474821139" data-cta="call" data-cta-loc="menu">(647) 482-1139</a><br><a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="menu">cris@ricartidrywall.ca</a><br><a href="%(ig)s" rel="noopener">Instagram · @ricarti_drywall</a></address>
+<address><a href="tel:+16474821139" data-cta="call" data-cta-loc="menu">(647) 482-1139</a><br><a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="menu">cris@ricartidrywall.ca</a></address>
+%(soc_menu)s
 <nav class="rd-mlangs" aria-label="%(lang_l)s">%(langs_s)s</nav>
 <a class="rd-pm-est" href="/estimate" data-cta="estimate" data-cta-loc="menu">%(est)s</a>
 </div>
@@ -114,6 +143,7 @@ def header(active='', lang='en', alts=None, over=False):
            svc_l=t['svc_label'], svc_all=t['svc_all'], who=t['who'], who_links=''.join(_a(h, x, active) for h, x in t['who_links']),
            svc_cur=' class="is-active"' if active in SVC_URLS else '', est_s=t['est_short'],
            nav=''.join(_a(h, x, active, ' class="%s"' % c if c else '') for h, x, c in t['nav']), enq=t['enq'], ssvg=SEARCH_SVG, sph=t['search_ph'], close=t['close'], sugg=t['sugg'],
+           soc_menu=social_row('menu'),
            sugglinks=''.join('<a href="/search?q=%s">%s</a>' % (s.replace(' ', '+'), s) for s in t['sugg_list']))
 
 # Project album: every photo, grouped by project (street and city only, never house numbers).
@@ -138,11 +168,12 @@ FOOTER = '''<footer class="rd-foot"><div><div class="rd-cols">
 <div class="rd-f-brand"><img src="/images/lockup-plaster-refined.png" alt="Ricarti Drywall" width="203" height="40" loading="lazy" style="height:40px;width:auto;display:block"><em>%(slogan)s</em><p>%(blurb)s</p></div>
 <div><h2>%(fs)s</h2><ul>%(services)s</ul></div>
 <div><h2>%(fc)s</h2><ul>%(company)s</ul></div>
-<address id="contact" style="font-style:normal"><h2>%(fct)s</h2><p style="margin:0;line-height:1.8">56 Hartley Ave<br>York, ON M6E 4E8<br><a href="tel:+16474821139" data-cta="call" data-cta-loc="footer">(647) 482-1139</a><br><a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="footer">cris@ricartidrywall.ca</a><br><a href="%(ig)s" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/ricartidrywall" rel="noopener">Facebook</a> · <a href="https://wa.me/16474821139" rel="noopener" data-cta="whatsapp" data-cta-loc="footer">WhatsApp</a><br><span>%(hours)s</span></p></address>
+<div class="rd-f-contact"><address id="contact" style="font-style:normal"><h2>%(fct)s</h2><p style="margin:0;line-height:1.8">56 Hartley Ave<br>York, ON M6E 4E8<br><a href="tel:+16474821139" data-cta="call" data-cta-loc="footer">(647) 482-1139</a><br><a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="footer">cris@ricartidrywall.ca</a><br><span>%(hours)s</span></p></address>%(soc)s</div>
 </div>
 <div class="rd-fine"><span>%(legal)s</span><span>%(region)s</span></div>
 <div class="rd-fine" style="border:0;margin-top:0"><nav class="rd-flangs" aria-label="Language">%(langs)s</nav><p>%(disc)s</p></div>
 </div></footer>
+%(wa)s
 <nav class="rd-mbar" aria-label="Contact"><a href="tel:+16474821139" data-cta="call" data-cta-loc="mobile-bar">%(psvg)s%(call)s</a><a href="/estimate" data-cta="estimate" data-cta-loc="mobile-bar">%(est)s</a></nav>
 '''
 
@@ -151,4 +182,4 @@ def footer(lang='en', alts=None, note=None):
     li = lambda items: ''.join('<li><a href="%s">%s</a></li>' % (h, x.replace('&', '&amp;')) for h, x in items)
     return FOOTER % dict(blurb=t['f_blurb'], fs=t['f_services'], fc=t['f_company'], fct=t['f_contact'], services=li(t['services']), company=li(t['company']),
            ig=IG, hours=t['hours'], legal=t['legal'], langs=lang_links(lang, alts), disc=note or t['disclaimer'], call=t['call'], est=t['est_short'],
-           slogan=t['slogan'], region=t['region'], psvg=PHONE_SVG)
+           slogan=t['slogan'], region=t['region'], psvg=PHONE_SVG, soc=social_row('footer'), wa=wa_float())

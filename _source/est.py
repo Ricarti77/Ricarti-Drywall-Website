@@ -35,6 +35,7 @@ BODY = '''
 <h1 id="est-h">Tell us about the <em>job.</em></h1>
 <p class="rd-eq-lede">Homeowners: a few details and some photos are enough to start. Builders and contractors: send your drawings for pricing.</p>
 <p class="rd-eq-alt">Rather talk? <a href="tel:+16474821139" data-cta="call" data-cta-loc="estimate">Call (647) 482-1139</a> or <a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="estimate">email cris@ricartidrywall.ca</a>.</p>
+<div class="rd-eq-soc"><p class="rd-eq-soc-k">Prefer a quick message?</p>%(soc)s</div>
 <ol class="rd-eq-steps">
 <li><span>01</span><span>We read your enquiry and contact you to confirm the details.</span></li>
 <li><span>02</span><span>A site visit, or a first look at your photos and drawings.</span></li>
@@ -224,7 +225,8 @@ def main():
         ptypes='\n'.join(opt(v, t) for v, t in PTYPES),
         htimes='\n'.join(opt(v, t) for v, t in HTIMES),
         btimes='\n'.join(opt(v, t) for v, t in BTIMES),
-        services='\n'.join(chk('services', v, t, p) for v, t, p in SERVICES))
+        services='\n'.join(chk('services', v, t, p) for v, t, p in SERVICES),
+        soc=chrome.social_row('estimate', text=True))
     js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'estimate.js')).read()
     body = body + '<script>\n' + js + '\n</script>\n'
     build.write_page('/estimate', 'Request an estimate or send drawings | Ricarti Drywall',

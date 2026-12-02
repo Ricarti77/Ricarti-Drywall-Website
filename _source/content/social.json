@@ -1,0 +1,22 @@
+{
+  "_note": "Single source of truth for social and direct-contact links (Task 016). Approved by the owner 2026-11-27. Change URLs here only.",
+  "whatsapp": {
+    "number": "16474821139",
+    "url": "https://wa.me/16474821139",
+    "owner": "company",
+    "structured_data": false,
+    "status": "approved; final conversation test pending",
+    "message": {
+      "en": "Hello Ricarti Drywall! I would like to discuss an upcoming project.",
+      "pt": "Olá, Ricarti Drywall! Gostaria de conversar sobre um próximo projeto.",
+      "es": "¡Hola, Ricarti Drywall! Me gustaría hablar sobre un próximo proyecto.",
+      "fr": "Bonjour Ricarti Drywall ! J’aimerais discuter d’un projet à venir.",
+      "it": "Ciao Ricarti Drywall! Vorrei parlare di un prossimo progetto."
+    }
+  },
+  "profiles": [
+    {"id": "instagram", "url": "https://www.instagram.com/ricarti_drywall/", "owner": "company", "structured_data": "organization", "label": "Ricarti Drywall on Instagram", "status": "approved and tested"},
+    {"id": "facebook", "url": "https://www.facebook.com/ricartidrywall", "owner": "company", "structured_data": "organization", "label": "Ricarti Drywall on Facebook", "status": "approved and tested"},
+    {"id": "linkedin", "url": "https://www.linkedin.com/in/cris-ricarti-59a49830/", "owner": "founder", "structured_data": "founder", "label": "Cris Ricarti, Founder, on LinkedIn", "status": "approved; founder's professional profile, not the company page"}
+  ]
+}

@@ -53,11 +53,11 @@ BUSINESS = {
     "telephone": "+1-647-482-1139",
     "email": "cris@ricartidrywall.ca",
     "foundingDate": "2009",
-    "founder": {"@type": "Person", "name": "Cris Ricarti", "jobTitle": "Owner"},
+    "founder": {"@type": "Person", "name": "Cris Ricarti", "jobTitle": "Owner", "sameAs": [x['url'] for x in chrome._SOCIAL['profiles'] if x['structured_data'] == 'founder']},
     "description": "Family-owned insulation, steel framing, drywall and finishing contractor for homeowners and builders across the Greater Toronto Area, Hamilton, Kitchener-Cambridge and Muskoka.",
     "address": {"@type": "PostalAddress", "streetAddress": "56 Hartley Ave", "addressLocality": "York", "addressRegion": "ON", "postalCode": "M6E 4E8", "addressCountry": "CA"},
     "areaServed": ["Toronto", "Greater Toronto Area", "Hamilton", "Kitchener", "Waterloo", "Cambridge", "Muskoka"],
-    "sameAs": ["https://www.instagram.com/ricarti_drywall/", "https://www.facebook.com/ricartidrywall"],
+    "sameAs": [x['url'] for x in chrome._SOCIAL['profiles'] if x['structured_data'] == 'organization'],
     "knowsAbout": ["Drywall installation", "Drywall taping and finishing", "Level 5 drywall finish", "Spray foam insulation", "Batt insulation", "Steel stud framing", "Soundproofing", "Lath and plaster repair"],
 }
 

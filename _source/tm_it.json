@@ -1072,7 +1072,15 @@
   "Enquiry form": "Modulo di richiesta",
   "Request an estimate or send drawings | Ricarti Drywall": "Richiedi un preventivo o invia i disegni | Ricarti Drywall",
   "Please do not send it again yet. Email <0>cris@ricartidrywall.ca</0> or call <1>(647) 482-1139</1> and mention your reference, and we will check whether it arrived.": "Per favore, non inviatela di nuovo per ora. Scrivete a <0>cris@ricartidrywall.ca</0> o chiamate il <1>(647) 482-1139</1> indicando il riferimento, e verificheremo se è arrivata.",
-  "We use the details you send only to reply to your enquiry and to prepare your estimate. Your enquiry is sent through our website's secure server and our email delivery provider (Resend, United States) to Ricarti Drywall's business email, and we email you a confirmation; files you upload are kept in private storage and are not publicly accessible. We do not sell your information. To see, correct or delete it, email <0>cris@ricartidrywall.ca</0>.": "Usiamo i dati che inviate solo per rispondere alla richiesta e preparare il preventivo. La richiesta viene inviata tramite il server sicuro del nostro sito e il nostro servizio di invio email (Resend, Stati Uniti) all’email aziendale di Ricarti Drywall, e vi inviamo una conferma; i file caricati sono conservati in un archivio privato e non sono accessibili pubblicamente. Non vendiamo i vostri dati. Per consultarli, correggerli o cancellarli, scrivete a <0>cris@ricartidrywall.ca</0>."
+  "We use the details you send only to reply to your enquiry and to prepare your estimate. Your enquiry is sent through our website's secure server and our email delivery provider (Resend, United States) to Ricarti Drywall's business email, and we email you a confirmation; files you upload are kept in private storage and are not publicly accessible. We do not sell your information. To see, correct or delete it, email <0>cris@ricartidrywall.ca</0>.": "Usiamo i dati che inviate solo per rispondere alla richiesta e preparare il preventivo. La richiesta viene inviata tramite il server sicuro del nostro sito e il nostro servizio di invio email (Resend, Stati Uniti) all’email aziendale di Ricarti Drywall, e vi inviamo una conferma; i file caricati sono conservati in un archivio privato e non sono accessibili pubblicamente. Non vendiamo i vostri dati. Per consultarli, correggerli o cancellarli, scrivete a <0>cris@ricartidrywall.ca</0>.",
+  "56 Hartley Ave<0/>York, ON M6E 4E8<1/><2>(647) 482-1139</2><3/><4>cris@ricartidrywall.ca</4><5/><6>[Mon–Fri hours]</6>": "56 Hartley Ave<0/>York, ON M6E 4E8<1/><2>(647) 482-1139</2><3/><4>cris@ricartidrywall.ca</4><5/><6>[Orari dal lunedì al venerdì]</6>",
+  "<0>(647) 482-1139</0><1/><2>cris@ricartidrywall.ca</2>": "<0>(647) 482-1139</0><1/><2>cris@ricartidrywall.ca</2>",
+  "<0><1/><2>WhatsApp</2></0>": "<0><1/><2>WhatsApp</2></0>",
+  "<0><1/><2>Instagram</2></0>": "<0><1/><2>Instagram</2></0>",
+  "<0><1/><2>Facebook</2></0>": "<0><1/><2>Facebook</2></0>",
+  "<0><1/><2>Cris Ricarti · LinkedIn</2></0>": "<0><1/><2>Cris Ricarti · LinkedIn</2></0>",
+  "Prefer a quick message?": "Preferisce un messaggio veloce?",
+  "<0/> <1/> <2/> <3/> <4>Request an Estimate</4>": "<0/> <1/> <2/> <3/> <4>Richiedi un preventivo</4>"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -1184,7 +1192,15 @@
   "Custom homes, additions, basements and repairs. A site visit, a written scope with the finish level for each room, a clean site and a final walkthrough. Book a site visit.": "Case su misura, ampliamenti, seminterrati e riparazioni. Un sopralluogo, un capitolato scritto con il livello di finitura di ogni stanza, un cantiere pulito e una verifica finale. Prenotate un sopralluogo.",
   "Drywall contractor for homeowners in Toronto | Ricarti Drywall": "Impresa di cartongesso per proprietari a Toronto | Ricarti Drywall",
   "Homeowners: send a few details and photos. Builders and contractors: send drawings for pricing. Insulation, drywall and finishing across the GTA, Hamilton, Kitchener-Cambridge and Muskoka.": "Proprietari: inviate qualche dettaglio e alcune foto. Imprese e appaltatori: inviate i disegni per un preventivo. Isolamento, cartongesso e finiture nella GTA, a Hamilton, a Kitchener-Cambridge e a Muskoka.",
-  "Request an estimate or send drawings | Ricarti Drywall": "Richiedi un preventivo o invia i disegni | Ricarti Drywall"
+  "Request an estimate or send drawings | Ricarti Drywall": "Richiedi un preventivo o invia i disegni | Ricarti Drywall",
+  "Message Ricarti Drywall on WhatsApp": "Scriva a Ricarti Drywall su WhatsApp",
+  "Message Ricarti Drywall on WhatsApp (opens in a new tab)": "Scriva a Ricarti Drywall su WhatsApp (si apre in una nuova scheda)",
+  "Ricarti Drywall on Instagram": "Ricarti Drywall su Instagram",
+  "Ricarti Drywall on Instagram (opens in a new tab)": "Ricarti Drywall su Instagram (si apre in una nuova scheda)",
+  "Ricarti Drywall on Facebook": "Ricarti Drywall su Facebook",
+  "Ricarti Drywall on Facebook (opens in a new tab)": "Ricarti Drywall su Facebook (si apre in una nuova scheda)",
+  "Cris Ricarti, Founder, on LinkedIn": "Cris Ricarti, fondatore, su LinkedIn",
+  "Cris Ricarti, Founder, on LinkedIn (opens in a new tab)": "Cris Ricarti, fondatore, su LinkedIn (si apre in una nuova scheda)"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTO O DISEGNI (FACOLTATIVO)\":\"DISEGNI (PDF)\"",
