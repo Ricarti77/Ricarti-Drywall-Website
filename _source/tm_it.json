@@ -1701,7 +1701,11 @@
   "Taping an upper wall on stilts, Mississauga Heights.": "Nastratura della parte alta della parete sui trampoli, Mississauga Heights.",
   "Open floor with the steel ceiling grid in place, before board, Elderwood.": "Piano aperto con la griglia metallica del soffitto posata, prima delle lastre, Elderwood.",
   "Insulated walls under open joists, Kingsway Crescent.": "Pareti isolate sotto i travetti a vista, Kingsway Crescent.",
-  "Taped walls around a pair of French doors, Kingsway Crescent": "Pareti nastrate attorno a una portafinestra doppia, Kingsway Crescent"
+  "Taped walls around a pair of French doors, Kingsway Crescent": "Pareti nastrate attorno a una portafinestra doppia, Kingsway Crescent",
+  "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — controllo del nastro con la lampada frontale.",
+  "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Rifinitore sui trampoli che controlla il nastro del soffitto con la lampada frontale, Mississauga Heights",
+  "Coating around a skylight well, Sorauren": "Stuccatura attorno al pozzo del lucernario, Sorauren",
+  "Coating around a skylight well, Sorauren.": "Stuccatura attorno al pozzo del lucernario, Sorauren."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2172,7 +2176,10 @@
   "Open floor with the steel ceiling grid in place, before board, Elderwood": "Piano aperto con la griglia metallica del soffitto posata, prima delle lastre, Elderwood",
   "Acoustic wall assembly in progress on a shared wall.": "Sistema acustico in corso su una parete condivisa.",
   "Insulated wall cavities beside steel studs, Elderwood.": "Intercapedini isolate accanto ai montanti in acciaio, Elderwood.",
-  "Taped walls around a pair of French doors, Kingsway Crescent": "Pareti nastrate attorno a una portafinestra doppia, Kingsway Crescent"
+  "Taped walls around a pair of French doors, Kingsway Crescent": "Pareti nastrate attorno a una portafinestra doppia, Kingsway Crescent",
+  "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — controllo del nastro con la lampada frontale.",
+  "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Rifinitore sui trampoli che controlla il nastro del soffitto con la lampada frontale, Mississauga Heights",
+  "Coating around a skylight well, Sorauren": "Stuccatura attorno al pozzo del lucernario, Sorauren"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTO O DISEGNI (FACOLTATIVO)\":\"DISEGNI (PDF)\"",

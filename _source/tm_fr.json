@@ -1701,7 +1701,11 @@
   "Taping an upper wall on stilts, Mississauga Heights.": "Pose de bande en haut du mur, sur échasses, Mississauga Heights.",
   "Open floor with the steel ceiling grid in place, before board, Elderwood.": "Étage ouvert avec la grille de plafond en acier posée, avant les panneaux, Elderwood.",
   "Insulated walls under open joists, Kingsway Crescent.": "Murs isolés sous les solives ouvertes, Kingsway Crescent.",
-  "Taped walls around a pair of French doors, Kingsway Crescent": "Murs tirés autour d’une porte-fenêtre double, Kingsway Crescent"
+  "Taped walls around a pair of French doors, Kingsway Crescent": "Murs tirés autour d’une porte-fenêtre double, Kingsway Crescent",
+  "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — contrôle des bandes à la lampe frontale.",
+  "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Finisseur sur échasses contrôlant les bandes du plafond à la lampe frontale, Mississauga Heights",
+  "Coating around a skylight well, Sorauren": "Enduit autour d’un puits de lanterneau, Sorauren",
+  "Coating around a skylight well, Sorauren.": "Enduit autour d’un puits de lanterneau, Sorauren."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2172,7 +2176,10 @@
   "Open floor with the steel ceiling grid in place, before board, Elderwood": "Étage ouvert avec la grille de plafond en acier posée, avant les panneaux, Elderwood",
   "Acoustic wall assembly in progress on a shared wall.": "Assemblage acoustique en cours sur un mur mitoyen.",
   "Insulated wall cavities beside steel studs, Elderwood.": "Cavités murales isolées à côté de montants d’acier, Elderwood.",
-  "Taped walls around a pair of French doors, Kingsway Crescent": "Murs tirés autour d’une porte-fenêtre double, Kingsway Crescent"
+  "Taped walls around a pair of French doors, Kingsway Crescent": "Murs tirés autour d’une porte-fenêtre double, Kingsway Crescent",
+  "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — contrôle des bandes à la lampe frontale.",
+  "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Finisseur sur échasses contrôlant les bandes du plafond à la lampe frontale, Mississauga Heights",
+  "Coating around a skylight well, Sorauren": "Enduit autour d’un puits de lanterneau, Sorauren"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"PHOTOS OU PLANS (FACULTATIF)\":\"PLANS (PDF)\"",

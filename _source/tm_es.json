@@ -1701,7 +1701,11 @@
   "Taping an upper wall on stilts, Mississauga Heights.": "Encintando la parte alta del muro sobre zancos, Mississauga Heights.",
   "Open floor with the steel ceiling grid in place, before board, Elderwood.": "Planta abierta con la rejilla metálica del techo colocada, antes de las placas, Elderwood.",
   "Insulated walls under open joists, Kingsway Crescent.": "Muros aislados bajo las vigas abiertas, Kingsway Crescent.",
-  "Taped walls around a pair of French doors, Kingsway Crescent": "Muros encintados alrededor de una puerta francesa doble, Kingsway Crescent"
+  "Taped walls around a pair of French doors, Kingsway Crescent": "Muros encintados alrededor de una puerta francesa doble, Kingsway Crescent",
+  "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — revisando la cinta con la linterna frontal.",
+  "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Acabador sobre zancos revisando la cinta del techo con linterna frontal, Mississauga Heights",
+  "Coating around a skylight well, Sorauren": "Aplicando masilla alrededor del pozo de la claraboya, Sorauren",
+  "Coating around a skylight well, Sorauren.": "Aplicando masilla alrededor del pozo de la claraboya, Sorauren."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2172,7 +2176,10 @@
   "Open floor with the steel ceiling grid in place, before board, Elderwood": "Planta abierta con la rejilla metálica del techo colocada, antes de las placas, Elderwood",
   "Acoustic wall assembly in progress on a shared wall.": "Montaje acústico en curso en un muro medianero.",
   "Insulated wall cavities beside steel studs, Elderwood.": "Cavidades de muro aisladas junto a montantes de acero, Elderwood.",
-  "Taped walls around a pair of French doors, Kingsway Crescent": "Muros encintados alrededor de una puerta francesa doble, Kingsway Crescent"
+  "Taped walls around a pair of French doors, Kingsway Crescent": "Muros encintados alrededor de una puerta francesa doble, Kingsway Crescent",
+  "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — revisando la cinta con la linterna frontal.",
+  "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Acabador sobre zancos revisando la cinta del techo con linterna frontal, Mississauga Heights",
+  "Coating around a skylight well, Sorauren": "Aplicando masilla alrededor del pozo de la claraboya, Sorauren"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS O PLANOS (OPCIONAL)\":\"PLANOS (PDF)\"",

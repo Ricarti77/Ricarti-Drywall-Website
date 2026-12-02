@@ -82,7 +82,7 @@ dict(
  slug='lath-and-plaster-repair-toronto', cat='Older homes', date='2026-11-24', read='5 min',
  title='Lath and plaster in older Toronto homes: repair, cover or replace?',
  desc='Patch, skim, overboard with drywall or strip to the studs: how to decide what to do with the plaster walls and ceilings in a pre-war Toronto house.',
- image='art-taping.jpg', alt='Taping an upper wall on stilts, Mississauga Heights',
+ image='art-skylight-coat.jpg', alt='Coating around a skylight well, Sorauren',
  short='Small cracks and holes in sound plaster can be patched. Sagging or widely cracked ceilings are usually overboarded with drywall or stripped and replaced. Strip to the studs when the walls are open for wiring, plumbing or insulation anyway. Test for asbestos before disturbing old plaster or textured coatings.',
  body='''
 <p>Much of Toronto's housing was built with plaster over wood lath: thin strips nailed across the studs, with plaster pushed through the gaps to grip. Done well, it lasts a century. When it starts to fail, homeowners face a choice between keeping it and replacing it, and the right answer depends on what is failing and what else is happening in the house.</p>

@@ -1928,7 +1928,11 @@
   "Taping an upper wall on stilts, Mississauga Heights.": "Fitando a parte alta da parede sobre pernas de pau, Mississauga Heights.",
   "Open floor with the steel ceiling grid in place, before board, Elderwood.": "Andar aberto com a grade metálica do teto instalada, antes das placas, Elderwood.",
   "Insulated walls under open joists, Kingsway Crescent.": "Paredes isoladas sob as vigas abertas, Kingsway Crescent.",
-  "Taped walls around a pair of French doors, Kingsway Crescent": "Paredes com fita ao redor de uma porta-balcão dupla, Kingsway Crescent"
+  "Taped walls around a pair of French doors, Kingsway Crescent": "Paredes com fita ao redor de uma porta-balcão dupla, Kingsway Crescent",
+  "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — conferindo a fita com a lanterna de cabeça.",
+  "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Acabador sobre pernas de pau conferindo a fita do teto com lanterna de cabeça, Mississauga Heights",
+  "Coating around a skylight well, Sorauren": "Aplicando massa ao redor do poço da claraboia, Sorauren",
+  "Coating around a skylight well, Sorauren.": "Aplicando massa ao redor do poço da claraboia, Sorauren."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2433,7 +2437,10 @@
   "Open floor with the steel ceiling grid in place, before board, Elderwood": "Andar aberto com a grade metálica do teto instalada, antes das placas, Elderwood",
   "Acoustic wall assembly in progress on a shared wall.": "Montagem acústica em andamento em uma parede compartilhada.",
   "Insulated wall cavities beside steel studs, Elderwood.": "Cavidades de parede isoladas ao lado de montantes de aço, Elderwood.",
-  "Taped walls around a pair of French doors, Kingsway Crescent": "Paredes com fita ao redor de uma porta-balcão dupla, Kingsway Crescent"
+  "Taped walls around a pair of French doors, Kingsway Crescent": "Paredes com fita ao redor de uma porta-balcão dupla, Kingsway Crescent",
+  "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — conferindo a fita com a lanterna de cabeça.",
+  "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Acabador sobre pernas de pau conferindo a fita do teto com lanterna de cabeça, Mississauga Heights",
+  "Coating around a skylight well, Sorauren": "Aplicando massa ao redor do poço da claraboia, Sorauren"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS OU PROJETOS (OPCIONAL)\":\"PROJETOS (PDF)\"",

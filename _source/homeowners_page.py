@@ -95,7 +95,7 @@ def body():
 <p class="rd-lede">You always know what happens next, and who to call.</p></header>
 <ol class="rd-steps">%(steps)s</ol>
 <div class="rd-h-price">
-<figure>%(thompson)s<figcaption class="rd-cap">Sorauren — finishing under the skylights on stilts.</figcaption></figure>
+<figure>%(thompson)s<figcaption class="rd-cap">Mississauga Heights — checking the tape under a headlamp.</figcaption></figure>
 <div><h3>What affects your estimate</h3><p class="rd-muted" style="margin:0 0 20px">Every home is different, so we price after we have seen it. These are the things that move the number.</p><dl>%(price)s</dl></div>
 </div>
 </section>
@@ -123,7 +123,7 @@ def body():
            care=''.join(media.fig(x, '(max-width: 700px) 72vw, 23vw') for x in ['home-protected-hallway', 'home-sealed-room', 'home-lit-niches', 'home-smooth-walls']),
            before=img('ho-before-ew.jpg', 'Arched window wall in framing, Elderwood', 900, 1600),
            after=img('ho-after-ew.jpg', 'The same arched window wall boarded and taped, Elderwood', 900, 1600),
-           thompson=img('ho-sor-stilts.jpg', 'Two finishers on stilts under the skylights, Sorauren', 900, 1600),
+           thompson=img('ho-mh-headlamp.jpg', 'Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights', 900, 1600),
            svc=svc, why=why, steps=steps, price=price, faq=faq, guides=guides)
 
 CSS = '''
