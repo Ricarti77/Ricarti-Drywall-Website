@@ -1705,7 +1705,9 @@
   "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — revisando la cinta con la linterna frontal.",
   "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Acabador sobre zancos revisando la cinta del techo con linterna frontal, Mississauga Heights",
   "Coating around a skylight well, Sorauren": "Aplicando masilla alrededor del pozo de la claraboya, Sorauren",
-  "Coating around a skylight well, Sorauren.": "Aplicando masilla alrededor del pozo de la claraboya, Sorauren."
+  "Coating around a skylight well, Sorauren.": "Aplicando masilla alrededor del pozo de la claraboya, Sorauren.",
+  "Elderwood — round ceiling, boarded and taped.": "Elderwood — techo redondo, con placa y encintado.",
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Techo redondo con placa y encintado sobre un pasillo, Elderwood"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2179,7 +2181,9 @@
   "Taped walls around a pair of French doors, Kingsway Crescent": "Muros encintados alrededor de una puerta francesa doble, Kingsway Crescent",
   "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — revisando la cinta con la linterna frontal.",
   "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Acabador sobre zancos revisando la cinta del techo con linterna frontal, Mississauga Heights",
-  "Coating around a skylight well, Sorauren": "Aplicando masilla alrededor del pozo de la claraboya, Sorauren"
+  "Coating around a skylight well, Sorauren": "Aplicando masilla alrededor del pozo de la claraboya, Sorauren",
+  "Elderwood — round ceiling, boarded and taped.": "Elderwood — techo redondo, con placa y encintado.",
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Techo redondo con placa y encintado sobre un pasillo, Elderwood"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS O PLANOS (OPCIONAL)\":\"PLANOS (PDF)\"",

@@ -1705,7 +1705,9 @@
   "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — controllo del nastro con la lampada frontale.",
   "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Rifinitore sui trampoli che controlla il nastro del soffitto con la lampada frontale, Mississauga Heights",
   "Coating around a skylight well, Sorauren": "Stuccatura attorno al pozzo del lucernario, Sorauren",
-  "Coating around a skylight well, Sorauren.": "Stuccatura attorno al pozzo del lucernario, Sorauren."
+  "Coating around a skylight well, Sorauren.": "Stuccatura attorno al pozzo del lucernario, Sorauren.",
+  "Elderwood — round ceiling, boarded and taped.": "Elderwood — soffitto tondo, con lastre e nastratura.",
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Soffitto tondo con lastre e nastratura sopra un corridoio, Elderwood"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2179,7 +2181,9 @@
   "Taped walls around a pair of French doors, Kingsway Crescent": "Pareti nastrate attorno a una portafinestra doppia, Kingsway Crescent",
   "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — controllo del nastro con la lampada frontale.",
   "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Rifinitore sui trampoli che controlla il nastro del soffitto con la lampada frontale, Mississauga Heights",
-  "Coating around a skylight well, Sorauren": "Stuccatura attorno al pozzo del lucernario, Sorauren"
+  "Coating around a skylight well, Sorauren": "Stuccatura attorno al pozzo del lucernario, Sorauren",
+  "Elderwood — round ceiling, boarded and taped.": "Elderwood — soffitto tondo, con lastre e nastratura.",
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Soffitto tondo con lastre e nastratura sopra un corridoio, Elderwood"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTO O DISEGNI (FACOLTATIVO)\":\"DISEGNI (PDF)\"",

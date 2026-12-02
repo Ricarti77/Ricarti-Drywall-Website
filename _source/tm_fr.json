@@ -1705,7 +1705,9 @@
   "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — contrôle des bandes à la lampe frontale.",
   "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Finisseur sur échasses contrôlant les bandes du plafond à la lampe frontale, Mississauga Heights",
   "Coating around a skylight well, Sorauren": "Enduit autour d’un puits de lanterneau, Sorauren",
-  "Coating around a skylight well, Sorauren.": "Enduit autour d’un puits de lanterneau, Sorauren."
+  "Coating around a skylight well, Sorauren.": "Enduit autour d’un puits de lanterneau, Sorauren.",
+  "Elderwood — round ceiling, boarded and taped.": "Elderwood — plafond rond, panneaux posés et tirés.",
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Plafond rond, panneaux posés et tirés, au-dessus d’un couloir, Elderwood"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2179,7 +2181,9 @@
   "Taped walls around a pair of French doors, Kingsway Crescent": "Murs tirés autour d’une porte-fenêtre double, Kingsway Crescent",
   "Mississauga Heights — checking the tape under a headlamp.": "Mississauga Heights — contrôle des bandes à la lampe frontale.",
   "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Finisseur sur échasses contrôlant les bandes du plafond à la lampe frontale, Mississauga Heights",
-  "Coating around a skylight well, Sorauren": "Enduit autour d’un puits de lanterneau, Sorauren"
+  "Coating around a skylight well, Sorauren": "Enduit autour d’un puits de lanterneau, Sorauren",
+  "Elderwood — round ceiling, boarded and taped.": "Elderwood — plafond rond, panneaux posés et tirés.",
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Plafond rond, panneaux posés et tirés, au-dessus d’un couloir, Elderwood"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"PHOTOS OU PLANS (FACULTATIF)\":\"PLANS (PDF)\"",
