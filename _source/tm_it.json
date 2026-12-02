@@ -1707,7 +1707,16 @@
   "Coating around a skylight well, Sorauren": "Stuccatura attorno al pozzo del lucernario, Sorauren",
   "Coating around a skylight well, Sorauren.": "Stuccatura attorno al pozzo del lucernario, Sorauren.",
   "Elderwood — round ceiling, boarded and taped.": "Elderwood — soffitto tondo, con lastre e nastratura.",
-  "Round ceiling boarded and taped over a hallway, Elderwood": "Soffitto tondo con lastre e nastratura sopra un corridoio, Elderwood"
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Soffitto tondo con lastre e nastratura sopra un corridoio, Elderwood",
+  "Feature · Mississauga Heights": "In evidenza · Mississauga Heights",
+  "Ceilings drawn in curves, finished by hand.": "Soffitti disegnati in curve, rifiniti a mano.",
+  "Custom home, Mississauga Heights": "Casa su misura, Mississauga Heights",
+  "Ornamental ceilings, curved bulkheads and a rotunda": "Soffitti ornamentali, ribassi curvi e una rotonda",
+  "Oval, sunburst and quatrefoil coffers": "Cassettoni ovali, a raggiera e a quadrifoglio",
+  "On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so every edge was set with flexible bead and coated by hand, from stilts and from scaffold.": "A Mississauga Heights abbiamo documentato soffitti che nascono come anelli a livelli e strutture radiali e finiscono come curve lisce e nette: cassettoni ovali, a raggiera e a quadrifoglio, fasce intrecciate in un soffitto a vassoio e una rotonda che sale fino a un oculo in vetro colorato. Nelle curve le scorciatoie si vedono per prime, per questo ogni bordo ha ricevuto un paraspigolo flessibile ed è stato stuccato a mano, sui trampoli e dal ponteggio.",
+  "Scaffold up to the oculus while the shaft is boarded, Mississauga Heights.": "Ponteggio fino all’oculo mentre si posano le lastre del pozzo, Mississauga Heights.",
+  "Oval coffered ceiling with layered curves over an arched window, Mississauga Heights": "Soffitto a cassettone ovale con curve a livelli sopra una finestra ad arco, Mississauga Heights",
+  "Scaffold rising to a stained-glass oculus in a boarded shaft, Mississauga Heights": "Ponteggio che sale verso un oculo in vetro colorato in un pozzo rivestito, Mississauga Heights"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2183,7 +2192,17 @@
   "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Rifinitore sui trampoli che controlla il nastro del soffitto con la lampada frontale, Mississauga Heights",
   "Coating around a skylight well, Sorauren": "Stuccatura attorno al pozzo del lucernario, Sorauren",
   "Elderwood — round ceiling, boarded and taped.": "Elderwood — soffitto tondo, con lastre e nastratura.",
-  "Round ceiling boarded and taped over a hallway, Elderwood": "Soffitto tondo con lastre e nastratura sopra un corridoio, Elderwood"
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Soffitto tondo con lastre e nastratura sopra un corridoio, Elderwood",
+  "Feature · Mississauga Heights": "In evidenza · Mississauga Heights",
+  "Ceilings drawn in curves, finished by hand.": "Soffitti disegnati in curve, rifiniti a mano.",
+  "Custom home, Mississauga Heights": "Casa su misura, Mississauga Heights",
+  "Ornamental ceilings, curved bulkheads and a rotunda": "Soffitti ornamentali, ribassi curvi e una rotonda",
+  "Details": "Dettagli",
+  "Oval, sunburst and quatrefoil coffers": "Cassettoni ovali, a raggiera e a quadrifoglio",
+  "On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so every edge was set with flexible bead and coated by hand, from stilts and from scaffold.": "A Mississauga Heights abbiamo documentato soffitti che nascono come anelli a livelli e strutture radiali e finiscono come curve lisce e nette: cassettoni ovali, a raggiera e a quadrifoglio, fasce intrecciate in un soffitto a vassoio e una rotonda che sale fino a un oculo in vetro colorato. Nelle curve le scorciatoie si vedono per prime, per questo ogni bordo ha ricevuto un paraspigolo flessibile ed è stato stuccato a mano, sui trampoli e dal ponteggio.",
+  "Scaffold up to the oculus while the shaft is boarded, Mississauga Heights.": "Ponteggio fino all’oculo mentre si posano le lastre del pozzo, Mississauga Heights.",
+  "Oval coffered ceiling with layered curves over an arched window, Mississauga Heights": "Soffitto a cassettone ovale con curve a livelli sopra una finestra ad arco, Mississauga Heights",
+  "Scaffold rising to a stained-glass oculus in a boarded shaft, Mississauga Heights": "Ponteggio che sale verso un oculo in vetro colorato in un pozzo rivestito, Mississauga Heights"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTO O DISEGNI (FACOLTATIVO)\":\"DISEGNI (PDF)\"",

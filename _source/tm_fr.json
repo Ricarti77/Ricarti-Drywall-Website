@@ -1707,7 +1707,16 @@
   "Coating around a skylight well, Sorauren": "Enduit autour d’un puits de lanterneau, Sorauren",
   "Coating around a skylight well, Sorauren.": "Enduit autour d’un puits de lanterneau, Sorauren.",
   "Elderwood — round ceiling, boarded and taped.": "Elderwood — plafond rond, panneaux posés et tirés.",
-  "Round ceiling boarded and taped over a hallway, Elderwood": "Plafond rond, panneaux posés et tirés, au-dessus d’un couloir, Elderwood"
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Plafond rond, panneaux posés et tirés, au-dessus d’un couloir, Elderwood",
+  "Feature · Mississauga Heights": "À la une · Mississauga Heights",
+  "Ceilings drawn in curves, finished by hand.": "Des plafonds dessinés en courbes, finis à la main.",
+  "Custom home, Mississauga Heights": "Maison sur mesure, Mississauga Heights",
+  "Ornamental ceilings, curved bulkheads and a rotunda": "Plafonds ornementaux, retombées courbes et une rotonde",
+  "Oval, sunburst and quatrefoil coffers": "Caissons ovales, en soleil et en quadrilobe",
+  "On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so every edge was set with flexible bead and coated by hand, from stilts and from scaffold.": "À Mississauga Heights, nous avons documenté des plafonds qui commencent par des anneaux étagés et une ossature radiale et finissent en courbes lisses et nettes : caissons ovales, en soleil et en quadrilobe, bandes entrelacées dans un plafond à caisson, et une rotonde qui s’élève vers un oculus en vitrail. C’est dans les courbes que les raccourcis se voient d’abord : chaque rive a reçu une cornière flexible et un enduit appliqué à la main, sur échasses et depuis l’échafaudage.",
+  "Scaffold up to the oculus while the shaft is boarded, Mississauga Heights.": "Échafaudage jusqu’à l’oculus pendant la pose des panneaux du puits, Mississauga Heights.",
+  "Oval coffered ceiling with layered curves over an arched window, Mississauga Heights": "Plafond à caisson ovale aux courbes étagées au-dessus d’une fenêtre en arche, Mississauga Heights",
+  "Scaffold rising to a stained-glass oculus in a boarded shaft, Mississauga Heights": "Échafaudage montant vers un oculus en vitrail dans un puits plaqué, Mississauga Heights"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2183,7 +2192,17 @@
   "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Finisseur sur échasses contrôlant les bandes du plafond à la lampe frontale, Mississauga Heights",
   "Coating around a skylight well, Sorauren": "Enduit autour d’un puits de lanterneau, Sorauren",
   "Elderwood — round ceiling, boarded and taped.": "Elderwood — plafond rond, panneaux posés et tirés.",
-  "Round ceiling boarded and taped over a hallway, Elderwood": "Plafond rond, panneaux posés et tirés, au-dessus d’un couloir, Elderwood"
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Plafond rond, panneaux posés et tirés, au-dessus d’un couloir, Elderwood",
+  "Feature · Mississauga Heights": "À la une · Mississauga Heights",
+  "Ceilings drawn in curves, finished by hand.": "Des plafonds dessinés en courbes, finis à la main.",
+  "Custom home, Mississauga Heights": "Maison sur mesure, Mississauga Heights",
+  "Ornamental ceilings, curved bulkheads and a rotunda": "Plafonds ornementaux, retombées courbes et une rotonde",
+  "Details": "Détails",
+  "Oval, sunburst and quatrefoil coffers": "Caissons ovales, en soleil et en quadrilobe",
+  "On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so every edge was set with flexible bead and coated by hand, from stilts and from scaffold.": "À Mississauga Heights, nous avons documenté des plafonds qui commencent par des anneaux étagés et une ossature radiale et finissent en courbes lisses et nettes : caissons ovales, en soleil et en quadrilobe, bandes entrelacées dans un plafond à caisson, et une rotonde qui s’élève vers un oculus en vitrail. C’est dans les courbes que les raccourcis se voient d’abord : chaque rive a reçu une cornière flexible et un enduit appliqué à la main, sur échasses et depuis l’échafaudage.",
+  "Scaffold up to the oculus while the shaft is boarded, Mississauga Heights.": "Échafaudage jusqu’à l’oculus pendant la pose des panneaux du puits, Mississauga Heights.",
+  "Oval coffered ceiling with layered curves over an arched window, Mississauga Heights": "Plafond à caisson ovale aux courbes étagées au-dessus d’une fenêtre en arche, Mississauga Heights",
+  "Scaffold rising to a stained-glass oculus in a boarded shaft, Mississauga Heights": "Échafaudage montant vers un oculus en vitrail dans un puits plaqué, Mississauga Heights"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"PHOTOS OU PLANS (FACULTATIF)\":\"PLANS (PDF)\"",

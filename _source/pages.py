@@ -264,18 +264,18 @@ def home():
 </section>
 
 <article class="rd-feature" aria-labelledby="feat-h">
-<figure>%(feat)s<figcaption><p>Feature · Kingsway Crescent</p><h2 id="feat-h">One house, every stage, documented.</h2></figcaption></figure>
+<figure>%(feat)s<figcaption><p>Feature · Mississauga Heights</p><h2 id="feat-h">Ceilings drawn in curves, finished by hand.</h2></figcaption></figure>
 <div class="rd-wrap rd-story">
-<aside><dl><dt>Project</dt><dd>Custom home, Kingsway Crescent</dd><dt>Documented</dt><dd>Insulation, board, taping and finishing</dd><dt>Site care</dt><dd>Floors sealed and protected while finishing</dd></dl></aside>
+<aside><dl><dt>Project</dt><dd>Custom home, Mississauga Heights</dd><dt>Documented</dt><dd>Ornamental ceilings, curved bulkheads and a rotunda</dd><dt>Details</dt><dd>Oval, sunburst and quatrefoil coffers</dd></dl></aside>
 <div class="rd-prose">
 <p>Nobody walks into a finished room and admires the drywall. They notice the light from the window, the colour of the paint, the height of the ceiling. If they notice the wall, something has gone wrong: a joint catching the afternoon sun, a ridge along the ceiling, a corner that is not quite straight.</p>
 <details class="rd-more"><summary>Read the full story</summary><div>
-<p>On Kingsway Crescent we documented the whole sequence: insulated walls under open joists, board lifted in through a window opening by boom, sheets hung and taped on stilts, and every room sealed in red floor protection while the finish coats went on. At the end each wall was checked in the window light, the way low afternoon sun will hit it, and sanded ready for primer.</p>
+<p>On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so every edge was set with flexible bead and coated by hand, from stilts and from scaffold.</p>
 <p>When the painters arrive, the walls should disappear into the rooms. Which is exactly the point.</p>
 </div></details>
 <p><a class="rd-link" href="/drywall-finishing-toronto">How we finish, and what Level 4 and 5 mean</a></p>
 </div>
-<div class="rd-side">%(kent2)s<p class="rd-cap">Reviewing finish coats in the window light, Kingsway Crescent.</p></div>
+<div class="rd-side">%(kent2)s<p class="rd-cap">Scaffold up to the oculus while the shaft is boarded, Mississauga Heights.</p></div>
 </div>
 </article>
 
@@ -323,8 +323,9 @@ def home():
 </section>
 </main>
 ''' % dict(hero=hero_final.hero(hero) , hshade=hero_final.shade_class(), team=TEAM_HTML(),
-           feat=img('feat2-kingsway.jpg', 'Taped walls around a pair of French doors, Kingsway Crescent', w=2160, h=1215),
-           kent2=img('kingsway-review.jpg', 'Finisher reviewing a wall in the window light, Kingsway Crescent'),
+           feat=('<picture><source type="image/avif" srcset="/images/feat-mh-1440.avif 1440w, /images/feat-mh-2160.avif 2160w, /images/feat-mh-2880.avif 2880w" sizes="100vw">'
+                 '<img src="/images/feat-mh-2160.jpg" srcset="/images/feat-mh-1440.jpg 1440w, /images/feat-mh-2160.jpg 2160w, /images/feat-mh-2880.jpg 2880w" sizes="100vw" alt="Oval coffered ceiling with layered curves over an arched window, Mississauga Heights" width="2880" height="1620" loading="lazy" decoding="async"></picture>'),
+           kent2=img('mh-scaffold-oculus.jpg', 'Scaffold rising to a stained-glass oculus in a boarded shaft, Mississauga Heights'),
            stanton=img('notes-ew-insul.jpg', 'Insulated walls under a steel ceiling grid, before board, Elderwood'),
            thompson=img('onsite-mh.jpg', 'Finisher on stilts taping a ceiling joint, Mississauga Heights'),
            q0=REVIEWS[0][1], n0=REVIEWS[0][0].upper(), expertise=expertise, portfolio=portfolio.section(), cards=''.join(card(a) for a in ARTICLES[:3]),

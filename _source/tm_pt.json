@@ -1934,7 +1934,16 @@
   "Coating around a skylight well, Sorauren": "Aplicando massa ao redor do poço da claraboia, Sorauren",
   "Coating around a skylight well, Sorauren.": "Aplicando massa ao redor do poço da claraboia, Sorauren.",
   "Elderwood — round ceiling, boarded and taped.": "Elderwood — teto redondo, com placas e fita.",
-  "Round ceiling boarded and taped over a hallway, Elderwood": "Teto redondo com placas e fita sobre um corredor, Elderwood"
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Teto redondo com placas e fita sobre um corredor, Elderwood",
+  "Feature · Mississauga Heights": "Destaque · Mississauga Heights",
+  "Ceilings drawn in curves, finished by hand.": "Tetos desenhados em curvas, acabados à mão.",
+  "Custom home, Mississauga Heights": "Casa sob medida, Mississauga Heights",
+  "Ornamental ceilings, curved bulkheads and a rotunda": "Tetos ornamentais, sancas curvas e uma rotunda",
+  "Oval, sunburst and quatrefoil coffers": "Caixotões ovais, em sol e em quadrifólio",
+  "On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so every edge was set with flexible bead and coated by hand, from stilts and from scaffold.": "Em Mississauga Heights documentamos tetos que começam como anéis em camadas e estrutura radial e terminam como curvas lisas e precisas: caixotões ovais, em sol e em quadrifólio, faixas entrelaçadas em um teto rebaixado e uma rotunda que sobe até um óculo em vitral. É nas curvas que os atalhos aparecem primeiro, por isso cada borda recebeu cantoneira flexível e massa aplicada à mão, sobre pernas de pau e do andaime.",
+  "Scaffold up to the oculus while the shaft is boarded, Mississauga Heights.": "Andaime até o óculo enquanto o poço recebe as placas, Mississauga Heights.",
+  "Oval coffered ceiling with layered curves over an arched window, Mississauga Heights": "Teto em caixotão oval com curvas em camadas sobre uma janela em arco, Mississauga Heights",
+  "Scaffold rising to a stained-glass oculus in a boarded shaft, Mississauga Heights": "Andaime subindo até um óculo em vitral em um poço com placas, Mississauga Heights"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2444,7 +2453,17 @@
   "Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights": "Acabador sobre pernas de pau conferindo a fita do teto com lanterna de cabeça, Mississauga Heights",
   "Coating around a skylight well, Sorauren": "Aplicando massa ao redor do poço da claraboia, Sorauren",
   "Elderwood — round ceiling, boarded and taped.": "Elderwood — teto redondo, com placas e fita.",
-  "Round ceiling boarded and taped over a hallway, Elderwood": "Teto redondo com placas e fita sobre um corredor, Elderwood"
+  "Round ceiling boarded and taped over a hallway, Elderwood": "Teto redondo com placas e fita sobre um corredor, Elderwood",
+  "Feature · Mississauga Heights": "Destaque · Mississauga Heights",
+  "Ceilings drawn in curves, finished by hand.": "Tetos desenhados em curvas, acabados à mão.",
+  "Custom home, Mississauga Heights": "Casa sob medida, Mississauga Heights",
+  "Ornamental ceilings, curved bulkheads and a rotunda": "Tetos ornamentais, sancas curvas e uma rotunda",
+  "Details": "Detalhes",
+  "Oval, sunburst and quatrefoil coffers": "Caixotões ovais, em sol e em quadrifólio",
+  "On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so every edge was set with flexible bead and coated by hand, from stilts and from scaffold.": "Em Mississauga Heights documentamos tetos que começam como anéis em camadas e estrutura radial e terminam como curvas lisas e precisas: caixotões ovais, em sol e em quadrifólio, faixas entrelaçadas em um teto rebaixado e uma rotunda que sobe até um óculo em vitral. É nas curvas que os atalhos aparecem primeiro, por isso cada borda recebeu cantoneira flexível e massa aplicada à mão, sobre pernas de pau e do andaime.",
+  "Scaffold up to the oculus while the shaft is boarded, Mississauga Heights.": "Andaime até o óculo enquanto o poço recebe as placas, Mississauga Heights.",
+  "Oval coffered ceiling with layered curves over an arched window, Mississauga Heights": "Teto em caixotão oval com curvas em camadas sobre uma janela em arco, Mississauga Heights",
+  "Scaffold rising to a stained-glass oculus in a boarded shaft, Mississauga Heights": "Andaime subindo até um óculo em vitral em um poço com placas, Mississauga Heights"
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS OU PROJETOS (OPCIONAL)\":\"PROJETOS (PDF)\"",
