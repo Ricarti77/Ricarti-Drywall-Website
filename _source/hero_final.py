@@ -32,7 +32,7 @@ def _pic(name, ws, alt, w, h, eager, pos='50% 50%', mobile=None):
 def hero(default):
     if V == 'a':
         return (_pic('ha2-d', (1080, 1600, 2160), A_ALT, 2160, 1215, True, '50% 50%', mobile=('ha2-m', (720, 1080)))
-                + '<p class="rd-h2-cap" aria-hidden="true">%s</p>' % A_CAP)
+)  # Task 014 final: no visible project caption on the approved hero (kept in alt text)
     if V == 'b':
         panels = ''.join('<figure class="rd-hb-p rd-hb-%d"><picture><source type="image/avif" srcset="/images/hb-%d-640.avif 640w, /images/hb-%d-960.avif 960w" sizes="(max-width: 700px) 100vw, 34vw">'
                          '<img src="/images/hb-%d-960.jpg" srcset="/images/hb-%d-640.jpg 640w, /images/hb-%d-960.jpg 960w" sizes="(max-width: 700px) 100vw, 34vw" alt="%s" width="960" height="1800" %s></picture>'
