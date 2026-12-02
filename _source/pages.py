@@ -8,6 +8,7 @@ import builders_page
 import homeowners_page
 import service_pages
 import media
+import hero_final
 
 OUT = build.OUT
 GMAPS = 'https://www.google.com/maps/search/?api=1&query=Ricarti+Drywall+Toronto'
@@ -201,7 +202,7 @@ def home():
 <main id="main">
 <section class="rd-hero" aria-label="Introduction">
 %(hero)s
-<div class="rd-hero-shade" aria-hidden="true"></div>
+<div class="rd-hero-shade%(hshade)s" aria-hidden="true"></div>
 <div class="rd-hero-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="rd-hero-in">
 <div class="rd-hero-txt">
@@ -321,20 +322,20 @@ def home():
 </div>
 </section>
 </main>
-''' % dict(hero=hero, team=TEAM_HTML(),
+''' % dict(hero=hero_final.hero(hero) , hshade=hero_final.shade_class(), team=TEAM_HTML(),
            feat=img('hero-kent.jpg', 'A finished bedroom on Kent, Toronto: smooth painted walls and ceiling with a wide window', w=2160, h=1215),
            kent2=img('kent-02.jpg', 'Long stair hall with finished drywall walls, Kent, Toronto'),
            stanton=img('stanton-03.jpg', 'Mineral wool insulation behind steel resilient channel, Stanton, Toronto'),
            thompson=img('thompson-01.jpg', 'A finisher on stilts skimming a ceiling, Thompson, Toronto'),
            q0=REVIEWS[0][1], n0=REVIEWS[0][0].upper(), expertise=expertise, portfolio=portfolio.section(), cards=''.join(card(a) for a in ARTICLES[:3]),
            quotes=quotes, gmaps=GMAPS, faq=faq_html())
-    body += closing()
+    body += closing() + hero_final.js()
     page = '<div>' + chrome.header('/', over=True) + body + chrome.ig_strip() + chrome.footer() + '</div>'
     build.write_page('', 'Ricarti Drywall | Drywall, insulation and finishing in Toronto and the GTA',
         'Family-owned since 2009. Insulation, steel framing, drywall and Level 4 or Level 5 finishing for homeowners and builders across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka.',
-        page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS + media.CSS + TEAM_CSS, image='hero-d-1600.jpg',
-        helmet='<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
-               '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">')
+        page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS + media.CSS + TEAM_CSS + hero_final.css(), image=hero_final.og('hero-d-1600.jpg'),
+        helmet=hero_final.helmet('<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
+               '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">'))
 
 def closing():
     return ('<section class="rd-band rd-closing" aria-labelledby="close-h"><div><img class="rd-mark" src="/images/lockup-plaster-refined.png" alt="" width="193" height="38" loading="lazy">'
