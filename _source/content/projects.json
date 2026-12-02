@@ -8,8 +8,8 @@
   },
   {
    "key": "framing",
-   "en": "Steel Framing",
-   "pt": "Estrutura metálica"
+   "en": "Framing",
+   "pt": "Estrutura"
   },
   {
    "key": "custom-homes",
@@ -50,36 +50,42 @@
    "location": {
     "street": "Mississauga Heights",
     "neighbourhood": null,
-    "city": null,
-    "city_verified": false
+    "city": "Mississauga, Ontario",
+    "city_verified": true
    },
    "project_type": null,
    "client_type": null,
    "builder": null,
    "year": null,
-   "services_performed": null,
+   "services_performed": [
+    "Insulation",
+    "Framing",
+    "Drywall installation",
+    "Taping and Level 4 & Level 5 finishing"
+   ],
    "documented_work": [
-    "custom-homes",
+    "framing",
+    "insulation",
     "architectural",
     "drywall-finishing"
    ],
    "summary": {
-    "en": "Documented from the framed dome to the finished rotunda: ornamental ceilings with sunburst and quatrefoil coffers, curved bulkheads and a stained-glass oculus.",
-    "pt": "Documentado da cúpula estruturada até a rotunda acabada: tetos ornamentais com caixotões em sol e quadrifólio, sancas curvas e um óculo em vitral.",
-    "es": "Documentado desde la cúpula estructurada hasta la rotonda terminada: techos ornamentales con casetones en sol y cuadrifolio, cajones curvos y un óculo de vitral.",
-    "fr": "Documenté de la coupole charpentée à la rotonde finie : plafonds ornementaux à caissons en soleil et en quadrilobe, retombées courbes et oculus en vitrail.",
-    "it": "Documentato dalla cupola strutturata alla rotonda finita: soffitti ornamentali con cassettoni a raggiera e a quadrifoglio, ribassi curvi e un oculo in vetro colorato."
+    "en": "A Mississauga residence defined by its ceilings. Our scope ran from insulation and framing through drywall and Level 4 and Level 5 finishing; the photographs follow the ceilings from structure to finish: layered rings, oval, sunburst and quatrefoil coffers, and a rotunda beneath a stained-glass oculus.",
+    "pt": "Uma residência em Mississauga definida pelos seus tetos. Nosso escopo foi do isolamento e da estrutura ao drywall e ao acabamento Nível 4 e Nível 5; as fotos acompanham os tetos da estrutura ao acabamento: anéis em camadas, caixotões ovais, em sol e em quadrifólio, e uma rotunda sob um óculo em vitral.",
+    "es": "Una residencia en Mississauga definida por sus techos. Nuestro alcance fue del aislamiento y la estructura al drywall y al acabado Nivel 4 y Nivel 5; las fotos siguen los techos de la estructura al acabado: anillos en capas, casetones ovalados, en sol y en cuadrifolio, y una rotonda bajo un óculo de vitral.",
+    "fr": "Une résidence de Mississauga définie par ses plafonds. Notre mandat allait de l’isolation et de l’ossature à la pose de gypse et à la finition de niveaux 4 et 5 ; les photos suivent les plafonds de la structure à la finition : anneaux étagés, caissons ovales, en soleil et en quadrilobe, et une rotonde sous un oculus en vitrail.",
+    "it": "Una residenza a Mississauga definita dai suoi soffitti. Il nostro intervento è andato dall’isolamento e dalla struttura alla posa del cartongesso e alla finitura di Livello 4 e Livello 5; le foto seguono i soffitti dalla struttura alla finitura: anelli a livelli, cassettoni ovali, a raggiera e a quadrifoglio, e una rotonda sotto un oculo in vetro colorato."
    },
    "cover": {
     "file": "pf2-mississauga-heights.jpg",
     "file_small": "pf2-mississauga-heights-600.jpg",
     "src": "P04_IMG_8621",
     "alt": {
-     "en": "Finished rotunda rising to a round stained-glass oculus, Mississauga Heights",
-     "pt": "Rotunda acabada subindo até um óculo redondo em vitral, Mississauga Heights",
-     "es": "Rotonda terminada que sube hasta un óculo redondo de vitral, Mississauga Heights",
-     "fr": "Rotonde finie s’élevant vers un oculus rond en vitrail, Mississauga Heights",
-     "it": "Rotonda finita che sale fino a un oculo tondo in vetro colorato, Mississauga Heights"
+     "en": "Finished rotunda rising to a round stained-glass oculus, Mississauga Heights, Mississauga",
+     "pt": "Rotunda acabada subindo até um óculo redondo em vitral, Mississauga Heights, Mississauga",
+     "es": "Rotonda terminada que sube hasta un óculo redondo de vitral, Mississauga Heights, Mississauga",
+     "fr": "Rotonde finie s’élevant vers un oculus rond en vitrail, Mississauga Heights, Mississauga",
+     "it": "Rotonda finita che sale fino a un oculo tondo in vetro colorato, Mississauga Heights, Mississauga"
     }
    },
    "photos": [
@@ -227,7 +233,40 @@
      }
     }
    ],
-   "notes": "Folder Project 04. Owner to confirm: city, scope (who framed the dome and ceilings; who installed panel mouldings), builder/client permission. Workers visible in 9638/8622. PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+   "notes": "Folder Project 04. Owner to confirm: city, scope (who framed the dome and ceilings; who installed panel mouldings), builder/client permission. Workers visible in 9638/8622. CONFIRMED BY OWNER 2026-12-02: city, scope of work and client publication permission. Scope does not confirm who executed individual architectural elements (domes, panel mouldings). Crew consent and same-room confirmation of stage photos remain open.",
+   "services_i18n": {
+    "en": [
+     "Insulation",
+     "Framing",
+     "Drywall installation",
+     "Taping and Level 4 & Level 5 finishing"
+    ],
+    "pt": [
+     "Isolamento",
+     "Estrutura",
+     "Instalação de drywall",
+     "Fitas e acabamento Nível 4 e Nível 5"
+    ],
+    "es": [
+     "Aislamiento",
+     "Estructura",
+     "Instalación de drywall",
+     "Encintado y acabado Nivel 4 y Nivel 5"
+    ],
+    "fr": [
+     "Isolation",
+     "Ossature",
+     "Pose de gypse",
+     "Bandes et finition de niveaux 4 et 5"
+    ],
+    "it": [
+     "Isolamento",
+     "Struttura",
+     "Posa del cartongesso",
+     "Nastratura e finitura di Livello 4 e Livello 5"
+    ]
+   },
+   "client_permission": "approved (owner, 2026-12-02)"
   },
   {
    "id": "kingsway-crescent",
@@ -236,36 +275,39 @@
    "location": {
     "street": "Kingsway Crescent",
     "neighbourhood": null,
-    "city": null,
-    "city_verified": false
+    "city": "Etobicoke, Ontario",
+    "city_verified": true
    },
    "project_type": null,
    "client_type": null,
    "builder": null,
    "year": null,
-   "services_performed": null,
+   "services_performed": [
+    "Spray foam insulation",
+    "Drywall installation",
+    "Taping and Level 4 & Level 5 finishing"
+   ],
    "documented_work": [
-    "custom-homes",
     "insulation",
     "drywall-finishing"
    ],
    "summary": {
-    "en": "A complete custom-home sequence: insulation, board lifted in by boom, hanging, taping on stilts and a sealed, protected finish, through to the arched hallway.",
-    "pt": "Uma sequência completa em casa sob medida: isolamento, placas içadas por guindaste, instalação, fitas sobre pernas de pau e acabamento com tudo vedado e protegido, até o corredor em arco.",
-    "es": "Una secuencia completa en una casa a medida: aislamiento, placas izadas con grúa, colocación, encintado sobre zancos y un acabado sellado y protegido, hasta el pasillo en arco.",
-    "fr": "Une séquence complète dans une maison sur mesure : isolation, panneaux montés à la flèche, pose, bandes sur échasses et finition protégée, jusqu’au couloir en arche.",
-    "it": "Una sequenza completa in una casa su misura: isolamento, lastre sollevate con la gru, posa, nastratura sui trampoli e finitura protetta, fino al corridoio ad arco."
+    "en": "An Etobicoke home taken from spray foam insulation to Level 4 and Level 5 finishing: board lifted in by boom, hung and taped on stilts, with rooms sealed and floors protected through every finishing stage.",
+    "pt": "Uma casa em Etobicoke, do isolamento com espuma projetada ao acabamento Nível 4 e Nível 5: placas içadas por guindaste, instaladas e fitadas sobre pernas de pau, com os cômodos vedados e os pisos protegidos em todas as etapas de acabamento.",
+    "es": "Una casa en Etobicoke, del aislamiento con espuma en aerosol al acabado Nivel 4 y Nivel 5: placas izadas con grúa, colocadas y encintadas sobre zancos, con las habitaciones selladas y los suelos protegidos en cada etapa de acabado.",
+    "fr": "Une maison d’Etobicoke, de l’isolation à la mousse giclée à la finition de niveaux 4 et 5 : panneaux montés à la flèche, posés et tirés sur échasses, pièces isolées et planchers protégés à chaque étape de finition.",
+    "it": "Una casa a Etobicoke, dall’isolamento a schiuma spruzzata alla finitura di Livello 4 e Livello 5: lastre sollevate con la gru, posate e nastrate sui trampoli, con stanze sigillate e pavimenti protetti in ogni fase di finitura."
    },
    "cover": {
     "file": "pf2-kingsway-crescent.jpg",
     "file_small": "pf2-kingsway-crescent-600.jpg",
     "src": "P02_IMG_4197",
     "alt": {
-     "en": "Finished arched hallway with panelled walls, Kingsway Crescent",
-     "pt": "Corredor em arco acabado com paredes em painéis, Kingsway Crescent",
-     "es": "Pasillo en arco terminado con muros de paneles, Kingsway Crescent",
-     "fr": "Couloir en arche fini aux murs lambrissés, Kingsway Crescent",
-     "it": "Corridoio ad arco finito con pareti a pannelli, Kingsway Crescent"
+     "en": "Finished arched hallway with panelled walls, Kingsway Crescent, Etobicoke",
+     "pt": "Corredor em arco acabado com paredes em painéis, Kingsway Crescent, Etobicoke",
+     "es": "Pasillo en arco terminado con muros de paneles, Kingsway Crescent, Etobicoke",
+     "fr": "Couloir en arche fini aux murs lambrissés, Kingsway Crescent, Etobicoke",
+     "it": "Corridoio ad arco finito con pareti a pannelli, Kingsway Crescent, Etobicoke"
     }
    },
    "photos": [
@@ -413,7 +455,35 @@
      }
     }
    ],
-   "notes": "Folder Project 02. Owner to confirm: city, builder/client permission, whether panel mouldings and paint in 4197/3409 are by others. Faces of crew in 5205/5742/6709 (team permission). Video 4470 shows street and vehicles: not used. Video 7525 (tray ceiling with bathtub): confirm it belongs to this project. PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+   "notes": "Folder Project 02. Owner to confirm: city, builder/client permission, whether panel mouldings and paint in 4197/3409 are by others. Faces of crew in 5205/5742/6709 (team permission). Video 4470 shows street and vehicles: not used. Video 7525 (tray ceiling with bathtub): confirm it belongs to this project. CONFIRMED BY OWNER 2026-12-02: city, scope of work and client publication permission. Scope does not confirm who executed individual architectural elements (domes, panel mouldings). Crew consent and same-room confirmation of stage photos remain open.",
+   "services_i18n": {
+    "en": [
+     "Spray foam insulation",
+     "Drywall installation",
+     "Taping and Level 4 & Level 5 finishing"
+    ],
+    "pt": [
+     "Isolamento com espuma projetada",
+     "Instalação de drywall",
+     "Fitas e acabamento Nível 4 e Nível 5"
+    ],
+    "es": [
+     "Aislamiento con espuma en aerosol",
+     "Instalación de drywall",
+     "Encintado y acabado Nivel 4 y Nivel 5"
+    ],
+    "fr": [
+     "Isolation à la mousse giclée",
+     "Pose de gypse",
+     "Bandes et finition de niveaux 4 et 5"
+    ],
+    "it": [
+     "Isolamento a schiuma spruzzata",
+     "Posa del cartongesso",
+     "Nastratura e finitura di Livello 4 e Livello 5"
+    ]
+   },
+   "client_permission": "approved (owner, 2026-12-02)"
   },
   {
    "id": "elderwood",
@@ -422,37 +492,39 @@
    "location": {
     "street": "Elderwood",
     "neighbourhood": null,
-    "city": null,
-    "city_verified": false
+    "city": "Toronto, Ontario",
+    "city_verified": true
    },
    "project_type": null,
    "client_type": null,
    "builder": null,
    "year": null,
-   "services_performed": null,
+   "services_performed": [
+    "Insulation",
+    "Drywall installation",
+    "Taping and Level 4 & Level 5 finishing"
+   ],
    "documented_work": [
-    "custom-homes",
-    "framing",
     "insulation",
     "drywall-finishing"
    ],
    "summary": {
-    "en": "A modern custom home with steel-framed ceilings: a round ceiling and an arched window wall taken from framing to a crisp, smooth finish.",
-    "pt": "Uma casa moderna sob medida com tetos em estrutura metálica: um teto redondo e uma parede de janela em arco, da estrutura a um acabamento liso e preciso.",
-    "es": "Una casa moderna a medida con techos de estructura metálica: un techo redondo y un muro de ventana en arco, de la estructura a un acabado liso y preciso.",
-    "fr": "Une maison moderne sur mesure aux plafonds à ossature métallique : un plafond rond et un mur de fenêtre en arche, de l’ossature à une finition nette et lisse.",
-    "it": "Una casa moderna su misura con soffitti a struttura metallica: un soffitto tondo e una parete finestrata ad arco, dalla struttura a una finitura liscia e precisa."
+    "en": "A Toronto home where insulation, drywall and Level 4 and Level 5 finishing meet clean modern geometry: a round ceiling and an arched window wall, taped and coated to a crisp, smooth line.",
+    "pt": "Uma casa em Toronto onde isolamento, drywall e acabamento Nível 4 e Nível 5 encontram uma geometria moderna e limpa: um teto redondo e uma parede de janela em arco, com fitas e massa até uma linha lisa e precisa.",
+    "es": "Una casa en Toronto donde el aislamiento, el drywall y el acabado Nivel 4 y Nivel 5 se encuentran con una geometría moderna y limpia: un techo redondo y un muro de ventana en arco, encintados y emplastecidos hasta una línea lisa y precisa.",
+    "fr": "Une maison de Toronto où l’isolation, le gypse et la finition de niveaux 4 et 5 rencontrent une géométrie moderne et épurée : un plafond rond et un mur de fenêtre en arche, tirés et enduits jusqu’à une ligne nette et lisse.",
+    "it": "Una casa a Toronto dove isolamento, cartongesso e finitura di Livello 4 e Livello 5 incontrano una geometria moderna e pulita: un soffitto tondo e una parete finestrata ad arco, nastrati e stuccati fino a una linea liscia e precisa."
    },
    "cover": {
     "file": "pf3-elderwood.jpg",
     "file_small": "pf3-elderwood-600.jpg",
     "src": "P01_IMG_6894",
     "alt": {
-     "en": "Arched window wall boarded and taped, Elderwood",
-     "pt": "Parede de janela em arco com placas e fita, Elderwood",
-     "es": "Muro de ventana en arco con placa y encintado, Elderwood",
-     "fr": "Mur de fenêtre en arche, panneaux posés et tirés, Elderwood",
-     "it": "Parete finestrata ad arco con lastre e nastratura, Elderwood"
+     "en": "Arched window wall boarded and taped, Elderwood, Toronto",
+     "pt": "Parede de janela em arco com placas e fita, Elderwood, Toronto",
+     "es": "Muro de ventana en arco con placa y encintado, Elderwood, Toronto",
+     "fr": "Mur de fenêtre en arche, panneaux posés et tirés, Elderwood, Toronto",
+     "it": "Parete finestrata ad arco con lastre e nastratura, Elderwood, Toronto"
     }
    },
    "photos": [
@@ -600,7 +672,35 @@
      }
     }
    ],
-   "notes": "Folder Project 01. Owner to confirm: city, builder/client permission, that 8888/6885/8010 are the same round ceiling (used for Hero B). Exterior 8019 and crane videos 3743/3747 not used (house front and vehicles). PENDING OWNER CONFIRMATION before launch (Task 014 final). Cover is a retouched copy (reframed, tonal grade, floor debris removed); original untouched."
+   "notes": "Folder Project 01. Owner to confirm: city, builder/client permission, that 8888/6885/8010 are the same round ceiling (used for Hero B). Exterior 8019 and crane videos 3743/3747 not used (house front and vehicles). Cover is a retouched copy (reframed, tonal grade, floor debris removed); original untouched. CONFIRMED BY OWNER 2026-12-02: city, scope of work and client publication permission. Scope does not confirm who executed individual architectural elements (domes, panel mouldings). Crew consent and same-room confirmation of stage photos remain open.",
+   "services_i18n": {
+    "en": [
+     "Insulation",
+     "Drywall installation",
+     "Taping and Level 4 & Level 5 finishing"
+    ],
+    "pt": [
+     "Isolamento",
+     "Instalação de drywall",
+     "Fitas e acabamento Nível 4 e Nível 5"
+    ],
+    "es": [
+     "Aislamiento",
+     "Instalación de drywall",
+     "Encintado y acabado Nivel 4 y Nivel 5"
+    ],
+    "fr": [
+     "Isolation",
+     "Pose de gypse",
+     "Bandes et finition de niveaux 4 et 5"
+    ],
+    "it": [
+     "Isolamento",
+     "Posa del cartongesso",
+     "Nastratura e finitura di Livello 4 e Livello 5"
+    ]
+   },
+   "client_permission": "approved (owner, 2026-12-02)"
   },
   {
    "id": "country-heights",
@@ -609,34 +709,38 @@
    "location": {
     "street": "Country Heights",
     "neighbourhood": null,
-    "city": null,
-    "city_verified": false
+    "city": "Richmond Hill, Ontario",
+    "city_verified": true
    },
    "project_type": null,
    "client_type": null,
    "builder": null,
    "year": null,
-   "services_performed": null,
+   "services_performed": [
+    "Spray foam insulation",
+    "Steel stud framing"
+   ],
    "documented_work": [
+    "insulation",
     "framing"
    ],
    "summary": {
-    "en": "Light-gauge steel framing through a large glazed building: partition walls, ceiling grids and a two-storey glass atrium, from the first winter delivery.",
-    "pt": "Estrutura em aço leve em um grande edifício envidraçado: paredes divisórias, grades de teto e um átrio de vidro de dois andares, desde a primeira entrega no inverno.",
-    "es": "Estructura de acero ligero en un gran edificio acristalado: tabiques, rejillas de techo y un atrio de vidrio de dos plantas, desde la primera entrega en invierno.",
-    "fr": "Ossature d’acier léger dans un grand bâtiment vitré : cloisons, grilles de plafond et un atrium de verre sur deux étages, dès la première livraison d’hiver.",
-    "it": "Struttura in acciaio leggero in un grande edificio vetrato: pareti divisorie, griglie a soffitto e un atrio in vetro su due piani, dalla prima consegna d’inverno."
+    "en": "Spray foam insulation and light-gauge steel stud framing across a large glazed building in Richmond Hill: partition walls, ceiling grids and a two-storey glass atrium, from the first winter delivery.",
+    "pt": "Isolamento com espuma projetada e estrutura em perfis de aço leve em um grande edifício envidraçado em Richmond Hill: paredes divisórias, grades de teto e um átrio de vidro de dois andares, desde a primeira entrega no inverno.",
+    "es": "Aislamiento con espuma en aerosol y estructura de perfiles de acero ligero en un gran edificio acristalado en Richmond Hill: tabiques, rejillas de techo y un atrio de vidrio de dos plantas, desde la primera entrega en invierno.",
+    "fr": "Isolation à la mousse giclée et ossature à montants d’acier léger dans un grand bâtiment vitré de Richmond Hill : cloisons, grilles de plafond et un atrium vitré sur deux étages, dès la première livraison d’hiver.",
+    "it": "Isolamento a schiuma spruzzata e struttura a montanti in acciaio leggero in un grande edificio vetrato a Richmond Hill: pareti divisorie, griglie a soffitto e un atrio in vetro su due piani, dalla prima consegna d’inverno."
    },
    "cover": {
     "file": "pf2-country-heights.jpg",
     "file_small": "pf2-country-heights-600.jpg",
     "src": "P03_IMG_4849",
     "alt": {
-     "en": "Steel framing and scaffold inside a two-storey glass atrium, Country Heights",
-     "pt": "Estrutura de aço e andaime dentro de um átrio de vidro de dois andares, Country Heights",
-     "es": "Estructura de acero y andamio dentro de un atrio de vidrio de dos plantas, Country Heights",
-     "fr": "Ossature d’acier et échafaudage dans un atrium vitré sur deux étages, Country Heights",
-     "it": "Struttura in acciaio e ponteggio in un atrio in vetro su due piani, Country Heights"
+     "en": "Steel framing and scaffold inside a two-storey glass atrium, Country Heights, Richmond Hill",
+     "pt": "Estrutura de aço e andaime dentro de um átrio de vidro de dois andares, Country Heights, Richmond Hill",
+     "es": "Estructura de acero y andamio dentro de un atrio de vidrio de dos plantas, Country Heights, Richmond Hill",
+     "fr": "Ossature d’acier et échafaudage dans un atrium vitré sur deux étages, Country Heights, Richmond Hill",
+     "it": "Struttura in acciaio e ponteggio in un atrio in vetro su due piani, Country Heights, Richmond Hill"
     }
    },
    "photos": [
@@ -740,7 +844,30 @@
      }
     }
    ],
-   "notes": "Folder Project 03. Owner to confirm: building type (commercial or large residential), city, client/GC permission, whether board and finishing followed (only framing is documented). 2741 and 2731 already appear on Builders and Steel Framing pages, so they are left out of this gallery. PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+   "notes": "Folder Project 03. Owner to confirm: building type (commercial or large residential), city, client/GC permission, whether board and finishing followed (only framing is documented). 2741 and 2731 already appear on Builders and Steel Framing pages, so they are left out of this gallery. CONFIRMED BY OWNER 2026-12-02: city, scope of work and client publication permission. Scope does not confirm who executed individual architectural elements (domes, panel mouldings). Crew consent and same-room confirmation of stage photos remain open.",
+   "services_i18n": {
+    "en": [
+     "Spray foam insulation",
+     "Steel stud framing"
+    ],
+    "pt": [
+     "Isolamento com espuma projetada",
+     "Estrutura em perfis de aço"
+    ],
+    "es": [
+     "Aislamiento con espuma en aerosol",
+     "Estructura de perfiles de acero"
+    ],
+    "fr": [
+     "Isolation à la mousse giclée",
+     "Ossature à montants d’acier"
+    ],
+    "it": [
+     "Isolamento a schiuma spruzzata",
+     "Struttura a montanti in acciaio"
+    ]
+   },
+   "client_permission": "approved (owner, 2026-12-02)"
   },
   {
    "id": "ellis-park",
@@ -749,35 +876,41 @@
    "location": {
     "street": "Ellis Park",
     "neighbourhood": null,
-    "city": null,
-    "city_verified": false
+    "city": "Toronto, Ontario",
+    "city_verified": true
    },
    "project_type": null,
    "client_type": null,
    "builder": null,
    "year": null,
-   "services_performed": null,
+   "services_performed": [
+    "Insulation",
+    "Framing",
+    "Drywall installation",
+    "Taping and Level 4 & Level 5 finishing"
+   ],
    "documented_work": [
-    "custom-homes",
+    "framing",
+    "insulation",
     "drywall-finishing"
    ],
    "summary": {
-    "en": "A contemporary home with tall glazing and a lantern skylight: board set plumb by hand, double-height walls from scaffold, and clean finished openings.",
-    "pt": "Uma casa contemporânea com grandes vidraças e claraboia lanterna: placas aprumadas à mão, paredes de pé-direito duplo a partir do andaime e aberturas com acabamento limpo.",
-    "es": "Una casa contemporánea con grandes acristalamientos y una claraboya linterna: placas aplomadas a mano, muros de doble altura desde el andamio y vanos con acabado limpio.",
-    "fr": "Une maison contemporaine aux grandes baies et au lanterneau : panneaux posés d’aplomb à la main, murs double hauteur depuis l’échafaudage et ouvertures aux finitions nettes.",
-    "it": "Una casa contemporanea con grandi vetrate e un lucernario a lanterna: lastre posate a piombo a mano, pareti a doppia altezza dal ponteggio e aperture con finitura pulita."
+    "en": "A contemporary Toronto home with tall glazing and a lantern skylight. Our scope covered insulation, framing, drywall and Level 4 and Level 5 finishing, with board set plumb by hand and double-height walls finished from scaffold.",
+    "pt": "Uma casa contemporânea em Toronto, com grandes vidraças e claraboia lanterna. Nosso escopo incluiu isolamento, estrutura, drywall e acabamento Nível 4 e Nível 5, com placas aprumadas à mão e paredes de pé-direito duplo acabadas a partir do andaime.",
+    "es": "Una casa contemporánea en Toronto, con grandes acristalamientos y una claraboya linterna. Nuestro alcance incluyó aislamiento, estructura, drywall y acabado Nivel 4 y Nivel 5, con placas aplomadas a mano y muros de doble altura terminados desde el andamio.",
+    "fr": "Une maison contemporaine de Toronto, aux grandes baies et au lanterneau. Notre mandat comprenait l’isolation, l’ossature, la pose de gypse et la finition de niveaux 4 et 5, avec des panneaux posés d’aplomb à la main et des murs double hauteur finis depuis l’échafaudage.",
+    "it": "Una casa contemporanea a Toronto, con grandi vetrate e un lucernario a lanterna. Il nostro intervento ha compreso isolamento, struttura, cartongesso e finitura di Livello 4 e Livello 5, con lastre posate a piombo a mano e pareti a doppia altezza rifinite dal ponteggio."
    },
    "cover": {
     "file": "pf2-ellis-park.jpg",
     "file_small": "pf2-ellis-park-600.jpg",
     "src": "P05_IMG_7228",
     "alt": {
-     "en": "Finished lantern skylight above a bright room with tall glazing, Ellis Park",
-     "pt": "Claraboia lanterna acabada sobre um ambiente claro com grandes vidraças, Ellis Park",
-     "es": "Claraboya linterna terminada sobre un espacio luminoso con grandes acristalamientos, Ellis Park",
-     "fr": "Lanterneau fini au-dessus d’une pièce lumineuse aux grandes baies, Ellis Park",
-     "it": "Lucernario a lanterna finito sopra un ambiente luminoso con grandi vetrate, Ellis Park"
+     "en": "Finished lantern skylight above a bright room with tall glazing, Ellis Park, Toronto",
+     "pt": "Claraboia lanterna acabada sobre um ambiente claro com grandes vidraças, Ellis Park, Toronto",
+     "es": "Claraboya linterna terminada sobre un espacio luminoso con grandes acristalamientos, Ellis Park, Toronto",
+     "fr": "Lanterneau fini au-dessus d’une pièce lumineuse aux grandes baies, Ellis Park, Toronto",
+     "it": "Lucernario a lanterna finito sopra un ambiente luminoso con grandi vetrate, Ellis Park, Toronto"
     }
    },
    "photos": [
@@ -903,7 +1036,40 @@
      }
     }
    ],
-   "notes": "Folder Project 05. Owner to confirm: city, builder/client permission. Crew faces clearly visible in 3454/4057/4250/9473 (team consent needed; Ricarti-branded clothing visible). PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+   "notes": "Folder Project 05. Owner to confirm: city, builder/client permission. Crew faces clearly visible in 3454/4057/4250/9473 (team consent needed; Ricarti-branded clothing visible). CONFIRMED BY OWNER 2026-12-02: city, scope of work and client publication permission. Scope does not confirm who executed individual architectural elements (domes, panel mouldings). Crew consent and same-room confirmation of stage photos remain open.",
+   "services_i18n": {
+    "en": [
+     "Insulation",
+     "Framing",
+     "Drywall installation",
+     "Taping and Level 4 & Level 5 finishing"
+    ],
+    "pt": [
+     "Isolamento",
+     "Estrutura",
+     "Instalação de drywall",
+     "Fitas e acabamento Nível 4 e Nível 5"
+    ],
+    "es": [
+     "Aislamiento",
+     "Estructura",
+     "Instalación de drywall",
+     "Encintado y acabado Nivel 4 y Nivel 5"
+    ],
+    "fr": [
+     "Isolation",
+     "Ossature",
+     "Pose de gypse",
+     "Bandes et finition de niveaux 4 et 5"
+    ],
+    "it": [
+     "Isolamento",
+     "Struttura",
+     "Posa del cartongesso",
+     "Nastratura e finitura di Livello 4 e Livello 5"
+    ]
+   },
+   "client_permission": "approved (owner, 2026-12-02)"
   },
   {
    "id": "sorauren",
@@ -912,35 +1078,41 @@
    "location": {
     "street": "Sorauren",
     "neighbourhood": null,
-    "city": null,
-    "city_verified": false
+    "city": "Toronto, Ontario",
+    "city_verified": true
    },
    "project_type": null,
    "client_type": null,
    "builder": null,
    "year": null,
-   "services_performed": null,
+   "services_performed": [
+    "Renovation",
+    "Insulation",
+    "Drywall installation",
+    "Taping and Level 4 & Level 5 finishing"
+   ],
    "documented_work": [
+    "renovation",
     "insulation",
     "drywall-finishing"
    ],
    "summary": {
-    "en": "An attic taken from open rafters to finished rooms: insulation, board under the skylights, finishing on stilts, and floors protected for the next trade.",
-    "pt": "Um sótão das tesouras abertas a cômodos acabados: isolamento, placas sob as claraboias, acabamento sobre pernas de pau e pisos protegidos para o próximo ofício.",
-    "es": "Un ático de las cerchas abiertas a habitaciones terminadas: aislamiento, placa bajo las claraboyas, acabado sobre zancos y suelos protegidos para el siguiente oficio.",
-    "fr": "Un grenier des chevrons ouverts aux pièces finies : isolation, panneaux sous les lanterneaux, finition sur échasses et planchers protégés pour le corps de métier suivant.",
-    "it": "Un sottotetto dalle capriate a vista alle stanze finite: isolamento, lastre sotto i lucernari, finitura sui trampoli e pavimenti protetti per la lavorazione successiva."
+    "en": "An attic renovation in Toronto, where our part of the project covered insulation, drywall and Level 4 and Level 5 finishing: batts between the rafters, board beneath the skylights, finishing on stilts, and floors protected for the trades that followed.",
+    "pt": "Uma reforma de sótão em Toronto, na qual a nossa parte do projeto incluiu isolamento, drywall e acabamento Nível 4 e Nível 5: mantas entre as tesouras, placas sob as claraboias, acabamento sobre pernas de pau e pisos protegidos para os ofícios seguintes.",
+    "es": "Una renovación de ático en Toronto, en la que nuestra parte del proyecto incluyó aislamiento, drywall y acabado Nivel 4 y Nivel 5: mantas entre las vigas, placas bajo las claraboyas, acabado sobre zancos y suelos protegidos para los oficios siguientes.",
+    "fr": "Une rénovation de grenier à Toronto, où notre part du projet comprenait l’isolation, la pose de gypse et la finition de niveaux 4 et 5 : matelas entre les chevrons, panneaux sous les lanterneaux, finition sur échasses et planchers protégés pour les corps de métier suivants.",
+    "it": "Una ristrutturazione del sottotetto a Toronto, in cui la nostra parte del progetto ha compreso isolamento, cartongesso e finitura di Livello 4 e Livello 5: pannelli tra le travi, lastre sotto i lucernari, finitura sui trampoli e pavimenti protetti per le lavorazioni successive."
    },
    "cover": {
     "file": "pf3-sorauren.jpg",
     "file_small": "pf3-sorauren-600.jpg",
     "src": "P06_IMG_5893",
     "alt": {
-     "en": "Open timber attic framing with a window at the gable end, Sorauren",
-     "pt": "Estrutura de madeira aberta do sótão com uma janela na empena, Sorauren",
-     "es": "Estructura de madera abierta del ático con una ventana en el hastial, Sorauren",
-     "fr": "Charpente de grenier ouverte avec une fenêtre au pignon, Sorauren",
-     "it": "Struttura in legno del sottotetto a vista con una finestra sul timpano, Sorauren"
+     "en": "Open timber attic framing with a window at the gable end, Sorauren, Toronto",
+     "pt": "Estrutura de madeira aberta do sótão com uma janela na empena, Sorauren, Toronto",
+     "es": "Estructura de madera abierta del ático con una ventana en el hastial, Sorauren, Toronto",
+     "fr": "Charpente de grenier ouverte avec une fenêtre au pignon, Sorauren, Toronto",
+     "it": "Struttura in legno del sottotetto a vista con una finestra sul timpano, Sorauren, Toronto"
     }
    },
    "photos": [
@@ -1055,7 +1227,40 @@
      }
     }
    ],
-   "notes": "Folder Project 06. Owner to confirm: city, whether this is a renovation of an existing house, client permission, that 5893 and 8220/1738 are the same attic. Crew faces in 7664/8109/8110. PENDING OWNER CONFIRMATION before launch (Task 014 final). Cover is a retouched copy (reframed, tonal grade); original untouched."
+   "notes": "Folder Project 06. Owner to confirm: city, whether this is a renovation of an existing house, client permission, that 5893 and 8220/1738 are the same attic. Crew faces in 7664/8109/8110. Cover is a retouched copy (reframed, tonal grade); original untouched. CONFIRMED BY OWNER 2026-12-02: city, scope of work and client publication permission. Scope does not confirm who executed individual architectural elements (domes, panel mouldings). Crew consent and same-room confirmation of stage photos remain open.",
+   "services_i18n": {
+    "en": [
+     "Renovation",
+     "Insulation",
+     "Drywall installation",
+     "Taping and Level 4 & Level 5 finishing"
+    ],
+    "pt": [
+     "Reforma",
+     "Isolamento",
+     "Instalação de drywall",
+     "Fitas e acabamento Nível 4 e Nível 5"
+    ],
+    "es": [
+     "Renovación",
+     "Aislamiento",
+     "Instalación de drywall",
+     "Encintado y acabado Nivel 4 y Nivel 5"
+    ],
+    "fr": [
+     "Rénovation",
+     "Isolation",
+     "Pose de gypse",
+     "Bandes et finition de niveaux 4 et 5"
+    ],
+    "it": [
+     "Ristrutturazione",
+     "Isolamento",
+     "Posa del cartongesso",
+     "Nastratura e finitura di Livello 4 e Livello 5"
+    ]
+   },
+   "client_permission": "approved (owner, 2026-12-02)"
   },
   {
    "id": "rotunda",

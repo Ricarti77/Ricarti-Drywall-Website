@@ -5,7 +5,7 @@ Project names are the owner's folder names (street or area). City, builder, year
 unconfirmed and therefore left out (see notes)."""
 
 # category added for steel-framing work documented in Country Heights / Elderwood
-CAT_FRAMING = ('Steel Framing', 'Estrutura metálica', 'Estructura metálica', 'Ossature métallique', 'Struttura metallica')
+CAT_FRAMING = ('Framing', 'Estrutura', 'Estructura', 'Ossature', 'Struttura')
 
 PROJECTS = [
  dict(id='mississauga-heights', name='Mississauga Heights', folder='P04', cover=('P04_IMG_8621', .42),

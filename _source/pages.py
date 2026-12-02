@@ -266,11 +266,11 @@ def home():
 <article class="rd-feature" aria-labelledby="feat-h">
 <figure>%(feat)s<figcaption><p>Feature · Mississauga Heights</p><h2 id="feat-h">Ceilings drawn in curves, finished by hand.</h2></figcaption></figure>
 <div class="rd-wrap rd-story">
-<aside><dl><dt>Project</dt><dd>Custom home, Mississauga Heights</dd><dt>Documented</dt><dd>Ornamental ceilings, curved bulkheads and a rotunda</dd><dt>Details</dt><dd>Oval, sunburst and quatrefoil coffers</dd></dl></aside>
+<aside><dl><dt>Project</dt><dd>Mississauga Heights, Mississauga, Ontario</dd><dt>Scope</dt><dd>Insulation, framing, drywall installation, taping and Level 4 &amp; Level 5 finishing</dd><dt>Details</dt><dd>Oval, sunburst and quatrefoil coffers, curved bulkheads and a rotunda</dd></dl></aside>
 <div class="rd-prose">
 <p>Nobody walks into a finished room and admires the drywall. They notice the light from the window, the colour of the paint, the height of the ceiling. If they notice the wall, something has gone wrong: a joint catching the afternoon sun, a ridge along the ceiling, a corner that is not quite straight.</p>
 <details class="rd-more"><summary>Read the full story</summary><div>
-<p>On Mississauga Heights we documented ceilings that start as layered rings and radial framing and end as smooth, sharp curves: oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so edges were set with flexible bead and coated by hand, from stilts and from scaffold.</p>
+<p>At Mississauga Heights, in Mississauga, our scope ran from insulation and framing through drywall installation and Level 4 and Level 5 finishing. The photographs follow the ceilings from structure to finish: layered rings that become oval, sunburst and quatrefoil coffers, interlaced bands in a tray ceiling, and a rotunda rising to a stained-glass oculus. Curves are where shortcuts show first, so edges were set with flexible bead and coated by hand, from stilts and from scaffold.</p>
 <p>When the painters arrive, the walls should disappear into the rooms. Which is exactly the point.</p>
 </div></details>
 <p><a class="rd-link" href="/drywall-finishing-toronto">How we finish, and what Level 4 and 5 mean</a></p>
@@ -334,7 +334,7 @@ def home():
     page = '<div>' + chrome.header('/', over=True) + body + chrome.ig_strip() + chrome.footer() + '</div>'
     build.write_page('', 'Ricarti Drywall | Drywall, insulation and finishing in Toronto and the GTA',
         'Family-owned since 2009. Insulation, steel framing, drywall and Level 4 or Level 5 finishing for homeowners and builders across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka.',
-        page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS + media.CSS + TEAM_CSS + hero_final.css(), image=hero_final.og('hero-d-1600.jpg'),
+        page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS + media.CSS + TEAM_CSS + hero_final.css(), image=hero_final.og('hero-d-1600.jpg'), extra_schema=[portfolio.schema()],
         helmet=hero_final.helmet('<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
                '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">'))
 

@@ -30,7 +30,7 @@ def section():
             meta += '<div><dt>Project type</dt><dd>%s</dd></div>' % esc(p['project_type'])
         if p.get('services_performed'):
             meta += '<div><dt>Services</dt><dd>%s</dd></div>' % esc(', '.join(p['services_performed']))
-        if work:
+        if work and not p.get('services_performed'):
             meta += '<div><dt>Work documented</dt><dd>%s</dd></div>' % work
         photos_label = '%d photos' % n if n != 1 else '1 photo'
         gl = ''.join('<li data-src="/images/%s">%s</li>' % (ph['file'], esc(ph['caption']['en'])) for ph in p['photos'])
@@ -96,3 +96,19 @@ def pt_strings():
         seg['View gallery · %s' % en_ph] = 'Ver galeria · %s' % pt_ph
         seg[' · '.join(esc(cats[k]['en']) for k in p['documented_work'])] = ' · '.join(esc(cats[k]['pt']) for k in p['documented_work'])
     return {k: v for k, v in seg.items() if v}, att
+
+
+def schema():
+    """Selected projects as an ItemList of CreativeWork (name, city, scope, image). No street addresses or client data."""
+    SITE = 'https://ricartidrywall.ca'
+    items = []
+    for i, p in enumerate([x for x in load()['projects'] if x.get('published')]):
+        loc = p['location']; city = (loc.get('city') or '').split(',')[0].strip()
+        w = {"@type": "CreativeWork", "name": p['name'] + (', ' + city if city else ''), "description": p.get('summary', {}).get('en', ''),
+             "image": SITE + '/images/' + p['cover']['file'], "creator": {"@id": SITE + "/#business"}}
+        if city and loc.get('city_verified'):
+            w["locationCreated"] = {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": city, "addressRegion": "ON", "addressCountry": "CA"}}
+        if p.get('services_performed'):
+            w["keywords"] = ', '.join(p['services_performed'])
+        items.append({"@type": "ListItem", "position": i + 1, "item": w})
+    return {"@type": "ItemList", "name": "Selected Projects", "itemListElement": items}

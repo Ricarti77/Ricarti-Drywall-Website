@@ -10,8 +10,8 @@ import os, html
 V = os.environ.get('RD_HERO2', 'a')  # Task 014 final: Option A approved (RD_HERO2=d rebuilds the original Concept D hero)
 esc = lambda s: html.escape(s, quote=True)
 
-A_ALT = 'Sunburst coffered ceiling, finished and ready for paint, on a custom home in Mississauga Heights'
-A_CAP = 'Mississauga Heights · sunburst coffered ceiling'
+A_ALT = 'Sunburst coffered ceiling, finished and ready for paint, at Mississauga Heights in Mississauga, Ontario'
+A_CAP = 'Mississauga Heights, Mississauga · sunburst coffered ceiling'
 B_ALTS = ['Steel framing for a round ceiling, Elderwood', 'The same round ceiling boarded and taped, Elderwood', 'The same round ceiling finished smooth, Elderwood']
 B_STAGES = ['Steel framing', 'Taped', 'Finished']
 B_CAP = 'One ceiling, three stages · Elderwood'
@@ -110,13 +110,13 @@ def og(default):
 
 # translations (pt, es, fr, it) for the visible hero text added by the concepts
 TEXT = {
- A_CAP: ('Mississauga Heights · teto em caixotão com desenho de sol', 'Mississauga Heights · techo de casetón con diseño en sol', 'Mississauga Heights · plafond à caisson en soleil', 'Mississauga Heights · soffitto a cassettone a raggiera'),
+ A_CAP: ('Mississauga Heights, Mississauga · teto em caixotão com desenho de sol', 'Mississauga Heights, Mississauga · techo de casetón con diseño en sol', 'Mississauga Heights, Mississauga · plafond à caisson en soleil', 'Mississauga Heights, Mississauga · soffitto a cassettone a raggiera'),
  B_CAP: ('Um teto, três etapas · Elderwood', 'Un techo, tres etapas · Elderwood', 'Un plafond, trois étapes · Elderwood', 'Un soffitto, tre fasi · Elderwood'),
  C_CAP: ('Filmado na obra · Mississauga Heights', 'Filmado en obra · Mississauga Heights', 'Filmé sur le chantier · Mississauga Heights', 'Girato in cantiere · Mississauga Heights'),
  'Steel framing': ('Estrutura metálica', 'Estructura metálica', 'Ossature métallique', 'Struttura metallica'),
  'Taped': ('Com fita', 'Encintado', 'Bandes posées', 'Nastrato'),
  'Finished': ('Acabado', 'Terminado', 'Fini', 'Finito'),
- A_ALT: ('Teto em caixotão com desenho de sol, acabado e pronto para pintura, em uma casa sob medida em Mississauga Heights', 'Techo de casetón con diseño en sol, terminado y listo para pintar, en una casa a medida en Mississauga Heights', 'Plafond à caisson en soleil, fini et prêt à peindre, dans une maison sur mesure à Mississauga Heights', 'Soffitto a cassettone a raggiera, finito e pronto per la pittura, in una casa su misura a Mississauga Heights'),
+ A_ALT: ('Teto em caixotão com desenho de sol, acabado e pronto para pintura, em Mississauga Heights, Mississauga, Ontário', 'Techo de casetón con diseño en sol, terminado y listo para pintar, en Mississauga Heights, Mississauga, Ontario', 'Plafond à caisson en soleil, fini et prêt à peindre, à Mississauga Heights, Mississauga, Ontario', 'Soffitto a cassettone a raggiera, finito e pronto per la pittura, a Mississauga Heights, Mississauga, Ontario'),
  B_ALTS[0]: ('Estrutura metálica de um teto redondo, Elderwood', 'Estructura metálica de un techo redondo, Elderwood', 'Ossature métallique d’un plafond rond, Elderwood', 'Struttura metallica di un soffitto tondo, Elderwood'),
  B_ALTS[1]: ('O mesmo teto redondo com placas e fita, Elderwood', 'El mismo techo redondo con placa y encintado, Elderwood', 'Le même plafond rond, panneaux posés et tirés, Elderwood', 'Lo stesso soffitto tondo con lastre e nastratura, Elderwood'),
  B_ALTS[2]: ('O mesmo teto redondo com acabamento liso, Elderwood', 'El mismo techo redondo con acabado liso, Elderwood', 'Le même plafond rond, fini lisse, Elderwood', 'Lo stesso soffitto tondo, rifinito liscio, Elderwood'),

@@ -52,6 +52,7 @@ for x in old:
 d['projects'] = entries + old
 if not any(c['key'] == 'framing' for c in d['categories']):
     d['categories'].insert(1, {'key': 'framing', 'en': curation.CAT_FRAMING[0], 'pt': curation.CAT_FRAMING[1]})
+import confirmed; confirmed.apply(d)
 json.dump(d, open(f, 'w'), ensure_ascii=False, indent=1)
 json.dump(dims, open(os.path.join(HERE, 'content', 'media_dims.json'), 'w'), indent=0)
 print(len(entries), 'projects,', sum(len(e['photos']) for e in entries), 'photos')

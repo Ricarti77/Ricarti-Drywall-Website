@@ -270,3 +270,9 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Scope to define: local SEO (Google Business Profile alignment, service-area pages, structured data review); Core Web Vitals and image/video performance; spam and fraud filtering on the estimate form (honeypot, rate limiting, validation, optional challenge); conversion tracking (estimate submissions, calls, WhatsApp, email clicks) with privacy-respecting analytics; lead qualification fields and reporting.
 - Requirements: no paid services or new tracking scripts without owner approval; privacy notice updated before any analytics goes live.
 - Status: not started.
+
+## Task 014 — owner confirmation of project information (2026-12-02)
+- Client publication permission CONFIRMED for all six projects: Mississauga Heights (Mississauga), Kingsway Crescent (Etobicoke), Elderwood (Toronto), Country Heights (Richmond Hill), Ellis Park (Toronto), Sorauren (Toronto, renovation).
+- Confirmed scopes recorded in content/projects.json (services_performed, 5 languages via _source/confirmed.py) and shown as "Services" on each project; city shown under each project name; ItemList/CreativeWork structured data on the homepage (city only, no addresses or client details).
+- The general scopes do not confirm who executed individual elements (domes, decorative panel mouldings): copy describes what the photographs show.
+- Still open: crew member consent for photos and videos showing faces; confirmation that construction-stage sequences show the same room (Hero B Elderwood ceiling, Elderwood arched window before/after, Sorauren attic).
