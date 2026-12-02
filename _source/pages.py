@@ -169,7 +169,7 @@ SERVICES = [
 FAQ = [
  ('Do you work for homeowners or only for builders?', 'Both. We take projects directly from homeowners who are building or renovating, and we work as the insulation and drywall trade for builders and general contractors on detached homes, semis and townhouses.'),
  ('Which areas do you serve?', 'The whole Greater Toronto Area, plus Hamilton, Kitchener–Cambridge and the Muskoka region.'),
- ('Are you insured and registered with the WSIB?', 'Yes. We carry liability insurance and are registered with the WSIB. Builders receive our clearance certificate and certificate of insurance before work starts.'),
+ ('Are you insured and registered with the WSIB?', 'Yes. Ricarti Drywall carries $5 million in commercial general liability insurance and is registered with the WSIB. Builders receive our WSIB clearance certificate and certificate of insurance before work begins.'),
  ('What is the difference between a Level 4 and a Level 5 finish?', 'Level 4 is three coats over the joints and screws, and suits most painted rooms. Level 5 adds a skim coat over the entire wall or ceiling, so joints do not show under raking light, gloss paint or dark colours.'),
  ('How long does drywall take on a new house?', 'It depends on size, ceiling height and finish level. You get a schedule with your quote.'),
  ('How do I get an estimate?', 'Send photos or drawings through the estimate form, or book a site visit. Requests go straight to cris@ricartidrywall.ca.'),
@@ -250,7 +250,7 @@ def home():
 <p class="rd-lede">Specialized construction systems and architectural finishes for projects where quality is non-negotiable.</p>
 </header>
 <ol class="rd-dx-grid">%(expertise)s</ol>
-<p class="rd-exp-proof"><span><b>Since 2009</b> · family-owned</span><span><b>One crew</b> from insulation to paint-ready</span><span><b>WSIB</b> &amp; fully insured</span><span><b>Written scope</b> on every project</span></p>
+<p class="rd-exp-proof"><span><b>Since 2009</b> · family-owned</span><span><b>One crew</b> from insulation to paint-ready</span><span><b>WSIB</b> · $5M liability insurance</span><span><b>Written scope</b> on every project</span></p>
 </div>
 </section>
 
@@ -268,7 +268,7 @@ def home():
 <p class="rd-kicker">For builders &amp; developers</p>
 <h3>Your insulation and drywall trade, on schedule.</h3>
 <p style="margin:0;max-width:520px">Detached homes, semis and townhouse blocks. We price from drawings, staff to your schedule, and send the paperwork before the first board goes up.</p>
-<ul><li><span class="rd-num">01</span>WSIB clearance and insurance certificate with the quote</li><li><span class="rd-num">02</span>Pricing from drawings, per unit or per block</li><li><span class="rd-num">03</span>One lead hand on site who answers to your super</li><li><span class="rd-num">04</span>Photo updates at insulation inspection and board-ready</li></ul>
+<ul><li><span class="rd-num">01</span>WSIB clearance and $5M insurance certificate before work begins</li><li><span class="rd-num">02</span>Pricing from drawings, per unit or per block</li><li><span class="rd-num">03</span>One lead hand on site who answers to your super</li><li><span class="rd-num">04</span>Photo updates at insulation inspection and board-ready</li></ul>
 <div class="rd-two-cta"><a class="rd-btn" href="/estimate?type=builder">Send drawings for pricing</a><a class="rd-link" href="/builders">More for builders</a></div>
 </article>
 </section>
@@ -588,7 +588,7 @@ def search_index():
 def builders():
     body = builders_page.body()
     build.write_page('/builders', 'Insulation and drywall subcontractor for builders in the GTA | Ricarti Drywall',
-        'The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and insurance before day one.',
+        'The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and $5M liability insurance before day one.',
         shell('/builders', body).replace('href="/estimate"', 'href="/estimate?type=builder"'), css=HOME_CSS + builders_page.CSS + media.CSS, image='m/builders-open-floor-1280.jpg', crumbs=[('Home', '/'), ('For builders', '/builders')])
 
 def homeowners():

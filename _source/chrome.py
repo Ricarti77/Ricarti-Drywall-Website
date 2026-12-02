@@ -70,7 +70,7 @@ T = {
    f_services='Services', f_company='Company', f_contact='Contact',
    services=[(x['url'], x['label']) for x in _json_nav['services']],
    company=[('/homeowners', 'For homeowners'), ('/builders', 'For builders'), ('/areas', 'Service areas'), ('/journal', 'Journal'), ('/reviews', 'Reviews'), ('/estimate', 'Estimate & site visit')],
-   hours='', legal='© 2026 Ricarti Drywall',
+   hours='', legal='© 2026 Ricarti Drywall · WSIB registered · $5M commercial general liability insurance',
    disclaimer='Translations of this site are provided for convenience and have not been professionally reviewed. If a translated page differs from the English, the English version applies. All content is general information, not a quote or contract.'),
 }
 

@@ -1823,7 +1823,13 @@
   "To me, that is the true measure of our success. Not simply how many projects we have completed, but the legacy of craftsmanship, trust and dedication we leave behind.": "Para mí, esa es la verdadera medida de nuestro éxito. No solo cuántos proyectos hemos terminado, sino el legado de oficio, confianza y dedicación que dejamos.",
   "Cris Ricarti": "Cris Ricarti",
   "Founder &amp; Owner, Ricarti Drywall · <0>cris@ricartidrywall.ca</0>": "Fundador y propietario, Ricarti Drywall · <0>cris@ricartidrywall.ca</0>",
-  "Perfection Starts Here!": "Perfection Starts Here!"
+  "Perfection Starts Here!": "Perfection Starts Here!",
+  "Yes. Ricarti Drywall carries $5 million in commercial general liability insurance and is registered with the WSIB. Builders receive our WSIB clearance certificate and certificate of insurance before work begins.": "Sí. Ricarti Drywall cuenta con un seguro de responsabilidad civil general comercial de 5 millones de CAD y está registrada en el WSIB, el organismo de seguro de accidentes laborales de Ontario. Las constructoras reciben nuestro certificado de conformidad del WSIB y el certificado de seguro antes de empezar la obra.",
+  "<0>01</0>WSIB clearance and $5M insurance certificate before work begins": "<0>01</0>Certificado de la WSIB y de seguro de 5 M CAD antes de empezar la obra",
+  "<0><1>Since 2009</1> · family-owned</0><2><3>One crew</3> from insulation to paint-ready</2><4><5>WSIB</5> · $5M liability insurance</4><6><7>Written scope</7> on every project</6>": "<0><1>Desde 2009</1> · empresa familiar</0><2><3>Un solo equipo</3> del aislamiento a la pintura</2><4><5>WSIB</5> · seguro de responsabilidad de 5 M CAD</4><6><7>Alcance por escrito</7> en cada proyecto</6>",
+  "<0>© 2026 Ricarti Drywall · WSIB registered · $5M commercial general liability insurance</0><1>Toronto · GTA · Hamilton · Kitchener–Cambridge · Muskoka</1>": "<0>© 2026 Ricarti Drywall · Registrada en el WSIB · Seguro de responsabilidad civil general comercial de 5 M CAD</0><1>Toronto · GTA · Hamilton · Kitchener–Cambridge · Muskoka</1>",
+  "Professional crews, workplace safety, $5M liability insurance, and documented project scopes.": "Cuadrillas profesionales, seguridad laboral, seguro de responsabilidad de 5 M CAD y alcances de proyecto documentados.",
+  "The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and $5M liability insurance before day one.": "El gremio de aislamiento, estructura de acero y drywall para casas unifamiliares, dúplex y bloques de townhouses. Precios a partir de planos, certificado de la WSIB y seguro de 5 M CAD antes del primer día."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2339,7 +2345,10 @@
   "That understanding shaped the way I work — with dedication, respect, an uncompromising attention to detail, and the quiet satisfaction of knowing that we had helped bring another dream to life.": "Esa comprensión marcó mi forma de trabajar: con dedicación, respeto, una atención intransigente al detalle y la satisfacción silenciosa de saber que habíamos ayudado a hacer realidad un sueño más.",
   "Over the years, Ricarti Drywall has grown, but the values that inspired its beginning have never changed.": "Con los años, Ricarti Drywall ha crecido, pero los valores que inspiraron sus comienzos nunca han cambiado.",
   "To me, that is the true measure of our success. Not simply how many projects we have completed, but the legacy of craftsmanship, trust and dedication we leave behind.": "Para mí, esa es la verdadera medida de nuestro éxito. No solo cuántos proyectos hemos terminado, sino el legado de oficio, confianza y dedicación que dejamos.",
-  "Cris Ricarti": "Cris Ricarti"
+  "Cris Ricarti": "Cris Ricarti",
+  "Yes. Ricarti Drywall carries $5 million in commercial general liability insurance and is registered with the WSIB. Builders receive our WSIB clearance certificate and certificate of insurance before work begins.": "Sí. Ricarti Drywall cuenta con un seguro de responsabilidad civil general comercial de 5 millones de CAD y está registrada en el WSIB, el organismo de seguro de accidentes laborales de Ontario. Las constructoras reciben nuestro certificado de conformidad del WSIB y el certificado de seguro antes de empezar la obra.",
+  "Professional crews, workplace safety, $5M liability insurance, and documented project scopes.": "Cuadrillas profesionales, seguridad laboral, seguro de responsabilidad de 5 M CAD y alcances de proyecto documentados.",
+  "The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and $5M liability insurance before day one.": "El gremio de aislamiento, estructura de acero y drywall para casas unifamiliares, dúplex y bloques de townhouses. Precios a partir de planos, certificado de la WSIB y seguro de 5 M CAD antes del primer día."
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS O PLANOS (OPCIONAL)\":\"PLANOS (PDF)\"",

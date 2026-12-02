@@ -13,7 +13,7 @@ STRENGTHS = [
  ('Precision &amp; Quality', 'Attention to detail, from the initial installation to the final paint-ready surface.'),
  ('Integrated Services', 'Coordinated insulation, drywall, taping, metal framing, and architectural finishing services.'),
  ('Project Coordination', 'Clear communication and coordination with builders, site supervisors, and other trades.'),
- ('Professional Standards', 'Professional crews, workplace safety, insurance, and documented project scopes.'),
+ ('Professional Standards', 'Professional crews, workplace safety, $5M liability insurance, and documented project scopes.'),
  ('Long-Term Partnerships', 'A commitment to building lasting professional relationships through consistency, accountability, and craftsmanship.'),
 ]
 CAPS = [
