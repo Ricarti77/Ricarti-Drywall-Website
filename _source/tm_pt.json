@@ -1313,7 +1313,8 @@
   "<0><1/><2>Cris Ricarti · LinkedIn</2></0>": "<0><1/><2>Cris Ricarti · LinkedIn</2></0>",
   "Prefer a quick message?": "Prefere uma mensagem rápida?",
   "<0/> <1/> <2/> <3/> <4>Request an Estimate</4>": "<0/> <1/> <2/> <3/> <4>Peça um orçamento</4>",
-  "Connect with us": "Conecte-se conosco"
+  "Connect with us": "Conecte-se conosco",
+  "<0/> <1/> <2>Enquire</2> <3><4>Request an Estimate</4><5>Estimate</5></3> <6/>": "<0/> <1/> <2>Contato</2> <3><4>Peça um orçamento</4><5>Orçamento</5></3> <6/>"
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",

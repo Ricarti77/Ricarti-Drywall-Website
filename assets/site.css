@@ -338,3 +338,15 @@ body:has(#rd-form) .rd-wa{display:none}
 @media (prefers-reduced-motion:reduce){.rd-soc a,.rd-wa,.rd-wa-t{transition:none}.rd-soc a:hover{transform:none}}
 @media print{.rd-wa{display:none}}
 @media (min-width:701px){.rd-foot>div{padding-bottom:104px}}
+/* Task 016 — header social icons (desktop only; phones and small laptops use the menu) */
+.rd-hsoc{display:none;list-style:none;margin:0;padding:0 0 0 14px;align-items:center;gap:2px;position:relative}
+.rd-hsoc::before{content:"";position:absolute;left:0;top:50%;width:1px;height:22px;transform:translateY(-50%);background:rgba(241,237,230,.24)}
+.rd-hsoc a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:44px;color:var(--warm);transition:color .3s var(--ease)}
+.rd-head .rd-hsoc a:hover{color:var(--bronze)}
+.rd-hsoc a:focus-visible{color:var(--bronze);outline:1px solid var(--bronze);outline-offset:-6px}
+.rd-hsoc .rd-soc-i{width:17.5px;height:17.5px;display:block}
+.rd-hsoc .rd-soc-i .o{fill:none;stroke:currentColor;stroke-width:1.6}
+.rd-hsoc .rd-soc-i .f{fill:currentColor;stroke:none}
+@media (prefers-reduced-motion:reduce){.rd-hsoc a{transition:none}}
+@media (min-width:1360px){html:not([lang^="es"]):not([lang^="fr"]) .rd-hsoc{display:flex}}
+@media (min-width:1440px){html:not([lang^="fr"]) .rd-hsoc{display:flex}}

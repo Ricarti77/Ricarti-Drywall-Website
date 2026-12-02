@@ -28,6 +28,12 @@ def social_row(loc, text=False):
                      % (i, url, label, label, i, loc, SOC_SVG[i], t))
     return '<div class="rd-soc-w"><p class="rd-soc-h">Connect with us</p><ul class="rd-soc">%s</ul></div>' % ''.join(items)
 
+def social_icons(loc):
+    """Compact icon-only row for the desktop header (no heading)."""
+    items = ''.join('<li><a class="rd-soc-%s" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s (opens in a new tab)" title="%s" data-cta="%s" data-cta-loc="%s">%s</a></li>'
+                    % (i, url, label, label, i, loc, SOC_SVG[i]) for i, url, label in social_links())
+    return '<ul class="rd-hsoc">%s</ul>' % items
+
 def wa_float():
     return ('<div class="rd-wa-w"><a class="rd-wa" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s (opens in a new tab)" title="%s" data-cta="whatsapp" data-cta-loc="floating">%s<span class="rd-wa-t">WhatsApp</span></a></div>'
             % (WA_URL, SOC_LABEL['whatsapp'], SOC_LABEL['whatsapp'], SOC_SVG['whatsapp']))
@@ -117,6 +123,7 @@ HEADER = '''<div><a class="rd-skip" href="#main">%(skip)s</a></div>
 <button type="button" class="rd-hsearch" data-open-search data-cta="search" data-cta-loc="header" aria-label="%(search)s">%(ssvg)s</button>
 <a class="rd-enq" href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="header">%(enq)s</a>
 <a class="rd-est" href="/estimate" data-cta="estimate" data-cta-loc="header"><span class="rd-est-l">%(est)s</span><span class="rd-est-s">%(est_s)s</span></a>
+%(hsoc)s
 </div>
 </div></header>
 <dialog id="rd-search" class="rd-dlg" aria-label="%(search)s"><div class="rd-panel">
@@ -143,7 +150,7 @@ def header(active='', lang='en', alts=None, over=False):
            svc_l=t['svc_label'], svc_all=t['svc_all'], who=t['who'], who_links=''.join(_a(h, x, active) for h, x in t['who_links']),
            svc_cur=' class="is-active"' if active in SVC_URLS else '', est_s=t['est_short'],
            nav=''.join(_a(h, x, active, ' class="%s"' % c if c else '') for h, x, c in t['nav']), enq=t['enq'], ssvg=SEARCH_SVG, sph=t['search_ph'], close=t['close'], sugg=t['sugg'],
-           soc_menu=social_row('menu'),
+           soc_menu=social_row('menu'), hsoc=social_icons('header'),
            sugglinks=''.join('<a href="/search?q=%s">%s</a>' % (s.replace(' ', '+'), s) for s in t['sugg_list']))
 
 # Project album: every photo, grouped by project (street and city only, never house numbers).
