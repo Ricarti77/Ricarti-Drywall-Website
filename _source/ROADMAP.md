@@ -278,7 +278,7 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Still open: crew member consent for photos and videos showing faces; confirmation that construction-stage sequences show the same room (Hero B Elderwood ceiling, Elderwood arched window before/after, Sorauren attic).
 
 ## FINAL APPROVED HERO SECTION (owner, 2026-12-02) — locked
-- Approved checkpoint: tag `hero-final-approved-2026-12-02` on preview/task-014-final (also branch `checkpoint/hero-final-approved-2026-12-02`).
+- Approved checkpoint: branch `preview/checkpoint-hero-approved-2026-12-02` at commit e89f4d2 (read-only reference; continue work on preview/task-014-final). A Git tag could not be pushed from this environment (blocked by the access policy); the tag `hero-final-approved-2026-12-02` exists only in the local working copy.
 - Photograph: Hero Option A, Mississauga Heights sunburst coffered ceiling (images/ha2-d-*, ha2-m-*; centre/right ~10% brighter, left gradient for text). No grid lines, no visible project caption; project named only in the image alt text (5 languages) and the portfolio.
 - Text: eyebrow "Drywall · Insulation · Steel Framing · Architectural Finishing"; slogan "Perfection Starts Here!" (English in all languages); subtitle "Premium Drywall, Insulation, Steel Framing & Architectural Finishing."; facts bar "Est. 2009 · family-owned · Specialists in Level 4 & Level 5 Finishing · GTA · Hamilton · Kitchener–Cambridge · Muskoka"; buttons "Request an Estimate" and "Builders — Send Your Drawings". Translations in tm_*.json.
 - Rule: NO further visual or content changes to the Hero Section without the owner's explicit approval.
