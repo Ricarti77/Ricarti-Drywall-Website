@@ -1,0 +1,133 @@
+"""Task 014: add translations for media captions/alt text and new section text to the translation memories.
+Each caption is used both as visible caption (segment) and as alt text (attribute)."""
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+T = {
+ 'Skylight shaft boarded from scaffold, ready for taping.': ('Poço de claraboia revestido a partir do andaime, pronto para a fita.', 'Pozo de tragaluz forrado desde el andamio, listo para encintar.', 'Puits de puits de lumière posé depuis l’échafaudage, prêt pour le tirage de joints.', 'Pozzo del lucernario rivestito dal ponteggio, pronto per la stuccatura.'),
+ 'Barrel-vaulted dormer in moisture-resistant board.': ('Água-furtada em abóbada de berço com placa resistente à umidade.', 'Buhardilla en bóveda de cañón con placa resistente a la humedad.', 'Lucarne en voûte en berceau, en gypse résistant à l’humidité.', 'Abbaino a volta a botte in lastra resistente all’umidità.'),
+ 'Tile-backer board in a shower, before tile.': ('Placa de base para revestimento num chuveiro, antes do azulejo.', 'Placa base para azulejo en una ducha, antes de alicatar.', 'Panneau d’appui pour carrelage dans une douche, avant la pose.', 'Pannello di supporto per piastrelle in una doccia, prima della posa.'),
+ 'Installing a curved ceiling detail.': ('Instalação de um detalhe curvo no teto.', 'Instalación de un detalle curvo en el techo.', 'Pose d’un détail cintré au plafond.', 'Posa di un dettaglio curvo a soffitto.'),
+ 'Long vaulted ceiling with skylights, boarded.': ('Longo teto abobadado com claraboias, já revestido.', 'Largo techo abovedado con tragaluces, ya forrado.', 'Long plafond voûté avec puits de lumière, posé.', 'Lungo soffitto a volta con lucernari, rivestito.'),
+ 'Spray-foamed walls along a full basement run.': ('Paredes com espuma projetada ao longo de todo o porão.', 'Paredes con espuma proyectada a lo largo de todo el sótano.', 'Murs isolés à la mousse giclée sur toute la longueur du sous-sol.', 'Pareti con schiuma spruzzata lungo tutto il seminterrato.'),
+ 'Spray foam between studs, below open joists.': ('Espuma projetada entre montantes, sob vigas aparentes.', 'Espuma proyectada entre montantes, bajo viguetas a la vista.', 'Mousse giclée entre les montants, sous des solives apparentes.', 'Schiuma spruzzata tra i montanti, sotto travetti a vista.'),
+ 'A foamed room, sealed and ready for board.': ('Um cômodo com espuma, vedado e pronto para as placas.', 'Una habitación con espuma, sellada y lista para las placas.', 'Une pièce isolée à la mousse, étanche et prête pour le gypse.', 'Un locale isolato con schiuma, sigillato e pronto per le lastre.'),
+ 'Foamed walls under a steel ceiling grid.': ('Paredes com espuma sob uma grelha de teto em aço.', 'Paredes con espuma bajo una retícula de techo de acero.', 'Murs isolés à la mousse sous une grille de plafond en acier.', 'Pareti con schiuma sotto una griglia del soffitto in acciaio.'),
+ 'Vaulted ceiling with three skylights, finished smooth.': ('Teto abobadado com três claraboias, com acabamento liso.', 'Techo abovedado con tres tragaluces, con acabado liso.', 'Plafond voûté avec trois puits de lumière, fini lisse.', 'Soffitto a volta con tre lucernari, finitura liscia.'),
+ 'Finisher on stilts applying a skim coat.': ('Acabador sobre pernas de pau aplicando uma demão de massa.', 'Acabador sobre zancos aplicando una capa de enlucido.', 'Finisseur sur échasses appliquant un enduit pleine surface.', 'Finitore sui trampoli che applica una rasatura.'),
+ 'Pole sanding between coats.': ('Lixamento com haste entre as demãos.', 'Lijado con pértiga entre capas.', 'Ponçage à la perche entre les couches.', 'Carteggiatura con asta tra una mano e l’altra.'),
+ 'Skylight vault with crisp, finished planes.': ('Abóbada de claraboia com planos nítidos e acabados.', 'Bóveda de tragaluz con planos nítidos y acabados.', 'Voûte de puits de lumière aux plans nets et finis.', 'Volta del lucernario con piani netti e rifiniti.'),
+ 'Tray ceiling, smooth and ready for paint.': ('Teto rebaixado em degrau, liso e pronto para pintura.', 'Techo artesonado escalonado, liso y listo para pintar.', 'Plafond à caisson, lisse et prêt à peindre.', 'Soffitto a vassoio, liscio e pronto per la pittura.'),
+ 'Domed rotunda with a stained-glass oculus.': ('Rotunda com cúpula e óculo em vitral.', 'Rotonda con cúpula y óculo de vitral.', 'Rotonde à coupole avec oculus en vitrail.', 'Rotonda con cupola e oculo in vetro colorato.'),
+ 'Groin-vault ceiling meeting arched windows.': ('Teto em abóbada de aresta encontrando janelas em arco.', 'Techo de bóveda de arista que se une a ventanas en arco.', 'Plafond en voûte d’arêtes rejoignant des fenêtres cintrées.', 'Soffitto a crociera che incontra finestre ad arco.'),
+ 'Sunburst ceiling medallion, taped.': ('Medalhão de teto em raios de sol, com fita aplicada.', 'Medallón de techo en forma de sol, encintado.', 'Médaillon de plafond en soleil, joints tirés.', 'Rosone a raggiera sul soffitto, stuccato.'),
+ 'Curved wall following a staircase.': ('Parede curva acompanhando uma escada.', 'Pared curva que sigue una escalera.', 'Mur courbe suivant un escalier.', 'Parete curva che segue una scala.'),
+ 'Checking a curved detail with a tape measure.': ('Conferindo um detalhe curvo com uma trena.', 'Comprobando un detalle curvo con una cinta métrica.', 'Vérification d’un détail courbe au ruban à mesurer.', 'Verifica di un dettaglio curvo con il metro.'),
+ 'Crew installing sound-control board on a wall.': ('Equipe instalando placa de controle acústico numa parede.', 'Equipo instalando placa de control acústico en una pared.', 'Équipe posant un panneau acoustique sur un mur.', 'Squadra che posa un pannello fonoassorbente su una parete.'),
+ 'A full wall of sound-control board, before drywall.': ('Uma parede inteira com placa de controle acústico, antes do drywall.', 'Una pared completa con placa de control acústico, antes del panel de yeso.', 'Un mur complet de panneaux acoustiques, avant le gypse.', 'Un’intera parete di pannelli fonoassorbenti, prima del cartongesso.'),
+ 'Sound-control board along the lower wall of a long room.': ('Placa de controle acústico na parte inferior da parede de um cômodo comprido.', 'Placa de control acústico en la parte baja de la pared de una sala alargada.', 'Panneau acoustique au bas du mur d’une longue pièce.', 'Pannello fonoassorbente nella parte bassa della parete di una stanza lunga.'),
+ 'Steel stud framing at sunrise, behind a glass facade.': ('Estrutura de montantes de aço ao nascer do sol, atrás de uma fachada de vidro.', 'Estructura de montantes de acero al amanecer, tras una fachada de vidrio.', 'Ossature en montants d’acier au lever du soleil, derrière une façade vitrée.', 'Struttura a montanti in acciaio all’alba, dietro una facciata in vetro.'),
+ 'A steel-framed room, plumb and square.': ('Um cômodo estruturado em aço, no prumo e no esquadro.', 'Una habitación con estructura de acero, a plomo y a escuadra.', 'Une pièce à ossature d’acier, d’aplomb et d’équerre.', 'Un locale con struttura in acciaio, a piombo e in squadra.'),
+ 'Steel ceiling grid, with studs staged on site.': ('Grelha de teto em aço, com montantes organizados na obra.', 'Retícula de techo de acero, con montantes acopiados en obra.', 'Grille de plafond en acier, montants entreposés sur le chantier.', 'Griglia del soffitto in acciaio, con montanti pronti in cantiere.'),
+ 'Laying steel track, hard hat on.': ('Assentando guias de aço, com capacete.', 'Colocando canales de acero, con casco.', 'Pose de rails d’acier, casque sur la tête.', 'Posa delle guide in acciaio, con il casco.'),
+ 'Basement walls and ceiling grid in steel.': ('Paredes do porão e grelha de teto em aço.', 'Paredes del sótano y retícula de techo de acero.', 'Murs du sous-sol et grille de plafond en acier.', 'Pareti del seminterrato e griglia del soffitto in acciaio.'),
+ 'Open floor with a steel ceiling grid and materials staged.': ('Piso aberto com grelha de teto em aço e materiais organizados.', 'Planta abierta con retícula de techo de acero y materiales acopiados.', 'Étage ouvert avec grille de plafond en acier et matériaux entreposés.', 'Piano libero con griglia del soffitto in acciaio e materiali pronti.'),
+ 'Board delivered by boom truck.': ('Placas entregues por caminhão com guindaste.', 'Placas entregadas con camión grúa.', 'Livraison de gypse par camion-grue.', 'Lastre consegnate con camion gru.'),
+ 'Large floor boarded, with floors protected.': ('Grande pavimento revestido, com o piso protegido.', 'Gran planta forrada, con los suelos protegidos.', 'Grand étage posé, planchers protégés.', 'Ampio piano rivestito, con i pavimenti protetti.'),
+ 'Long tray ceiling at the finishing stage.': ('Longo teto rebaixado em degrau, na fase de acabamento.', 'Largo techo escalonado en la fase de acabado.', 'Long plafond à caisson à l’étape de la finition.', 'Lungo soffitto a vassoio in fase di finitura.'),
+ 'Ceilings boarded in a commercial interior.': ('Tetos revestidos num interior comercial.', 'Techos forrados en un interior comercial.', 'Plafonds posés dans un intérieur commercial.', 'Soffitti rivestiti in un interno commerciale.'),
+ 'Vaulted bedroom in morning light.': ('Quarto com teto abobadado na luz da manhã.', 'Dormitorio abovedado con luz de la mañana.', 'Chambre voûtée dans la lumière du matin.', 'Camera con soffitto a volta nella luce del mattino.'),
+ 'Finished hallway, floors still protected.': ('Corredor acabado, com o piso ainda protegido.', 'Pasillo terminado, con los suelos aún protegidos.', 'Corridor fini, planchers encore protégés.', 'Corridoio finito, pavimenti ancora protetti.'),
+ 'Room sealed with floor protection.': ('Cômodo vedado, com proteção no piso.', 'Habitación sellada, con protección en el suelo.', 'Pièce isolée avec protection des planchers.', 'Stanza sigillata, con protezione del pavimento.'),
+ 'Lit arched niches, built in drywall.': ('Nichos em arco iluminados, feitos em drywall.', 'Hornacinas en arco iluminadas, hechas en panel de yeso.', 'Niches cintrées éclairées, réalisées en gypse.', 'Nicchie ad arco illuminate, realizzate in cartongesso.'),
+ 'Smooth walls, ready for paint.': ('Paredes lisas, prontas para pintura.', 'Paredes lisas, listas para pintar.', 'Murs lisses, prêts à peindre.', 'Pareti lisce, pronte per la pittura.'),
+ 'Two finishers on stilts, taping a ceiling.': ('Dois acabadores sobre pernas de pau aplicando fita num teto.', 'Dos acabadores sobre zancos encintando un techo.', 'Deux finisseurs sur échasses posent les bandes d’un plafond.', 'Due finitori sui trampoli stuccano un soffitto.'),
+ 'Cutting board to size for a precise return.': ('Cortando a placa na medida para um retorno preciso.', 'Cortando la placa a medida para un retorno preciso.', 'Coupe du gypse sur mesure pour un retour précis.', 'Taglio della lastra su misura per un risvolto preciso.'),
+ 'Working at height, with the room sealed in plastic.': ('Trabalho em altura, com o cômodo vedado em plástico.', 'Trabajo en altura, con la habitación sellada con plástico.', 'Travail en hauteur, pièce isolée sous polyéthylène.', 'Lavoro in quota, con la stanza sigillata nella plastica.'),
+ 'Finisher on stilts at a door opening.': ('Acabador sobre pernas de pau junto a um vão de porta.', 'Acabador sobre zancos junto a un hueco de puerta.', 'Finisseur sur échasses près d’une ouverture de porte.', 'Finitore sui trampoli presso un vano porta.'),
+ 'Scaffold rising to the rotunda dome.': ('Andaime subindo até a cúpula da rotunda.', 'Andamio que sube hasta la cúpula de la rotonda.', 'Échafaudage montant jusqu’à la coupole de la rotonde.', 'Ponteggio che sale fino alla cupola della rotonda.'),
+ 'Rotunda with a round stained-glass window.': ('Rotunda com janela redonda em vitral.', 'Rotonda con ventana redonda de vitral.', 'Rotonde avec fenêtre ronde en vitrail.', 'Rotonda con finestra tonda in vetro colorato.'),
+ 'Intersecting curved ceiling.': ('Teto com curvas entrelaçadas.', 'Techo de curvas entrelazadas.', 'Plafond à courbes entrelacées.', 'Soffitto a curve intrecciate.'),
+ 'Coffered ceiling and arched opening.': ('Teto em caixotões e abertura em arco.', 'Techo artesonado y abertura en arco.', 'Plafond à caissons et ouverture cintrée.', 'Soffitto a cassettoni e apertura ad arco.'),
+ 'Tiered oval ceiling above an arched window.': ('Teto oval escalonado sobre uma janela em arco.', 'Techo ovalado escalonado sobre una ventana en arco.', 'Plafond ovale à gradins au-dessus d’une fenêtre cintrée.', 'Soffitto ovale a gradoni sopra una finestra ad arco.'),
+ 'Stepped tray ceiling.': ('Teto rebaixado em degraus.', 'Techo escalonado.', 'Plafond à caisson en gradins.', 'Soffitto a vassoio a gradoni.'),
+ 'Coffered ceiling, taped.': ('Teto em caixotões, com fita aplicada.', 'Techo artesonado, encintado.', 'Plafond à caissons, joints tirés.', 'Soffitto a cassettoni, stuccato.'),
+ 'Round tiered ceiling.': ('Teto redondo escalonado.', 'Techo redondo escalonado.', 'Plafond rond à gradins.', 'Soffitto tondo a gradoni.'),
+ 'Quatrefoil ceiling detail.': ('Detalhe de teto em quadrifólio.', 'Detalle de techo en cuadrifolio.', 'Détail de plafond en quadrilobe.', 'Dettaglio del soffitto a quadrifoglio.'),
+ 'Intersecting ceiling beams, seen from below.': ('Vigas de teto entrelaçadas, vistas de baixo.', 'Vigas de techo entrelazadas, vistas desde abajo.', 'Poutres de plafond entrecroisées, vues d’en bas.', 'Travi del soffitto intrecciate, viste dal basso.'),
+ 'Hallway beneath a skylight vault.': ('Corredor sob uma abóbada com claraboia.', 'Pasillo bajo una bóveda con tragaluz.', 'Corridor sous une voûte à puits de lumière.', 'Corridoio sotto una volta con lucernario.'),
+ 'Skylight well, boarded.': ('Poço de claraboia revestido.', 'Pozo de tragaluz forrado.', 'Puits de lumière posé.', 'Pozzo del lucernario rivestito.'),
+ 'Skylight well with finished edges.': ('Poço de claraboia com arestas acabadas.', 'Pozo de tragaluz con aristas acabadas.', 'Puits de lumière aux arêtes finies.', 'Pozzo del lucernario con spigoli rifiniti.'),
+ 'Vaulted room with skylights.': ('Cômodo abobadado com claraboias.', 'Habitación abovedada con tragaluces.', 'Pièce voûtée avec puits de lumière.', 'Stanza a volta con lucernari.'),
+ 'Steel framing beside a two-storey glass wall.': ('Estrutura de aço junto a uma parede de vidro de dois andares.', 'Estructura de acero junto a un muro de vidrio de dos plantas.', 'Ossature d’acier près d’un mur vitré sur deux étages.', 'Struttura in acciaio accanto a una parete vetrata a doppia altezza.'),
+ 'Ceilings boarded under the steel grid.': ('Tetos revestidos sob a grelha de aço.', 'Techos forrados bajo la retícula de acero.', 'Plafonds posés sous la grille d’acier.', 'Soffitti rivestiti sotto la griglia in acciaio.'),
+ 'Long steel-stud corridor.': ('Longo corredor em montantes de aço.', 'Largo pasillo de montantes de acero.', 'Long corridor en montants d’acier.', 'Lungo corridoio a montanti in acciaio.'),
+ # videos
+ 'Boarding a tall stair shaft.': ('Revestindo um vão de escada alto.', 'Forrando un hueco de escalera alto.', 'Pose du gypse dans une haute cage d’escalier.', 'Rivestimento di un alto vano scala.'),
+ 'Checking a finished wall under raking light.': ('Conferindo uma parede acabada sob luz rasante.', 'Revisando una pared terminada bajo luz rasante.', 'Vérification d’un mur fini sous lumière rasante.', 'Controllo di una parete finita in luce radente.'),
+ 'Crew finishing a domed ceiling from scaffold.': ('Equipe fazendo o acabamento de um teto em cúpula a partir do andaime.', 'Equipo acabando un techo abovedado desde el andamio.', 'Équipe effectuant la finition d’un plafond en coupole depuis l’échafaudage.', 'Squadra che rifinisce un soffitto a cupola dal ponteggio.'),
+ 'Taping a ceiling joint.': ('Aplicando fita numa junta do teto.', 'Encintando una junta del techo.', 'Tirage d’un joint de plafond.', 'Stuccatura di un giunto del soffitto.'),
+ # interface and section text
+ 'Pause video': ('Pausar vídeo', 'Pausar vídeo', 'Mettre la vidéo en pause', 'Metti in pausa il video'),
+ 'Play video': ('Reproduzir vídeo', 'Reproducir vídeo', 'Lire la vidéo', 'Riproduci il video'),
+ 'In motion': ('Em movimento', 'En movimiento', 'En mouvement', 'In movimento'),
+ 'See the work <0>in motion.</0>': ('Veja o trabalho <0>em movimento.</0>', 'Vea el trabajo <0>en movimiento.</0>', 'Voyez le travail <0>en mouvement.</0>', 'Guardi il lavoro <0>in movimento.</0>'),
+ 'A few seconds from an active Ricarti Drywall job site, filmed by our own team.': ('Alguns segundos de uma obra ativa da Ricarti Drywall, filmados pela nossa própria equipe.', 'Unos segundos de una obra activa de Ricarti Drywall, grabados por nuestro propio equipo.', 'Quelques secondes d’un chantier actif de Ricarti Drywall, filmées par notre propre équipe.', 'Pochi secondi da un cantiere attivo di Ricarti Drywall, girati dalla nostra squadra.'),
+ 'On site': ('Na obra', 'En obra', 'Sur le chantier', 'In cantiere'),
+ 'The hands behind <0>the finish.</0>': ('As mãos por trás <0>do acabamento.</0>', 'Las manos detrás <0>del acabado.</0>', 'Les mains derrière <0>la finition.</0>', 'Le mani dietro <0>la finitura.</0>'),
+ 'Our own crews frame, insulate, board and finish every project. These photos and this clip come from active Ricarti Drywall job sites.': ('Nossas próprias equipes estruturam, isolam, revestem e fazem o acabamento de cada projeto. Estas fotos e este vídeo são de obras ativas da Ricarti Drywall.', 'Nuestros propios equipos estructuran, aíslan, forran y dan acabado a cada proyecto. Estas fotos y este vídeo provienen de obras activas de Ricarti Drywall.', 'Nos propres équipes réalisent l’ossature, l’isolation, la pose et la finition de chaque projet. Ces photos et cette vidéo proviennent de chantiers actifs de Ricarti Drywall.', 'Le nostre squadre realizzano struttura, isolamento, rivestimento e finitura di ogni progetto. Queste foto e questo video vengono da cantieri attivi di Ricarti Drywall.'),
+ 'Organized sites, <0>at any scale.</0>': ('Obras organizadas, <0>em qualquer escala.</0>', 'Obras organizadas, <0>a cualquier escala.</0>', 'Des chantiers organisés, <0>à toute échelle.</0>', 'Cantieri organizzati, <0>a ogni scala.</0>'),
+ 'Deliveries planned, materials staged, floors protected and every stage handed over clean for the next trade.': ('Entregas planejadas, materiais organizados, pisos protegidos e cada etapa entregue limpa para o próximo ofício.', 'Entregas planificadas, materiales acopiados, suelos protegidos y cada etapa entregada limpia al siguiente oficio.', 'Livraisons planifiées, matériaux entreposés, planchers protégés et chaque étape remise propre au corps de métier suivant.', 'Consegne pianificate, materiali pronti, pavimenti protetti e ogni fase consegnata pulita alla lavorazione successiva.'),
+ 'Care and results': ('Cuidado e resultados', 'Cuidado y resultados', 'Soin et résultats', 'Cura e risultati'),
+ 'Respect for your home, <0>start to finish.</0>': ('Respeito pela sua casa, <0>do início ao fim.</0>', 'Respeto por su hogar, <0>de principio a fin.</0>', 'Le respect de votre maison, <0>du début à la fin.</0>', 'Rispetto per la Sua casa, <0>dall’inizio alla fine.</0>'),
+ 'Floors covered and rooms sealed while we work, and surfaces left smooth, clean and ready for your painter.': ('Pisos cobertos e cômodos vedados enquanto trabalhamos, e superfícies entregues lisas, limpas e prontas para o seu pintor.', 'Suelos cubiertos y habitaciones selladas mientras trabajamos, y superficies lisas, limpias y listas para su pintor.', 'Planchers couverts et pièces isolées pendant les travaux, et des surfaces laissées lisses, propres et prêtes pour votre peintre.', 'Pavimenti coperti e stanze sigillate mentre lavoriamo, e superfici lasciate lisce, pulite e pronte per il Suo imbianchino.'),
+ # portfolio collection names
+ 'Domed Rotunda': ('Rotunda com Cúpula', 'Rotonda con Cúpula', 'Rotonde à Coupole', 'Rotonda a Cupola'),
+ 'Architectural Ceilings': ('Tetos Arquitetônicos', 'Techos Arquitectónicos', 'Plafonds Architecturaux', 'Soffitti Architettonici'),
+ 'Skylights & Vaults': ('Claraboias e Abóbadas', 'Tragaluces y Bóvedas', 'Puits de Lumière et Voûtes', 'Lucernari e Volte'),
+ 'Steel-Framed Interior': ('Interior em Estrutura de Aço', 'Interior con Estructura de Acero', 'Intérieur à Ossature d’Acier', 'Interno con Struttura in Acciaio'),
+}
+
+def run():
+    for i, l in enumerate(('pt', 'es', 'fr', 'it')):
+        f = os.path.join(HERE, 'tm_%s.json' % l); t = json.load(open(f))
+        for en, tr in T.items():
+            t['segments'][en] = tr[i]
+            if '<0>' not in en:
+                t['attrs'][en] = tr[i]
+        json.dump(t, open(f, 'w'), ensure_ascii=False, indent=1)
+
+if __name__ == '__main__':
+    run(); print(len(T), 'entries')
+
+def derived():
+    """Strings whose translations follow existing patterns (counts, names, composites)."""
+    import media
+    for i, l in enumerate(('pt', 'es', 'fr', 'it')):
+        f = os.path.join(HERE, 'tm_%s.json' % l); t = json.load(open(f)); S, A = t['segments'], t['attrs']
+        for k, (fn, alt) in media.KEEP.items():
+            if alt in A: S[alt] = A[alt]
+        S['<0>Pause video</0><1>Play video</1>'] = '<0>%s</0><1>%s</1>' % (T['Pause video'][i], T['Play video'][i])
+        import re
+        def tmpl(rx):
+            for k, v in list(S.items()):
+                m = re.fullmatch(rx, k)
+                if m and m.group(1) in v and v.count(m.group(1)) == 1:
+                    return v.replace(m.group(1), '{n}')
+            raise KeyError(rx)
+        g = tmpl(r'View gallery · (\d+) photos'); va = tmpl(r'View all (\d+) photos')
+        for n in range(2, 120):
+            S['View gallery · %d photos' % n] = g.format(n=n); S['View all %d photos' % n] = va.format(n=n)
+        ap = tmpl(r'All Projects<0>(\d+)</0>'); af = tmpl(r'Architectural Finishing<0>(\d+)</0>'); df = tmpl(r'Drywall &amp; Finishing<0>(\d+)</0>')
+        for n in range(1, 30):
+            S['All Projects<0>%d</0>' % n] = ap.format(n=n); S['Architectural Finishing<0>%d</0>' % n] = af.format(n=n); S['Drywall &amp; Finishing<0>%d</0>' % n] = df.format(n=n)
+        S['Architectural Finishing · Drywall &amp; Finishing'] = af.split('<0>')[0] + ' · ' + df.split('<0>')[0]
+        S['Skylights &amp; Vaults'] = T['Skylights & Vaults'][i].replace('&', '&amp;')
+        og = A['Open the Kent gallery, 9 photos']
+        for name in ('Domed Rotunda', 'Architectural Ceilings', 'Skylights & Vaults', 'Steel-Framed Interior'):
+            for n in range(2, 40):
+                A['Open the %s gallery, %d photos' % (name, n)] = og.replace('Kent', T[name][i]).replace('9', str(n))
+        json.dump(t, open(f, 'w'), ensure_ascii=False, indent=1)
+
+if __name__ == '__main__':
+    derived(); print('derived ok')

@@ -39,6 +39,269 @@
  ],
  "projects": [
   {
+   "id": "rotunda",
+   "name": "Domed Rotunda",
+   "published": true,
+   "collection": true,
+   "location": {
+    "street": null,
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [
+    "architectural"
+   ],
+   "cover": {
+    "file": "pf-rotunda.jpg",
+    "file_small": "pf-rotunda-600.jpg",
+    "alt": {
+     "en": "Scaffold rising to the rotunda dome."
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pf-rotunda-scaffold-1280.jpg",
+     "caption": {
+      "en": "Scaffold rising to the rotunda dome."
+     }
+    },
+    {
+     "file": "m/arch-rotunda-dome-1280.jpg",
+     "caption": {
+      "en": "Domed rotunda with a stained-glass oculus."
+     }
+    },
+    {
+     "file": "m/pf-rotunda-window-1280.jpg",
+     "caption": {
+      "en": "Rotunda with a round stained-glass window."
+     }
+    }
+   ],
+   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project."
+  },
+  {
+   "id": "ceilings",
+   "name": "Architectural Ceilings",
+   "published": true,
+   "collection": true,
+   "location": {
+    "street": null,
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [
+    "architectural"
+   ],
+   "cover": {
+    "file": "pf-ceilings.jpg",
+    "file_small": "pf-ceilings-600.jpg",
+    "alt": {
+     "en": "Coffered ceiling and arched opening."
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pf-ceiling-coffered-arch-1280.jpg",
+     "caption": {
+      "en": "Coffered ceiling and arched opening."
+     }
+    },
+    {
+     "file": "m/pf-ceiling-curves-1280.jpg",
+     "caption": {
+      "en": "Intersecting curved ceiling."
+     }
+    },
+    {
+     "file": "m/pf-ceiling-oval-1280.jpg",
+     "caption": {
+      "en": "Tiered oval ceiling above an arched window."
+     }
+    },
+    {
+     "file": "m/pf-ceiling-tray-1280.jpg",
+     "caption": {
+      "en": "Stepped tray ceiling."
+     }
+    },
+    {
+     "file": "m/pf-ceiling-coffers-1280.jpg",
+     "caption": {
+      "en": "Coffered ceiling, taped."
+     }
+    },
+    {
+     "file": "m/pf-ceiling-round-1280.jpg",
+     "caption": {
+      "en": "Round tiered ceiling."
+     }
+    },
+    {
+     "file": "m/arch-sunburst-1280.jpg",
+     "caption": {
+      "en": "Sunburst ceiling medallion, taped."
+     }
+    },
+    {
+     "file": "m/pf-ceiling-quatrefoil-1280.jpg",
+     "caption": {
+      "en": "Quatrefoil ceiling detail."
+     }
+    },
+    {
+     "file": "m/arch-groin-vault-1280.jpg",
+     "caption": {
+      "en": "Groin-vault ceiling meeting arched windows."
+     }
+    },
+    {
+     "file": "m/pf-ceiling-beams-1280.jpg",
+     "caption": {
+      "en": "Intersecting ceiling beams, seen from below."
+     }
+    }
+   ],
+   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project."
+  },
+  {
+   "id": "skylights",
+   "name": "Skylights & Vaults",
+   "published": true,
+   "collection": true,
+   "location": {
+    "street": null,
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [
+    "architectural",
+    "drywall-finishing"
+   ],
+   "cover": {
+    "file": "pf-skylights.jpg",
+    "file_small": "pf-skylights-600.jpg",
+    "alt": {
+     "en": "Hallway beneath a skylight vault."
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pf-sky-hallway-1280.jpg",
+     "caption": {
+      "en": "Hallway beneath a skylight vault."
+     }
+    },
+    {
+     "file": "m/pf-sky-well-1280.jpg",
+     "caption": {
+      "en": "Skylight well, boarded."
+     }
+    },
+    {
+     "file": "m/pf-sky-well-finished-1280.jpg",
+     "caption": {
+      "en": "Skylight well with finished edges."
+     }
+    },
+    {
+     "file": "m/pf-sky-vault-room-1280.jpg",
+     "caption": {
+      "en": "Vaulted room with skylights."
+     }
+    },
+    {
+     "file": "m/finishing-skylight-vault-1280.jpg",
+     "caption": {
+      "en": "Skylight vault with crisp, finished planes."
+     }
+    },
+    {
+     "file": "m/drywall-skylight-shaft-1280.jpg",
+     "caption": {
+      "en": "Skylight shaft boarded from scaffold, ready for taping."
+     }
+    }
+   ],
+   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project."
+  },
+  {
+   "id": "steel-interior",
+   "name": "Steel-Framed Interior",
+   "published": true,
+   "collection": true,
+   "location": {
+    "street": null,
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [],
+   "cover": {
+    "file": "pf-steel-interior.jpg",
+    "file_small": "pf-steel-interior-600.jpg",
+    "alt": {
+     "en": "Steel framing beside a two-storey glass wall."
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pf-steel-glass-wall-1280.jpg",
+     "caption": {
+      "en": "Steel framing beside a two-storey glass wall."
+     }
+    },
+    {
+     "file": "m/framing-sunrise-1280.jpg",
+     "caption": {
+      "en": "Steel stud framing at sunrise, behind a glass facade."
+     }
+    },
+    {
+     "file": "m/framing-steel-room-1280.jpg",
+     "caption": {
+      "en": "A steel-framed room, plumb and square."
+     }
+    },
+    {
+     "file": "m/pf-steel-ceilings-1280.jpg",
+     "caption": {
+      "en": "Ceilings boarded under the steel grid."
+     }
+    },
+    {
+     "file": "m/pf-steel-corridor-1280.jpg",
+     "caption": {
+      "en": "Long steel-stud corridor."
+     }
+    }
+   ],
+   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project."
+  },
+  {
    "id": "kent",
    "name": "Kent",
    "published": true,

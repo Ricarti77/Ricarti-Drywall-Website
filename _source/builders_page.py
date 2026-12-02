@@ -1,4 +1,5 @@
 """For Builders — premium B2B landing page (Task 005)."""
+import media
 FAQ = [
  ('Do you supply materials or labour only?', 'Either. We price supply-and-install or labour only, and say which on the quote.'),
  ('Can you run several houses at once?', 'Yes. Tell us your phasing and we will staff to it. [Confirm current capacity: number of houses at once.]'),
@@ -57,7 +58,7 @@ def body():
 <div class="rd-cover-cta"><a class="rd-btn" href="/estimate?type=builder">Send Your Drawings</a><a class="rd-btn-o" href="tel:+16474821139">Discuss Your Project</a><a class="rd-link" href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a></div>
 <div class="rd-short rd-b-short"><b>IN SHORT</b>Ricarti Drywall is the insulation, drywall and architectural finishing partner for custom home builders, general contractors, architects, interior designers and residential developers, and for selected commercial contractors, across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka. Family-owned, since 2009.</div>
 </div>
-<figure>%(hero)s<figcaption class="rd-cap">Stanton — open floor before insulation and board.</figcaption></figure>
+<figure>%(hero)s<figcaption class="rd-cap">%(hero_cap)s</figcaption></figure>
 </section>
 </div>
 
@@ -80,6 +81,12 @@ def body():
 <div class="rd-caps-list">%(caps)s</div>
 </div>
 </div>
+</section>
+
+<section class="rd-wrap rd-sec" aria-labelledby="site-h">
+<header class="rd-exp-head"><div><p class="rd-kicker">On site</p><h2 id="site-h" class="rd-h2">Organized sites, <em>at any scale.</em></h2></div>
+<p class="rd-lede">Deliveries planned, materials staged, floors protected and every stage handed over clean for the next trade.</p></header>
+<div class="rd-m-strip">%(site)s</div>
 </section>
 
 <section class="rd-wrap rd-sec" aria-labelledby="process-h">
@@ -113,7 +120,8 @@ def body():
 </div>
 <div class="rd-b-cta-r"><h3>What to send for the sharpest price</h3><dl>%(send)s</dl></div>
 </div></section>
-''' % dict(hero=img('stanton-01.jpg', 'Open floor with exposed joists and a timber staircase before insulation and board, Stanton', 900, 1600, eager=True),
+''' % dict(hero=media.pic('builders-open-floor', '(max-width: 820px) 100vw, 40vw', eager=True), hero_cap=media.caption('builders-open-floor'),
+           site=''.join(media.fig(x, '(max-width: 700px) 72vw, 23vw') for x in ['builders-boom-delivery', 'builders-protected-floor', 'builders-tray-finishing', 'builders-commercial-ceilings']),
            img_arch=img('pf-brule.jpg', 'Arched doorway with corner bead opening onto an arched window, Brule', 1000, 1250, '/images/pf-brule-600.jpg 600w, /images/pf-brule.jpg 1000w', '(max-width: 820px) 100vw, 40vw'),
            img_ins=img('svc-insulation-480.jpg', 'Spray foam insulation sealing the walls around a window, Stanton', 480, 600),
            img_ac=img('svc-acoustic-480.jpg', 'A long wall of mineral wool sound insulation behind steel resilient channels, Stanton', 480, 600),

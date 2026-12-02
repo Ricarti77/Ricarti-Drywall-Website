@@ -240,3 +240,14 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Not included: GoHighLevel, paid APIs, chat widgets, automation. WhatsApp final conversation test still pending (owner).
 - 2026-12-02 refinement: borderless standalone brand icons (25 px, ivory → bronze on hover, 46 px click area, focus ring only for keyboard), localized "Connect with us" heading in footer, menu and estimate page (graphite icons on the light estimate page for contrast); floating WhatsApp button unchanged.
 - 2026-12-02 header test: compact icons (17.5 px, ivory → bronze, thin separator) after "Request an Estimate". Shown from 1360 px (EN/PT/IT) and 1440 px (ES); hidden in French (the longer French labels leave only ~20 px next to the logo) and on smaller screens, where the icons stay in the menu. Logo stays exactly centred at every width tested (1100–1920 px, 5 languages).
+
+## Task 014 — photography & video implementation (preview/task-014-photography, 2026-12-02), awaiting review
+- Built on preview/concept-d after Task 016 was integrated (fast-forward). Homepage hero unchanged.
+- Source: owner folder "Ricarti Website 2027" (photos converted from HEIC for review with _source/heic2jpg.py; originals untouched, not in the repo).
+- media.py is the single list of published photos/videos (id → source, English caption = alt, focal point). make_media.py writes /images/m/<id>-{640,960,1280}.{avif,jpg}: resized only, metadata (incl. GPS) removed; one privacy blur (partial licence plate on the boom-truck photo). make_video.py writes 720×1280 silent H.264 loops (HDR→SDR tone-mapped) + posters.
+- Service pages: new hero + 4-photo strip (4:5 frames, swipe row on phones) for all six; "In motion" video on Drywall Systems, Level 4 & 5 Finishing and Architectural Finishing.
+- Builders: new hero + "Organized sites, at any scale" strip. Homeowners: new hero + "Respect for your home" strip. Homepage: new "On site — The hands behind the finish" section (4 photos + taping clip) below the practice statement.
+- Portfolio: four new collections first (Domed Rotunda, Architectural Ceilings, Skylights & Vaults, Steel-Framed Interior) — grouped by type of work, no location; owner to confirm jobs/locations/permissions. Existing projects kept.
+- Videos autoplay muted only when visible, never with reduced motion; pause/play button; no third-party players.
+- Not used: IMG_5964 (private items), 7330C145 (logo burned in), stud-cutting clip (PPE unconfirmed), delivery clip (licence plate / weak), church exterior (no interiors yet).
+- Translations: tm_media.py (captions/alt, section text, derived counts) in PT/ES/FR/IT.

@@ -1,5 +1,6 @@
 """Individual service pages (Task 007). One data entry per page; every page uses the same structure.
 All text is plain markup so the translation memory localizes it (PT now, ES/FR later)."""
+import media
 
 AREAS = ['Toronto', 'Greater Toronto Area', 'Hamilton', 'Kitchener-Cambridge', 'Muskoka']
 
@@ -202,6 +203,15 @@ LEVELS = [('0', 'Board hung. No tape or compound.', 'Temporary walls'), ('1', 'T
           ('2', 'Tape plus one coat over joints and screws.', 'Garages, under tile'), ('3', 'A second coat over joints and screws.', 'Under heavy texture'),
           ('4', 'A third coat, sanded smooth.', 'Most painted rooms: flat and eggshell paint'), ('5', 'Level 4 plus a skim coat over the whole surface.', 'Raking light, tall walls, curved walls, glossy or dark paint')]
 
+MEDIA = {
+ 'drywall': dict(hero='drywall-skylight-shaft', photos=['drywall-barrel-dormer', 'drywall-shower-backer', 'drywall-curved-detail', 'drywall-vaulted-skylights'], video='v-drywall-stair-shaft'),
+ 'insulation': dict(hero='insulation-foam-basement', photos=['insulation-foam-joists', 'insulation-foam-room', 'brule-06', 'insulation-foam-steel-grid']),
+ 'finishing': dict(hero='finishing-vault-skylights', photos=['finishing-stilts-skim', 'finishing-pole-sanding', 'finishing-skylight-vault', 'finishing-tray-ceiling'], video='v-finishing-raking-light'),
+ 'architectural': dict(hero='arch-rotunda-dome', photos=['arch-groin-vault', 'arch-sunburst', 'arch-curved-stair', 'arch-curve-measure'], video='v-arch-dome-crew'),
+ 'acoustic': dict(hero='acoustic-crew-board', photos=['acoustic-full-wall', 'acoustic-long-room', 'stanton-05', 'svc-acoustic']),
+ 'framing': dict(hero='framing-sunrise', photos=['framing-steel-room', 'framing-ceiling-grid', 'framing-laying-track', 'framing-basement-grid']),
+}
+
 def img(src, alt, w=900, h=1600, eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     if src.endswith('-480.jpg'):
@@ -213,7 +223,14 @@ def body(p):
     mats = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (a, b) for a, b in p['materials'])
     apps = ''.join('<li>%s</li>' % a for a in p['apps'])
     ben = ''.join('<li><span class="rd-b-n">%02d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, h, d) for i, (h, d) in enumerate(p['benefits']))
-    photos = ''.join('<figure>%s<figcaption class="rd-cap">%s</figcaption></figure>' % (img(f, alt), cap) for f, alt, cap in p['photos'])
+    M = MEDIA.get(p['id'])
+    if M:
+        photos = ''.join(media.fig(x, '(max-width: 700px) 72vw, 23vw') for x in M['photos'])
+        hero_html, hero_cap = media.pic(M['hero'], '(max-width: 820px) 100vw, 40vw', eager=True), media.caption(M['hero'])
+        motion = (media.motion(M['video']) + media.VIDEO_JS) if M.get('video') else ''
+    else:
+        photos = ''.join('<figure>%s<figcaption class="rd-cap">%s</figcaption></figure>' % (img(f, alt), cap) for f, alt, cap in p['photos'])
+        hero_html, hero_cap, motion = img(p['hero'][0], p['hero'][1], eager=True), p['hero'][2], ''
     faq = ''.join('<details%s><summary>%s<span class="rd-plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (' open' if i == 0 else '', q, a) for i, (q, a) in enumerate(p['faqs']))
     rel = ''.join('<li><a href="%s"><span class="rd-b-n">%s</span><span class="rd-s-rel-h">%s</span><span class="rd-s-rel-c">Explore Service<span aria-hidden="true"> →</span></span></a></li>' % (BY_ID[r]['url'], BY_ID[r]['num'], BY_ID[r]['short_name']) for r in p['related'])
     paras = ''.join('<p>%s</p>' % x for x in p['intro'])
@@ -254,8 +271,9 @@ def body(p):
 
 <section class="rd-wrap rd-sec" aria-labelledby="apps-h">
 <div class="rd-s-apps"><div><p class="rd-kicker">Typical applications</p><h2 id="apps-h" class="rd-h2">Where it <em>makes the difference.</em></h2><ul class="rd-s-applist">%(apps)s</ul></div>
-<div class="rd-s-photos">%(photos)s</div></div>
+<div class="rd-s-photos rd-m-strip">%(photos)s</div></div>
 </section>
+%(motion)s
 
 <section class="rd-wrap rd-sec" aria-labelledby="ben-h">
 <header class="rd-exp-head"><div><p class="rd-kicker">Benefits</p><h2 id="ben-h" class="rd-h2">Why it <em>matters.</em></h2></div></header>
@@ -285,7 +303,7 @@ def body(p):
 </div>
 <div class="rd-b-cta-r"><h3>Service area</h3><dl>%(areas)s</dl></div>
 </div></section>
-''' % dict(p, hero=img(p['hero'][0], p['hero'][1], eager=True), hero_cap=p['hero'][2], paras=paras, caps=caps, mats=mats, apps=apps, photos=photos,
+''' % dict(p, hero=hero_html, hero_cap=hero_cap, motion=motion, paras=paras, caps=caps, mats=mats, apps=apps, photos=photos,
            ben=ben, faq=faq, rel=rel, extra=extra, note=('<p class="rd-muted rd-s-note">Product names are used to describe the systems we install. Ricarti Drywall has no official partnership or distribution agreement with these manufacturers.</p>' if p.get('brands') else ''), areas=''.join('<div><dt>%s</dt><dd></dd></div>' % a for a in AREAS))
 
 CSS = '''
@@ -305,6 +323,8 @@ CSS = '''
 .rd-s-applist{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--hair)}
 .rd-s-applist li{padding:12px 0;border-bottom:1px solid var(--hair);font-size:16px}
 .rd-s-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rd-s-apps .rd-m-strip{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+@media (max-width:700px){.rd-s-apps .rd-m-strip{grid-template-columns:none}}
 .rd-s-photos figure{margin:0}
 .rd-s-photos img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .rd-s-table{overflow-x:auto}
@@ -319,5 +339,5 @@ CSS = '''
 .rd-s-rel a:hover .rd-s-rel-h{color:var(--spruce)}
 .rd-b-cta-r dl>div:has(dd:empty){grid-template-columns:1fr}
 @media (max-width:900px){.rd-s-two,.rd-s-apps{grid-template-columns:1fr}.rd-s-rel{grid-template-columns:1fr}}
-@media (max-width:640px){.rd-s-caps{grid-template-columns:1fr}.rd-s-photos{grid-template-columns:1fr 1fr}.rd-s-photos figure:nth-child(3){display:none}.rd-s-mats>div{grid-template-columns:1fr}}
+@media (max-width:640px){.rd-s-caps{grid-template-columns:1fr}.rd-s-photos:not(.rd-m-strip){grid-template-columns:1fr 1fr}.rd-s-photos:not(.rd-m-strip) figure:nth-child(3){display:none}.rd-s-mats>div{grid-template-columns:1fr}}
 '''

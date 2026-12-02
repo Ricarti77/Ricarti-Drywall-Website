@@ -7,6 +7,7 @@ import portfolio
 import builders_page
 import homeowners_page
 import service_pages
+import media
 
 OUT = build.OUT
 GMAPS = 'https://www.google.com/maps/search/?api=1&query=Ricarti+Drywall+Toronto'
@@ -166,6 +167,22 @@ FAQ = [
 def faq_html():
     return ''.join('<details%s><summary>%s<span class="rd-plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (' open' if i == 0 else '', q, a) for i, (q, a) in enumerate(FAQ))
 
+def TEAM_HTML():
+    photos = ''.join(media.fig(x, '(max-width: 700px) 72vw, 22vw') for x in ['team-stilts-pair', 'team-precision-cut', 'team-working-height', 'team-door-opening'])
+    return ('<section class="rd-wrap rd-sec rd-team" aria-labelledby="team-h"><div class="rd-team-in">'
+            '<div class="rd-team-l"><p class="rd-kicker">On site</p><h2 id="team-h" class="rd-h2">The hands behind <em>the finish.</em></h2>'
+            '<p class="rd-muted rd-team-p">Our own crews frame, insulate, board and finish every project. These photos and this clip come from active Ricarti Drywall job sites.</p>%s</div>'
+            '<div class="rd-team-grid rd-m-strip">%s</div></div></section>%s') % (media.video('v-team-taping'), photos, media.VIDEO_JS)
+
+TEAM_CSS = """
+.rd-team-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(40px,5vw,88px);align-items:start}
+.rd-team-p{margin:20px 0 28px;max-width:400px;font-size:16px;line-height:1.65}
+.rd-team .rd-vid{width:min(100%,300px)}
+.rd-team .rd-team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.rd-team-in{grid-template-columns:1fr}}
+@media (max-width:700px){.rd-team .rd-team-grid{grid-template-columns:none}}
+"""
+
 def home():
     svc_ids = [x['id'] for x in chrome._json_nav['services']]
     expertise = ''.join(
@@ -212,6 +229,8 @@ def home():
 <p class="rd-lede rd-practice-p">Since 2009, Ricarti Drywall has delivered exceptional craftsmanship, precision, and reliability across custom homes, commercial projects, and residential renovations throughout Toronto, the GTA, Hamilton, Kitchener-Cambridge, and Muskoka.</p>
 </div>
 </section>
+
+%(team)s
 
 <section id="services" class="rd-dsec rd-exp-d" aria-labelledby="services-h">
 <div class="rd-wrap">
@@ -302,7 +321,7 @@ def home():
 </div>
 </section>
 </main>
-''' % dict(hero=hero,
+''' % dict(hero=hero, team=TEAM_HTML(),
            feat=img('hero-kent.jpg', 'A finished bedroom on Kent, Toronto: smooth painted walls and ceiling with a wide window', w=2160, h=1215),
            kent2=img('kent-02.jpg', 'Long stair hall with finished drywall walls, Kent, Toronto'),
            stanton=img('stanton-03.jpg', 'Mineral wool insulation behind steel resilient channel, Stanton, Toronto'),
@@ -313,7 +332,7 @@ def home():
     page = '<div>' + chrome.header('/', over=True) + body + chrome.ig_strip() + chrome.footer() + '</div>'
     build.write_page('', 'Ricarti Drywall | Drywall, insulation and finishing in Toronto and the GTA',
         'Family-owned since 2009. Insulation, steel framing, drywall and Level 4 or Level 5 finishing for homeowners and builders across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka.',
-        page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS, image='hero-d-1600.jpg',
+        page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS + media.CSS + TEAM_CSS, image='hero-d-1600.jpg',
         helmet='<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
                '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">')
 
@@ -565,21 +584,21 @@ def builders():
     body = builders_page.body()
     build.write_page('/builders', 'Insulation and drywall subcontractor for builders in the GTA | Ricarti Drywall',
         'The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and insurance before day one.',
-        shell('/builders', body).replace('href="/estimate"', 'href="/estimate?type=builder"'), css=HOME_CSS + builders_page.CSS, crumbs=[('Home', '/'), ('For builders', '/builders')])
+        shell('/builders', body).replace('href="/estimate"', 'href="/estimate?type=builder"'), css=HOME_CSS + builders_page.CSS + media.CSS, image='m/builders-open-floor-1280.jpg', crumbs=[('Home', '/'), ('For builders', '/builders')])
 
 def homeowners():
     body = homeowners_page.body()
     build.write_page('/homeowners', 'Drywall contractor for homeowners in Toronto | Ricarti Drywall',
         'Custom homes, additions, basements and repairs. A site visit, a written scope with the finish level for each room, a clean site and a final walkthrough. Book a site visit.',
-        shell('/homeowners', body), css=HOME_CSS + builders_page.CSS + homeowners_page.CSS, crumbs=[('Home', '/'), ('For homeowners', '/homeowners')])
+        shell('/homeowners', body), css=HOME_CSS + builders_page.CSS + homeowners_page.CSS + media.CSS, image='m/home-vaulted-bedroom-1280.jpg', crumbs=[('Home', '/'), ('For homeowners', '/homeowners')])
 
 def services():
     for sp in service_pages.PAGES:
         schema = [{"@type": "Service", "name": re.sub(r'<[^>]+>|&amp;', lambda m: '&' if m.group(0) == '&amp;' else '', sp['short_name']), "serviceType": re.sub(r'&amp;', '&', sp['short_name']),
                    "url": build.SITE + sp['url'], "description": sp['desc'], "provider": {"@id": build.SITE + "/#business"},
                    "areaServed": [{"@type": "City", "name": a} if a not in ('Greater Toronto Area', 'Muskoka') else {"@type": "Place", "name": a} for a in service_pages.AREAS]}]
-        build.write_page(sp['url'], sp['title'], sp['desc'], shell(sp['url'], service_pages.body(sp)), css=HOME_CSS + builders_page.CSS + service_pages.CSS,
-                         extra_schema=schema, image=sp['hero'][0], crumbs=[('Home', '/'), ('Services', '/#services'), (re.sub(r'&amp;', '&', sp['short_name']), sp['url'])])
+        build.write_page(sp['url'], sp['title'], sp['desc'], shell(sp['url'], service_pages.body(sp)), css=HOME_CSS + builders_page.CSS + service_pages.CSS + media.CSS,
+                         extra_schema=schema, image=('m/%s-1280.jpg' % service_pages.MEDIA[sp['id']]['hero']) if sp['id'] in service_pages.MEDIA and service_pages.MEDIA[sp['id']]['hero'] in media.PHOTOS else sp['hero'][0], crumbs=[('Home', '/'), ('Services', '/#services'), (re.sub(r'&amp;', '&', sp['short_name']), sp['url'])])
 
 if __name__ == '__main__':
     services(); homeowners(); builders(); home(); reviews(); journal(); search_page()

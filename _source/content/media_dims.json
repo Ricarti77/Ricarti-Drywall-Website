@@ -1,0 +1,234 @@
+{
+"drywall-skylight-shaft": [
+4284,
+5712
+],
+"drywall-barrel-dormer": [
+2268,
+4032
+],
+"drywall-shower-backer": [
+2268,
+4032
+],
+"drywall-curved-detail": [
+3213,
+5712
+],
+"drywall-vaulted-skylights": [
+3213,
+5712
+],
+"insulation-foam-basement": [
+3120,
+4160
+],
+"insulation-foam-joists": [
+3024,
+4032
+],
+"insulation-foam-room": [
+3024,
+4032
+],
+"insulation-foam-steel-grid": [
+2268,
+4032
+],
+"finishing-vault-skylights": [
+3213,
+5712
+],
+"finishing-stilts-skim": [
+3213,
+5712
+],
+"finishing-pole-sanding": [
+3213,
+5712
+],
+"finishing-skylight-vault": [
+3213,
+5712
+],
+"finishing-tray-ceiling": [
+3213,
+5712
+],
+"arch-rotunda-dome": [
+3213,
+5712
+],
+"arch-groin-vault": [
+3024,
+4032
+],
+"arch-sunburst": [
+3213,
+5712
+],
+"arch-curved-stair": [
+3213,
+5712
+],
+"arch-curve-measure": [
+4284,
+5712
+],
+"acoustic-crew-board": [
+3024,
+4032
+],
+"acoustic-full-wall": [
+3024,
+4032
+],
+"acoustic-long-room": [
+3213,
+5712
+],
+"framing-sunrise": [
+2268,
+4032
+],
+"framing-steel-room": [
+2268,
+4032
+],
+"framing-ceiling-grid": [
+2268,
+4032
+],
+"framing-laying-track": [
+3213,
+5712
+],
+"framing-basement-grid": [
+3213,
+5712
+],
+"builders-open-floor": [
+2268,
+4032
+],
+"builders-boom-delivery": [
+2268,
+4032
+],
+"builders-protected-floor": [
+3213,
+5712
+],
+"builders-tray-finishing": [
+3213,
+5712
+],
+"builders-commercial-ceilings": [
+2268,
+4032
+],
+"home-vaulted-bedroom": [
+3213,
+5712
+],
+"home-protected-hallway": [
+2268,
+4032
+],
+"home-sealed-room": [
+2268,
+4032
+],
+"home-lit-niches": [
+2268,
+4032
+],
+"home-smooth-walls": [
+4284,
+5712
+],
+"team-stilts-pair": [
+3213,
+5712
+],
+"team-precision-cut": [
+3213,
+5712
+],
+"team-working-height": [
+2268,
+4032
+],
+"team-door-opening": [
+2268,
+4032
+],
+"pf-rotunda-scaffold": [
+3213,
+5712
+],
+"pf-rotunda-window": [
+3213,
+5712
+],
+"pf-ceiling-curves": [
+2268,
+4032
+],
+"pf-ceiling-coffered-arch": [
+3213,
+5712
+],
+"pf-ceiling-oval": [
+3213,
+5712
+],
+"pf-ceiling-tray": [
+3213,
+5712
+],
+"pf-ceiling-coffers": [
+3213,
+5712
+],
+"pf-ceiling-round": [
+3213,
+5712
+],
+"pf-ceiling-quatrefoil": [
+3024,
+4032
+],
+"pf-ceiling-beams": [
+3024,
+4032
+],
+"pf-sky-hallway": [
+3213,
+5712
+],
+"pf-sky-well": [
+3213,
+5712
+],
+"pf-sky-well-finished": [
+3213,
+5712
+],
+"pf-sky-vault-room": [
+3213,
+5712
+],
+"pf-steel-glass-wall": [
+2268,
+4032
+],
+"pf-steel-ceilings": [
+2268,
+4032
+],
+"pf-steel-corridor": [
+2268,
+4032
+]
+}

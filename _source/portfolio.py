@@ -30,7 +30,8 @@ def section():
             meta += '<div><dt>Project type</dt><dd>%s</dd></div>' % esc(p['project_type'])
         if p.get('services_performed'):
             meta += '<div><dt>Services</dt><dd>%s</dd></div>' % esc(', '.join(p['services_performed']))
-        meta += '<div><dt>Work documented</dt><dd>%s</dd></div>' % work
+        if work:
+            meta += '<div><dt>Work documented</dt><dd>%s</dd></div>' % work
         photos_label = '%d photos' % n if n != 1 else '1 photo'
         gl = ''.join('<li data-src="/images/%s">%s</li>' % (ph['file'], esc(ph['caption']['en'])) for ph in p['photos'])
         items.append('''<li class="rd-pf-item" data-cats="%(cats)s">
