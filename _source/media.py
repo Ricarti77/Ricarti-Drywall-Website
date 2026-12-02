@@ -15,6 +15,7 @@ PHOTOS = {
  'insulation-foam-joists': ('03_552d84de', 'Spray foam between studs, below open joists.', '50% 45%'),
  'insulation-foam-room': ('03_c96d0ea9-c597-43f4-9af5-72002a5d2765', 'A foamed room, sealed and ready for board.', '50% 45%'),
  'insulation-foam-steel-grid': ('03_2025-10-16', 'Foamed walls under a steel ceiling grid.', '50% 40%'),
+ 'insulation-walls-joists': ('P02_IMG_4277', 'Insulated walls under open joists, before board.', '50% 50%'),
  # Level 4 & Level 5 Finishing
  'finishing-vault-skylights': ('01_2026-04-27_10_28_49', 'Vaulted ceiling with three skylights, finished smooth.', '50% 35%'),
  'finishing-stilts-skim': ('04_IMG_1488', 'Finisher on stilts applying a skim coat.', '50% 40%'),
@@ -23,6 +24,8 @@ PHOTOS = {
  'finishing-tray-ceiling': ('04_IMG_7338', 'Tray ceiling, smooth and ready for paint.', '50% 40%'),
  # Architectural Finishing
  'arch-rotunda-dome': ('04_IMG_8614', 'Domed rotunda with a stained-glass oculus.', '50% 30%'),
+ 'arch-sunburst-ceiling': ('P04_IMG_3804', 'Sunburst coffered ceiling, finished and ready for paint.', '50% 30%'),
+ 'arch-quatrefoil': ('P04_IMG_3011', 'Quatrefoil ceiling coffer, coated and ready to sand.', '50% 50%'),
  'arch-groin-vault': ('05_IMG_2823', 'Groin-vault ceiling meeting arched windows.', '50% 40%'),
  'arch-sunburst': ('04_IMG_3013', 'Sunburst ceiling medallion, taped.', '50% 30%'),
  'arch-curved-stair': ('05_IMG_9789', 'Curved wall following a staircase.', '50% 45%'),
@@ -79,6 +82,9 @@ VIDEOS = {
  'v-drywall-stair-shaft': ('05 - Architectural Finishing/IMG_9090.MOV', 0, 6.2, False, 'Boarding a tall stair shaft.'),
  'v-finishing-raking-light': ('04 - Taping & Level 5 Finishing/IMG_7491.MOV', 0, 10.8, False, 'Checking a finished wall under raking light.'),
  'v-arch-dome-crew': ('02 - Drywall Systems/Video 2025-10-15, 10 37 47 AM.mov', 0, 8.7, True, 'Crew finishing a domed ceiling from scaffold.'),
+ 'v-builders-sanding': ('11 – New Project Portfolio/Project 02 – Kingsway Crescent/IMG_6532.MOV', 3, 9, False, 'Sanding with dust extraction, Kingsway Crescent.'),
+ 'v-home-protection': ('11 – New Project Portfolio/Project 02 – Kingsway Crescent/IMG_5594.MOV', 0, 7, False, 'Rooms sealed and floors protected during finishing, Kingsway Crescent.'),
+ 'v-framing-steel-walk': ('11 – New Project Portfolio/Project 03 – Country Heights/IMG_3141.mov', 2, 8, False, 'Walking a steel-framed floor, Country Heights.'),
  'v-team-taping': ('04 - Taping & Level 5 Finishing/Video 2025-12-09, 11 58 09 AM.mov', 0, 10, True, 'Taping a ceiling joint.'),
 }
 

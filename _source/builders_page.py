@@ -88,6 +88,7 @@ def body():
 <p class="rd-lede">Deliveries planned, materials staged, floors protected and every stage handed over clean for the next trade.</p></header>
 <div class="rd-m-strip">%(site)s</div>
 </section>
+%(motion)s
 
 <section class="rd-wrap rd-sec" aria-labelledby="process-h">
 <header class="rd-exp-head"><div><p class="rd-kicker">Our process</p><h2 id="process-h" class="rd-h2">From drawings to <em>paint-ready.</em></h2></div>
@@ -120,7 +121,7 @@ def body():
 </div>
 <div class="rd-b-cta-r"><h3>What to send for the sharpest price</h3><dl>%(send)s</dl></div>
 </div></section>
-''' % dict(hero=media.pic('builders-open-floor', '(max-width: 820px) 100vw, 40vw', eager=True), hero_cap=media.caption('builders-open-floor'),
+''' % dict(motion=media.motion('v-builders-sanding') + media.VIDEO_JS, hero=media.pic('builders-open-floor', '(max-width: 820px) 100vw, 40vw', eager=True), hero_cap=media.caption('builders-open-floor'),
            site=''.join(media.fig(x, '(max-width: 700px) 72vw, 23vw') for x in ['builders-boom-delivery', 'builders-protected-floor', 'builders-tray-finishing', 'builders-commercial-ceilings']),
            img_arch=img('pf-brule.jpg', 'Arched doorway with corner bead opening onto an arched window, Brule', 1000, 1250, '/images/pf-brule-600.jpg 600w, /images/pf-brule.jpg 1000w', '(max-width: 820px) 100vw, 40vw'),
            img_ins=img('svc-insulation-480.jpg', 'Spray foam insulation sealing the walls around a window, Stanton', 480, 600),

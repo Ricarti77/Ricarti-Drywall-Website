@@ -205,11 +205,11 @@ LEVELS = [('0', 'Board hung. No tape or compound.', 'Temporary walls'), ('1', 'T
 
 MEDIA = {
  'drywall': dict(hero='drywall-skylight-shaft', photos=['drywall-barrel-dormer', 'drywall-shower-backer', 'drywall-curved-detail', 'drywall-vaulted-skylights'], video='v-drywall-stair-shaft'),
- 'insulation': dict(hero='insulation-foam-basement', photos=['insulation-foam-joists', 'insulation-foam-room', 'brule-06', 'insulation-foam-steel-grid']),
+ 'insulation': dict(hero='insulation-foam-basement', photos=['insulation-foam-joists', 'insulation-foam-room', 'insulation-walls-joists', 'insulation-foam-steel-grid']),
  'finishing': dict(hero='finishing-vault-skylights', photos=['finishing-stilts-skim', 'finishing-pole-sanding', 'finishing-skylight-vault', 'finishing-tray-ceiling'], video='v-finishing-raking-light'),
- 'architectural': dict(hero='arch-rotunda-dome', photos=['arch-groin-vault', 'arch-sunburst', 'arch-curved-stair', 'arch-curve-measure'], video='v-arch-dome-crew'),
+ 'architectural': dict(hero='arch-sunburst-ceiling', photos=['arch-groin-vault', 'arch-quatrefoil', 'arch-curved-stair', 'arch-curve-measure'], video='v-arch-dome-crew'),
  'acoustic': dict(hero='acoustic-crew-board', photos=['acoustic-full-wall', 'acoustic-long-room', 'stanton-05', 'svc-acoustic']),
- 'framing': dict(hero='framing-sunrise', photos=['framing-steel-room', 'framing-ceiling-grid', 'framing-laying-track', 'framing-basement-grid']),
+ 'framing': dict(hero='framing-sunrise', photos=['framing-steel-room', 'framing-ceiling-grid', 'framing-laying-track', 'framing-basement-grid'], video='v-framing-steel-walk'),
 }
 
 def img(src, alt, w=900, h=1600, eager=False):

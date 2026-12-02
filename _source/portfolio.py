@@ -36,12 +36,12 @@ def section():
         gl = ''.join('<li data-src="/images/%s">%s</li>' % (ph['file'], esc(ph['caption']['en'])) for ph in p['photos'])
         items.append('''<li class="rd-pf-item" data-cats="%(cats)s">
 <button type="button" class="rd-pf-cover" data-gallery="%(id)s" data-gallery-title="%(name)s" aria-label="Open the %(name)s gallery, %(photos)s"><img src="/images/%(cover)s" srcset="/images/%(small)s 600w, /images/%(cover)s 1000w" sizes="(max-width: 700px) 100vw, 46vw" alt="%(alt)s" width="1000" height="1250" loading="lazy" decoding="async"><span class="rd-pf-view" aria-hidden="true">View gallery</span></button>
-<div class="rd-pf-meta"><span class="rd-pf-n">%(num)02d</span><h3 class="rd-pf-h">%(name)s</h3>%(place)s<dl>%(meta)s</dl>
+<div class="rd-pf-meta"><span class="rd-pf-n">%(num)02d</span><h3 class="rd-pf-h">%(name)s</h3>%(place)s%(summary)s<dl>%(meta)s</dl>
 <button type="button" class="rd-pf-link" data-gallery="%(id)s" data-gallery-title="%(name)s">View gallery · %(photos)s</button></div>
 <ul data-gallery-list="%(id)s" hidden>%(gl)s</ul>
 </li>''' % dict(cats=' '.join(p['documented_work']), id=p['id'], name=esc(p['name']), photos=photos_label,
                 cover=p['cover']['file'], small=p['cover']['file_small'], alt=esc(p['cover']['alt']['en']), num=i + 1,
-                place=('<p class="rd-pf-place">%s</p>' % esc(place)) if place else '', meta=meta, gl=gl))
+                place=('<p class="rd-pf-place">%s</p>' % esc(place)) if place else '', summary=('<p class="rd-pf-sum">%s</p>' % esc(p['summary']['en'])) if p.get('summary') else '', meta=meta, gl=gl))
     return '''<section id="projects" class="rd-wrap rd-sec rd-pf" aria-labelledby="projects-h">
 <header class="rd-exp-head">
 <div><p class="rd-kicker">Selected Projects</p><h2 id="projects-h" class="rd-h2">Craftsmanship in Every Detail.</h2></div>
@@ -72,12 +72,13 @@ CSS = '''
 .rd-pf-n{grid-row:span 4;font-size:13px;font-weight:500;color:var(--spruce);padding-top:16px;font-variant-numeric:tabular-nums}
 .rd-pf-h{margin:0;font:300 clamp(34px,3.3vw,52px)/1.02 var(--serif);letter-spacing:-.01em}
 .rd-pf-place{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.rd-pf-sum{margin:12px 0 0;max-width:46ch;font-size:15px;line-height:1.6;color:var(--muted)}
 .rd-pf-meta dl{margin:16px 0 0;display:grid;gap:10px}
 .rd-pf-meta dt{font-size:12.5px;font-weight:500;color:var(--muted)}
 .rd-pf-meta dd{margin:3px 0 0;font-size:15px}
 .rd-pf-link{justify-self:start;margin-top:6px;background:none;border:0;padding:0 0 4px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--bronze);cursor:pointer;min-height:44px;display:inline-flex;align-items:flex-end}
 .rd-pf-link:hover,.rd-pf-link:focus-visible{color:var(--spruce)}
-@media (max-width:700px){.rd-pf-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1 * var(--pad));padding:0 var(--pad) 8px;scrollbar-width:none}.rd-pf-item{flex:0 0 80%;scroll-snap-align:start}.rd-pf-grid .rd-pf-item:nth-child(even){margin-top:0}.rd-pf-filters{gap:2px 20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rd-pf-filters button{white-space:nowrap;min-height:44px}.rd-pf-meta dl{display:none}.rd-pf-meta{padding-top:14px}.rd-pf-h{font-size:30px}}
+@media (max-width:700px){.rd-pf-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1 * var(--pad));padding:0 var(--pad) 8px;scrollbar-width:none}.rd-pf-item{flex:0 0 80%;scroll-snap-align:start}.rd-pf-grid .rd-pf-item:nth-child(even){margin-top:0}.rd-pf-filters{gap:2px 20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rd-pf-filters button{white-space:nowrap;min-height:44px}.rd-pf-meta dl{display:none}.rd-pf-sum{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.rd-pf-meta{padding-top:14px}.rd-pf-h{font-size:30px}}
 @media (prefers-reduced-motion:reduce){.rd-pf-cover img,.rd-pf-view{transition:none}.rd-pf-cover:hover img{transform:none}}
 '''
 

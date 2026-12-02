@@ -134,17 +134,17 @@ HOME_CSS = '''
 
 EXPERTISE = [
  ('Drywall Systems', 'Premium drywall installation, custom ceilings, curved walls, and complex architectural designs.',
-  'svc-drywall-systems', 'Bright bedroom boarded floor to ceiling around a row of three windows, Brule, Toronto', '/drywall-installation-toronto', 'Explore Service'),
+  'svc2-drywall', 'Boarding a double-height stair wall from scaffold, Ellis Park', '/drywall-installation-toronto', 'Explore Service'),
  ('Insulation &amp; Spray Foam', 'Closed-cell spray foam, batt insulation, mineral wool, and blown-in insulation solutions for superior thermal performance.',
-  'svc-insulation', 'Spray foam insulation sealing the walls around a window, Stanton, Toronto', '/insulation-spray-foam-toronto', 'Explore Service'),
+  'svc2-insulation', 'Installing batt insulation by a bay window, Sorauren', '/insulation-spray-foam-toronto', 'Explore Service'),
  ('Level 4 &amp; Level 5 Finishing', 'Precision taping, skim coating, and premium surface preparation for exceptional architectural finishes.',
-  'svc-finishing', 'Smooth painted walls and ceiling in a finished bedroom with white oak floors, Kent, Toronto', '/drywall-finishing-toronto', 'Explore Service'),
+  'svc2-finishing', 'Taping a tall wall on stilts, Kingsway Crescent', '/drywall-finishing-toronto', 'Explore Service'),
  ('Architectural Finishing', 'Trimless details, shadow reveals, custom curves, integrated air vents, frameless lighting details, and specialized architectural drywall solutions.',
-  'svc-architectural', 'Curved, barrel-vaulted dormer nook boarded in moisture-resistant drywall, Brule, Toronto', '/architectural-drywall-finishing-toronto', 'Explore Service'),
+  'svc2-architectural', 'Interlaced curves set into a tray ceiling, Mississauga Heights', '/architectural-drywall-finishing-toronto', 'Explore Service'),
  ('Acoustic &amp; Soundproofing Systems', 'Acoustic insulation, resilient channels, sound isolation assemblies, and specialized noise control solutions.',
-  'svc-acoustic', 'A long wall of mineral wool sound insulation behind steel resilient channels, Stanton, Toronto', '/soundproofing-toronto', 'Explore Service'),
+  'svc2-acoustic', 'A long wall of mineral wool sound insulation behind steel resilient channels, Stanton, Toronto', '/soundproofing-toronto', 'Explore Service'),
  ('Metal Stud Framing', 'Precision steel stud framing for custom homes, residential renovations, and selected commercial projects.',
-  'svc-framing', 'Steel channel ceiling grid installed over insulation before board, Brule, Toronto', '/metal-stud-framing-toronto', 'Explore Service'),
+  'svc2-framing', 'Steel stud walls rising along the glazing, Country Heights', '/metal-stud-framing-toronto', 'Explore Service'),
 ]
 
 SERVICES = [
@@ -186,9 +186,9 @@ TEAM_CSS = """
 def home():
     svc_ids = [x['id'] for x in chrome._json_nav['services']]
     expertise = ''.join(
-        '<li><a class="rd-dx" href="%s"><div class="rd-dx-img" aria-hidden="true"><img src="/images/%s-480.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"></div>'
+        '<li><a class="rd-dx" href="%s"><div class="rd-dx-img" aria-hidden="true"><img src="/images/%s-480.jpg" srcset="/images/%s-480.jpg 480w, /images/%s-960.jpg 960w" sizes="(max-width: 700px) 70vw, 24vw" alt="" width="480" height="600" loading="lazy" decoding="async"></div>'
         '<p class="rd-dx-n">%02d</p><div class="rd-dx-b"><h3 class="rd-dx-h">%s</h3><p class="rd-dx-t">%s</p><p class="rd-dx-d">%s</p><p class="rd-dx-cta">%s<span aria-hidden="true"> →</span></p></div></a></li>'
-        % (u, img_, i + 1, h, chrome.SVC_LINES.get(svc_ids[i], ''), d, cta) for i, (h, d, img_, alt, u, cta) in enumerate(EXPERTISE))
+        % (u, img_, img_, img_, i + 1, h, chrome.SVC_LINES.get(svc_ids[i], ''), d, cta) for i, (h, d, img_, alt, u, cta) in enumerate(EXPERTISE))
     quotes = ''.join('<blockquote><p>“%s”</p><footer>%s · GOOGLE REVIEW</footer></blockquote>' % (q, n.upper()) for n, q in REVIEWS[1:4])
     hero = ('<picture>'
             '<source media="(max-width: 700px)" type="image/avif" srcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" sizes="100vw">'

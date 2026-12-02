@@ -7,6 +7,11 @@
    "pt": "Todos os projetos"
   },
   {
+   "key": "framing",
+   "en": "Steel Framing",
+   "pt": "Estrutura metálica"
+  },
+  {
    "key": "custom-homes",
    "en": "Custom Homes",
    "pt": "Casas sob medida"
@@ -39,9 +44,1023 @@
  ],
  "projects": [
   {
+   "id": "mississauga-heights",
+   "name": "Mississauga Heights",
+   "published": true,
+   "location": {
+    "street": "Mississauga Heights",
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [
+    "custom-homes",
+    "architectural",
+    "drywall-finishing"
+   ],
+   "summary": {
+    "en": "Documented from the framed dome to the finished rotunda: ornamental ceilings with sunburst and quatrefoil coffers, curved bulkheads and a stained-glass oculus.",
+    "pt": "Documentado da cúpula estruturada até a rotunda acabada: tetos ornamentais com caixotões em sol e quadrifólio, sancas curvas e um óculo em vitral.",
+    "es": "Documentado desde la cúpula estructurada hasta la rotonda terminada: techos ornamentales con casetones en sol y cuadrifolio, cajones curvos y un óculo de vitral.",
+    "fr": "Documenté de la coupole charpentée à la rotonde finie : plafonds ornementaux à caissons en soleil et en quadrilobe, retombées courbes et oculus en vitrail.",
+    "it": "Documentato dalla cupola strutturata alla rotonda finita: soffitti ornamentali con cassettoni a raggiera e a quadrifoglio, ribassi curvi e un oculo in vetro colorato."
+   },
+   "cover": {
+    "file": "pf2-mississauga-heights.jpg",
+    "file_small": "pf2-mississauga-heights-600.jpg",
+    "src": "P04_IMG_8621",
+    "alt": {
+     "en": "Finished rotunda rising to a round stained-glass oculus, Mississauga Heights",
+     "pt": "Rotunda acabada subindo até um óculo redondo em vitral, Mississauga Heights",
+     "es": "Rotonda terminada que sube hasta un óculo redondo de vitral, Mississauga Heights",
+     "fr": "Rotonde finie s’élevant vers un oculus rond en vitrail, Mississauga Heights",
+     "it": "Rotonda finita che sale fino a un oculo tondo in vetro colorato, Mississauga Heights"
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pj-mississauga-heights-01-1280.jpg",
+     "src": "P04_IMG_9351",
+     "caption": {
+      "en": "Radial framing for the domed ceiling, before board.",
+      "pt": "Estrutura radial do teto em cúpula, antes das placas.",
+      "es": "Estructura radial del techo abovedado, antes de las placas.",
+      "fr": "Ossature radiale du plafond en coupole, avant les panneaux.",
+      "it": "Struttura radiale del soffitto a cupola, prima delle lastre."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-02-1280.jpg",
+     "src": "P04_IMG_7619",
+     "caption": {
+      "en": "Layered ceiling rings framed in the open joists.",
+      "pt": "Anéis do teto em camadas, estruturados entre as vigas abertas.",
+      "es": "Anillos del techo en capas, estructurados entre las vigas abiertas.",
+      "fr": "Anneaux de plafond étagés, charpentés dans les solives ouvertes.",
+      "it": "Anelli del soffitto a livelli, strutturati tra i travetti a vista."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-03-1280.jpg",
+     "src": "P04_IMG_0194",
+     "caption": {
+      "en": "Scaffold up to the oculus while the shaft is boarded.",
+      "pt": "Andaime até o óculo enquanto o poço recebe as placas.",
+      "es": "Andamio hasta el óculo mientras se coloca la placa del pozo.",
+      "fr": "Échafaudage jusqu’à l’oculus pendant la pose des panneaux du puits.",
+      "it": "Ponteggio fino all’oculo mentre si posano le lastre del pozzo."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-04-1280.jpg",
+     "src": "P04_IMG_9638",
+     "caption": {
+      "en": "Taping the upper wall on stilts.",
+      "pt": "Fitando a parte alta da parede sobre pernas de pau.",
+      "es": "Encintando la parte alta del muro sobre zancos.",
+      "fr": "Pose de bande en haut du mur, sur échasses.",
+      "it": "Nastratura della parte alta della parete sui trampoli."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-05-1280.jpg",
+     "src": "P04_IMG_0003",
+     "caption": {
+      "en": "Round ceiling edge with flexible corner bead set.",
+      "pt": "Borda do teto redondo com cantoneira flexível instalada.",
+      "es": "Borde del techo redondo con esquinero flexible colocado.",
+      "fr": "Rive du plafond rond avec cornière flexible posée.",
+      "it": "Bordo del soffitto tondo con paraspigolo flessibile posato."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-06-1280.jpg",
+     "src": "P04_IMG_3011",
+     "caption": {
+      "en": "Quatrefoil coffer, coated and ready to sand.",
+      "pt": "Caixotão em quadrifólio, com massa e pronto para lixar.",
+      "es": "Casetón en cuadrifolio, con masilla y listo para lijar.",
+      "fr": "Caisson en quadrilobe, enduit et prêt à poncer.",
+      "it": "Cassettone a quadrifoglio, stuccato e pronto per la carteggiatura."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-07-1280.jpg",
+     "src": "P04_IMG_0329",
+     "caption": {
+      "en": "Interlaced curves set into a tray ceiling.",
+      "pt": "Curvas entrelaçadas em um teto rebaixado.",
+      "es": "Curvas entrelazadas en un techo de bandeja.",
+      "fr": "Courbes entrelacées dans un plafond à caisson.",
+      "it": "Curve intrecciate in un soffitto a vassoio."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-08-1280.jpg",
+     "src": "P04_IMG_3013",
+     "caption": {
+      "en": "Sunburst coffer over a bedroom, first coats on.",
+      "pt": "Caixotão em sol sobre um quarto, com as primeiras demãos.",
+      "es": "Casetón en sol sobre un dormitorio, con las primeras manos.",
+      "fr": "Caisson en soleil au-dessus d’une chambre, premières couches posées.",
+      "it": "Cassettone a raggiera sopra una camera, prime mani applicate."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-09-1280.jpg",
+     "src": "P04_IMG_3798",
+     "caption": {
+      "en": "Coffered great-room ceiling under way.",
+      "pt": "Teto em caixotões da sala principal em andamento.",
+      "es": "Techo de casetones del salón principal en curso.",
+      "fr": "Plafond à caissons de la grande pièce en cours.",
+      "it": "Soffitto a cassettoni del salone in corso d’opera."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-10-1280.jpg",
+     "src": "P04_IMG_8622",
+     "caption": {
+      "en": "Ornamental ceiling over a panelled room.",
+      "pt": "Teto ornamental sobre uma sala com painéis.",
+      "es": "Techo ornamental sobre una sala con paneles.",
+      "fr": "Plafond ornemental au-dessus d’une pièce lambrissée.",
+      "it": "Soffitto ornamentale sopra una stanza con pannellature."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-11-1280.jpg",
+     "src": "P04_IMG_9440",
+     "caption": {
+      "en": "Skylight well, finished smooth.",
+      "pt": "Poço de claraboia com acabamento liso.",
+      "es": "Pozo de claraboya con acabado liso.",
+      "fr": "Puits de lanterneau, fini lisse.",
+      "it": "Pozzo del lucernario, rifinito liscio."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-12-1280.jpg",
+     "src": "P04_IMG_8616",
+     "caption": {
+      "en": "Panelled corridor under tray ceilings, floors protected.",
+      "pt": "Corredor com painéis sob tetos rebaixados, pisos protegidos.",
+      "es": "Pasillo con paneles bajo techos de bandeja, suelos protegidos.",
+      "fr": "Couloir lambrissé sous des plafonds à caisson, planchers protégés.",
+      "it": "Corridoio con pannellature sotto soffitti a vassoio, pavimenti protetti."
+     }
+    },
+    {
+     "file": "m/pj-mississauga-heights-13-1280.jpg",
+     "src": "P04_IMG_8621",
+     "caption": {
+      "en": "Rotunda finished under the stained-glass oculus.",
+      "pt": "Rotunda acabada sob o óculo em vitral.",
+      "es": "Rotonda terminada bajo el óculo de vitral.",
+      "fr": "Rotonde finie sous l’oculus en vitrail.",
+      "it": "Rotonda finita sotto l’oculo in vetro colorato."
+     }
+    }
+   ],
+   "notes": "Folder Project 04. Owner to confirm: city, scope (who framed the dome and ceilings; who installed panel mouldings), builder/client permission. Workers visible in 9638/8622. PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+  },
+  {
+   "id": "kingsway-crescent",
+   "name": "Kingsway Crescent",
+   "published": true,
+   "location": {
+    "street": "Kingsway Crescent",
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [
+    "custom-homes",
+    "insulation",
+    "drywall-finishing"
+   ],
+   "summary": {
+    "en": "A complete custom-home sequence: insulation, board lifted in by boom, hanging, taping on stilts and a sealed, protected finish, through to the arched hallway.",
+    "pt": "Uma sequência completa em casa sob medida: isolamento, placas içadas por guindaste, instalação, fitas sobre pernas de pau e acabamento com tudo vedado e protegido, até o corredor em arco.",
+    "es": "Una secuencia completa en una casa a medida: aislamiento, placas izadas con grúa, colocación, encintado sobre zancos y un acabado sellado y protegido, hasta el pasillo en arco.",
+    "fr": "Une séquence complète dans une maison sur mesure : isolation, panneaux montés à la flèche, pose, bandes sur échasses et finition protégée, jusqu’au couloir en arche.",
+    "it": "Una sequenza completa in una casa su misura: isolamento, lastre sollevate con la gru, posa, nastratura sui trampoli e finitura protetta, fino al corridoio ad arco."
+   },
+   "cover": {
+    "file": "pf2-kingsway-crescent.jpg",
+    "file_small": "pf2-kingsway-crescent-600.jpg",
+    "src": "P02_IMG_4197",
+    "alt": {
+     "en": "Finished arched hallway with panelled walls, Kingsway Crescent",
+     "pt": "Corredor em arco acabado com paredes em painéis, Kingsway Crescent",
+     "es": "Pasillo en arco terminado con muros de paneles, Kingsway Crescent",
+     "fr": "Couloir en arche fini aux murs lambrissés, Kingsway Crescent",
+     "it": "Corridoio ad arco finito con pareti a pannelli, Kingsway Crescent"
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pj-kingsway-crescent-01-1280.jpg",
+     "src": "P02_IMG_4277",
+     "caption": {
+      "en": "Insulated walls under open joists.",
+      "pt": "Paredes isoladas sob as vigas abertas.",
+      "es": "Muros aislados bajo las vigas abiertas.",
+      "fr": "Murs isolés sous les solives ouvertes.",
+      "it": "Pareti isolate sotto i travetti a vista."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-02-1280.jpg",
+     "src": "P02_IMG_4665",
+     "caption": {
+      "en": "Batts and steel track staged for the next floor.",
+      "pt": "Mantas e guias de aço separadas para o próximo andar.",
+      "es": "Mantas y canales de acero preparados para el siguiente piso.",
+      "fr": "Matelas isolants et rails d’acier prêts pour l’étage suivant.",
+      "it": "Pannelli isolanti e guide in acciaio pronti per il piano successivo."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-03-1280.jpg",
+     "src": "P02_IMG_4469",
+     "caption": {
+      "en": "Board lifted by boom through a window opening.",
+      "pt": "Placas içadas por guindaste por uma abertura de janela.",
+      "es": "Placas izadas con grúa por un hueco de ventana.",
+      "fr": "Panneaux montés à la flèche par une ouverture de fenêtre.",
+      "it": "Lastre sollevate con la gru attraverso un’apertura di finestra."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-04-1280.jpg",
+     "src": "P02_IMG_4657",
+     "caption": {
+      "en": "Board stacked in a framed room.",
+      "pt": "Placas empilhadas em um cômodo estruturado.",
+      "es": "Placas apiladas en una habitación estructurada.",
+      "fr": "Panneaux empilés dans une pièce charpentée.",
+      "it": "Lastre impilate in una stanza strutturata."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-05-1280.jpg",
+     "src": "P02_IMG_5205",
+     "caption": {
+      "en": "Hanging board on a framed wall.",
+      "pt": "Instalando placas em uma parede estruturada.",
+      "es": "Colocando placas en un muro estructurado.",
+      "fr": "Pose de panneaux sur un mur charpenté.",
+      "it": "Posa delle lastre su una parete strutturata."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-06-1280.jpg",
+     "src": "P02_IMG_5742",
+     "caption": {
+      "en": "Taping a tall wall on stilts.",
+      "pt": "Fitando uma parede alta sobre pernas de pau.",
+      "es": "Encintando un muro alto sobre zancos.",
+      "fr": "Pose de bande sur un mur haut, sur échasses.",
+      "it": "Nastratura di una parete alta sui trampoli."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-07-1280.jpg",
+     "src": "P02_IMG_5733",
+     "caption": {
+      "en": "Floors sealed in red protection while finishing.",
+      "pt": "Pisos vedados com proteção vermelha durante o acabamento.",
+      "es": "Suelos sellados con protección roja durante el acabado.",
+      "fr": "Planchers protégés en rouge pendant la finition.",
+      "it": "Pavimenti sigillati con protezione rossa durante la finitura."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-08-1280.jpg",
+     "src": "P02_IMG_6454",
+     "caption": {
+      "en": "Taped ceiling and walls, floors protected.",
+      "pt": "Teto e paredes com fita, pisos protegidos.",
+      "es": "Techo y muros encintados, suelos protegidos.",
+      "fr": "Plafond et murs tirés, planchers protégés.",
+      "it": "Soffitto e pareti nastrati, pavimenti protetti."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-09-1280.jpg",
+     "src": "P02_IMG_6709",
+     "caption": {
+      "en": "Reviewing finish coats in window light.",
+      "pt": "Conferindo as demãos de acabamento na luz da janela.",
+      "es": "Revisando las manos de acabado con la luz de la ventana.",
+      "fr": "Contrôle des couches de finition à la lumière de la fenêtre.",
+      "it": "Controllo delle mani di finitura alla luce della finestra."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-10-1280.jpg",
+     "src": "P02_IMG_6714",
+     "caption": {
+      "en": "Sanded walls and ceiling, ready for primer.",
+      "pt": "Paredes e teto lixados, prontos para o primer.",
+      "es": "Muros y techo lijados, listos para la imprimación.",
+      "fr": "Murs et plafond poncés, prêts pour l’apprêt.",
+      "it": "Pareti e soffitto carteggiati, pronti per il primer."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-11-1280.jpg",
+     "src": "P02_IMG_6891",
+     "caption": {
+      "en": "Recessed tray ceiling over an open room.",
+      "pt": "Teto rebaixado com recuo sobre um ambiente aberto.",
+      "es": "Techo de bandeja empotrado sobre un espacio abierto.",
+      "fr": "Plafond à caisson en retrait au-dessus d’une pièce ouverte.",
+      "it": "Soffitto a vassoio incassato sopra un ambiente aperto."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-12-1280.jpg",
+     "src": "P02_IMG_3409",
+     "caption": {
+      "en": "Infrared heater drying a panelled wall.",
+      "pt": "Aquecedor infravermelho secando uma parede com painéis.",
+      "es": "Calefactor infrarrojo secando un muro con paneles.",
+      "fr": "Chauffage infrarouge séchant un mur lambrissé.",
+      "it": "Riscaldatore a infrarossi che asciuga una parete con pannellature."
+     }
+    },
+    {
+     "file": "m/pj-kingsway-crescent-13-1280.jpg",
+     "src": "P02_IMG_4197",
+     "caption": {
+      "en": "Arched hallway, finished and painted.",
+      "pt": "Corredor em arco, acabado e pintado.",
+      "es": "Pasillo en arco, terminado y pintado.",
+      "fr": "Couloir en arche, fini et peint.",
+      "it": "Corridoio ad arco, finito e verniciato."
+     }
+    }
+   ],
+   "notes": "Folder Project 02. Owner to confirm: city, builder/client permission, whether panel mouldings and paint in 4197/3409 are by others. Faces of crew in 5205/5742/6709 (team permission). Video 4470 shows street and vehicles: not used. Video 7525 (tray ceiling with bathtub): confirm it belongs to this project. PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+  },
+  {
+   "id": "elderwood",
+   "name": "Elderwood",
+   "published": true,
+   "location": {
+    "street": "Elderwood",
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [
+    "custom-homes",
+    "framing",
+    "insulation",
+    "drywall-finishing"
+   ],
+   "summary": {
+    "en": "A modern custom home with steel-framed ceilings: a round ceiling and an arched window wall taken from framing to a crisp, smooth finish.",
+    "pt": "Uma casa moderna sob medida com tetos em estrutura metálica: um teto redondo e uma parede de janela em arco, da estrutura a um acabamento liso e preciso.",
+    "es": "Una casa moderna a medida con techos de estructura metálica: un techo redondo y un muro de ventana en arco, de la estructura a un acabado liso y preciso.",
+    "fr": "Une maison moderne sur mesure aux plafonds à ossature métallique : un plafond rond et un mur de fenêtre en arche, de l’ossature à une finition nette et lisse.",
+    "it": "Una casa moderna su misura con soffitti a struttura metallica: un soffitto tondo e una parete finestrata ad arco, dalla struttura a una finitura liscia e precisa."
+   },
+   "cover": {
+    "file": "pf2-elderwood.jpg",
+    "file_small": "pf2-elderwood-600.jpg",
+    "src": "P01_IMG_6894",
+    "alt": {
+     "en": "Arched window wall boarded and taped, Elderwood",
+     "pt": "Parede de janela em arco com placas e fita, Elderwood",
+     "es": "Muro de ventana en arco con placa y encintado, Elderwood",
+     "fr": "Mur de fenêtre en arche, panneaux posés et tirés, Elderwood",
+     "it": "Parete finestrata ad arco con lastre e nastratura, Elderwood"
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pj-elderwood-01-1280.jpg",
+     "src": "P01_IMG_8888",
+     "caption": {
+      "en": "Steel framing for the round ceiling.",
+      "pt": "Estrutura metálica do teto redondo.",
+      "es": "Estructura metálica del techo redondo.",
+      "fr": "Ossature métallique du plafond rond.",
+      "it": "Struttura metallica del soffitto tondo."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-02-1280.jpg",
+     "src": "P01_IMG_8884",
+     "caption": {
+      "en": "Steel ceiling grid across the main floor.",
+      "pt": "Grade metálica do teto em todo o térreo.",
+      "es": "Rejilla metálica del techo en toda la planta principal.",
+      "fr": "Grille de plafond en acier sur tout l’étage principal.",
+      "it": "Griglia metallica del soffitto su tutto il piano principale."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-03-1280.jpg",
+     "src": "P01_IMG_1198",
+     "caption": {
+      "en": "Arched window wall in framing.",
+      "pt": "Parede de janela em arco, na estrutura.",
+      "es": "Muro de ventana en arco, en estructura.",
+      "fr": "Mur de fenêtre en arche, à l’étape de l’ossature.",
+      "it": "Parete finestrata ad arco, in fase di struttura."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-04-1280.jpg",
+     "src": "P01_IMG_3264",
+     "caption": {
+      "en": "Insulated walls ahead of board.",
+      "pt": "Paredes isoladas antes das placas.",
+      "es": "Muros aislados antes de las placas.",
+      "fr": "Murs isolés avant les panneaux.",
+      "it": "Pareti isolate prima delle lastre."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-05-1280.jpg",
+     "src": "P01_IMG_5068",
+     "caption": {
+      "en": "Prefabricated coffer profiles delivered to site.",
+      "pt": "Perfis pré-fabricados de caixotão entregues na obra.",
+      "es": "Perfiles prefabricados de casetón entregados en obra.",
+      "fr": "Profilés de caisson préfabriqués livrés au chantier.",
+      "it": "Profili prefabbricati per cassettoni consegnati in cantiere."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-06-1280.jpg",
+     "src": "P01_IMG_5552",
+     "caption": {
+      "en": "Board hung, corners set.",
+      "pt": "Placas instaladas, cantos prontos.",
+      "es": "Placas colocadas, esquinas listas.",
+      "fr": "Panneaux posés, angles prêts.",
+      "it": "Lastre posate, spigoli pronti."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-07-1280.jpg",
+     "src": "P01_IMG_6126",
+     "caption": {
+      "en": "Coffered ceiling taped, first coats.",
+      "pt": "Teto em caixotões com fita, primeiras demãos.",
+      "es": "Techo de casetones encintado, primeras manos.",
+      "fr": "Plafond à caissons tiré, premières couches.",
+      "it": "Soffitto a cassettoni nastrato, prime mani."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-08-1280.jpg",
+     "src": "P01_IMG_6885",
+     "caption": {
+      "en": "Round ceiling taped, ready for finish coats.",
+      "pt": "Teto redondo com fita, pronto para as demãos de acabamento.",
+      "es": "Techo redondo encintado, listo para las manos de acabado.",
+      "fr": "Plafond rond tiré, prêt pour les couches de finition.",
+      "it": "Soffitto tondo nastrato, pronto per le mani di finitura."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-09-1280.jpg",
+     "src": "P01_IMG_6894",
+     "caption": {
+      "en": "Arched window wall, boarded and taped.",
+      "pt": "Parede de janela em arco, com placas e fita.",
+      "es": "Muro de ventana en arco, con placa y encintado.",
+      "fr": "Mur de fenêtre en arche, panneaux posés et tirés.",
+      "it": "Parete finestrata ad arco, con lastre e nastratura."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-10-1280.jpg",
+     "src": "P01_IMG_6891",
+     "caption": {
+      "en": "Tray ceiling with joints coated.",
+      "pt": "Teto rebaixado com as juntas emassadas.",
+      "es": "Techo de bandeja con las juntas emplastecidas.",
+      "fr": "Plafond à caisson, joints enduits.",
+      "it": "Soffitto a vassoio con giunti stuccati."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-11-1280.jpg",
+     "src": "P01_IMG_8010",
+     "caption": {
+      "en": "Round ceiling, finished smooth.",
+      "pt": "Teto redondo com acabamento liso.",
+      "es": "Techo redondo con acabado liso.",
+      "fr": "Plafond rond, fini lisse.",
+      "it": "Soffitto tondo, rifinito liscio."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-12-1280.jpg",
+     "src": "P01_IMG_7338",
+     "caption": {
+      "en": "Finished room, ready for paint.",
+      "pt": "Cômodo acabado, pronto para pintura.",
+      "es": "Habitación terminada, lista para pintar.",
+      "fr": "Pièce finie, prête à peindre.",
+      "it": "Stanza finita, pronta per la pittura."
+     }
+    },
+    {
+     "file": "m/pj-elderwood-13-1280.jpg",
+     "src": "P01_IMG_8015",
+     "caption": {
+      "en": "Bright finished room under a tray ceiling.",
+      "pt": "Cômodo claro e acabado sob um teto rebaixado.",
+      "es": "Habitación luminosa y terminada bajo un techo de bandeja.",
+      "fr": "Pièce lumineuse et finie sous un plafond à caisson.",
+      "it": "Stanza luminosa e finita sotto un soffitto a vassoio."
+     }
+    }
+   ],
+   "notes": "Folder Project 01. Owner to confirm: city, builder/client permission, that 8888/6885/8010 are the same round ceiling (used for Hero B). Exterior 8019 and crane videos 3743/3747 not used (house front and vehicles). PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+  },
+  {
+   "id": "country-heights",
+   "name": "Country Heights",
+   "published": true,
+   "location": {
+    "street": "Country Heights",
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [
+    "framing"
+   ],
+   "summary": {
+    "en": "Light-gauge steel framing through a large glazed building: partition walls, ceiling grids and a two-storey glass atrium, from the first winter delivery.",
+    "pt": "Estrutura em aço leve em um grande edifício envidraçado: paredes divisórias, grades de teto e um átrio de vidro de dois andares, desde a primeira entrega no inverno.",
+    "es": "Estructura de acero ligero en un gran edificio acristalado: tabiques, rejillas de techo y un atrio de vidrio de dos plantas, desde la primera entrega en invierno.",
+    "fr": "Ossature d’acier léger dans un grand bâtiment vitré : cloisons, grilles de plafond et un atrium de verre sur deux étages, dès la première livraison d’hiver.",
+    "it": "Struttura in acciaio leggero in un grande edificio vetrato: pareti divisorie, griglie a soffitto e un atrio in vetro su due piani, dalla prima consegna d’inverno."
+   },
+   "cover": {
+    "file": "pf2-country-heights.jpg",
+    "file_small": "pf2-country-heights-600.jpg",
+    "src": "P03_IMG_4849",
+    "alt": {
+     "en": "Steel framing and scaffold inside a two-storey glass atrium, Country Heights",
+     "pt": "Estrutura de aço e andaime dentro de um átrio de vidro de dois andares, Country Heights",
+     "es": "Estructura de acero y andamio dentro de un atrio de vidrio de dos plantas, Country Heights",
+     "fr": "Ossature d’acier et échafaudage dans un atrium vitré sur deux étages, Country Heights",
+     "it": "Struttura in acciaio e ponteggio in un atrio in vetro su due piani, Country Heights"
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pj-country-heights-01-1280.jpg",
+     "src": "P03_IMG_2939",
+     "caption": {
+      "en": "Material delivery by boom truck in winter.",
+      "pt": "Entrega de material por caminhão guindaste no inverno.",
+      "es": "Entrega de material con camión grúa en invierno.",
+      "fr": "Livraison de matériaux par camion-grue en hiver.",
+      "it": "Consegna del materiale con autogru in inverno."
+     }
+    },
+    {
+     "file": "m/pj-country-heights-02-1280.jpg",
+     "src": "P03_IMG_0460",
+     "caption": {
+      "en": "Steel stud walls rising along the glazing.",
+      "pt": "Paredes em montantes de aço junto às vidraças.",
+      "es": "Muros de montantes de acero junto al acristalamiento.",
+      "fr": "Murs à montants d’acier le long du vitrage.",
+      "it": "Pareti a montanti in acciaio lungo le vetrate."
+     }
+    },
+    {
+     "file": "m/pj-country-heights-03-1280.jpg",
+     "src": "P03_IMG_1009",
+     "caption": {
+      "en": "Steel studs over insulated exterior walls.",
+      "pt": "Montantes de aço sobre paredes externas isoladas.",
+      "es": "Montantes de acero sobre muros exteriores aislados.",
+      "fr": "Montants d’acier sur des murs extérieurs isolés.",
+      "it": "Montanti in acciaio su pareti esterne isolate."
+     }
+    },
+    {
+     "file": "m/pj-country-heights-04-1280.jpg",
+     "src": "P03_IMG_1775",
+     "caption": {
+      "en": "Partition layout in steel stud.",
+      "pt": "Divisórias marcadas em montantes de aço.",
+      "es": "Distribución de tabiques en montante de acero.",
+      "fr": "Implantation des cloisons en montants d’acier.",
+      "it": "Tracciamento delle partizioni in montanti d’acciaio."
+     }
+    },
+    {
+     "file": "m/pj-country-heights-05-1280.jpg",
+     "src": "P03_IMG_1783",
+     "caption": {
+      "en": "A corridor framed in steel, ceiling grid above.",
+      "pt": "Corredor estruturado em aço, com a grade do teto acima.",
+      "es": "Pasillo estructurado en acero, con la rejilla del techo arriba.",
+      "fr": "Couloir en ossature d’acier, grille de plafond au-dessus.",
+      "it": "Corridoio strutturato in acciaio, con la griglia del soffitto sopra."
+     }
+    },
+    {
+     "file": "m/pj-country-heights-06-1280.jpg",
+     "src": "P03_IMG_3142",
+     "caption": {
+      "en": "Braced steel wall under the ceiling grid.",
+      "pt": "Parede de aço contraventada sob a grade do teto.",
+      "es": "Muro de acero arriostrado bajo la rejilla del techo.",
+      "fr": "Mur d’acier contreventé sous la grille de plafond.",
+      "it": "Parete in acciaio controventata sotto la griglia del soffitto."
+     }
+    },
+    {
+     "file": "m/pj-country-heights-07-1280.jpg",
+     "src": "P03_IMG_3144",
+     "caption": {
+      "en": "Steel rooms taking shape under the grid.",
+      "pt": "Ambientes em aço tomando forma sob a grade.",
+      "es": "Espacios de acero tomando forma bajo la rejilla.",
+      "fr": "Pièces en acier qui prennent forme sous la grille.",
+      "it": "Ambienti in acciaio che prendono forma sotto la griglia."
+     }
+    },
+    {
+     "file": "m/pj-country-heights-08-1280.jpg",
+     "src": "P03_IMG_2982",
+     "caption": {
+      "en": "Framed room open to the windows.",
+      "pt": "Cômodo estruturado aberto para as janelas.",
+      "es": "Habitación estructurada abierta a las ventanas.",
+      "fr": "Pièce charpentée ouverte sur les fenêtres.",
+      "it": "Stanza strutturata aperta verso le finestre."
+     }
+    },
+    {
+     "file": "m/pj-country-heights-09-1280.jpg",
+     "src": "P03_IMG_4849",
+     "caption": {
+      "en": "Two-storey glass atrium, framed from scaffold.",
+      "pt": "Átrio de vidro de dois andares, estruturado a partir do andaime.",
+      "es": "Atrio de vidrio de dos plantas, estructurado desde el andamio.",
+      "fr": "Atrium vitré sur deux étages, charpenté depuis l’échafaudage.",
+      "it": "Atrio in vetro su due piani, strutturato dal ponteggio."
+     }
+    }
+   ],
+   "notes": "Folder Project 03. Owner to confirm: building type (commercial or large residential), city, client/GC permission, whether board and finishing followed (only framing is documented). 2741 and 2731 already appear on Builders and Steel Framing pages, so they are left out of this gallery. PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+  },
+  {
+   "id": "ellis-park",
+   "name": "Ellis Park",
+   "published": true,
+   "location": {
+    "street": "Ellis Park",
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [
+    "custom-homes",
+    "drywall-finishing"
+   ],
+   "summary": {
+    "en": "A contemporary home with tall glazing and a lantern skylight: board set plumb by hand, double-height walls from scaffold, and clean finished openings.",
+    "pt": "Uma casa contemporânea com grandes vidraças e claraboia lanterna: placas aprumadas à mão, paredes de pé-direito duplo a partir do andaime e aberturas com acabamento limpo.",
+    "es": "Una casa contemporánea con grandes acristalamientos y una claraboya linterna: placas aplomadas a mano, muros de doble altura desde el andamio y vanos con acabado limpio.",
+    "fr": "Une maison contemporaine aux grandes baies et au lanterneau : panneaux posés d’aplomb à la main, murs double hauteur depuis l’échafaudage et ouvertures aux finitions nettes.",
+    "it": "Una casa contemporanea con grandi vetrate e un lucernario a lanterna: lastre posate a piombo a mano, pareti a doppia altezza dal ponteggio e aperture con finitura pulita."
+   },
+   "cover": {
+    "file": "pf2-ellis-park.jpg",
+    "file_small": "pf2-ellis-park-600.jpg",
+    "src": "P05_IMG_7228",
+    "alt": {
+     "en": "Finished lantern skylight above a bright room with tall glazing, Ellis Park",
+     "pt": "Claraboia lanterna acabada sobre um ambiente claro com grandes vidraças, Ellis Park",
+     "es": "Claraboya linterna terminada sobre un espacio luminoso con grandes acristalamientos, Ellis Park",
+     "fr": "Lanterneau fini au-dessus d’une pièce lumineuse aux grandes baies, Ellis Park",
+     "it": "Lucernario a lanterna finito sopra un ambiente luminoso con grandi vetrate, Ellis Park"
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pj-ellis-park-01-1280.jpg",
+     "src": "P05_IMG_3138",
+     "caption": {
+      "en": "Board staged in a framed room.",
+      "pt": "Placas posicionadas em um cômodo estruturado.",
+      "es": "Placas preparadas en una habitación estructurada.",
+      "fr": "Panneaux en place dans une pièce charpentée.",
+      "it": "Lastre predisposte in una stanza strutturata."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-02-1280.jpg",
+     "src": "P05_IMG_3633",
+     "caption": {
+      "en": "Steel-framed feature wall beside wood framing.",
+      "pt": "Parede de destaque em estrutura de aço ao lado da estrutura de madeira.",
+      "es": "Muro destacado en estructura de acero junto a la estructura de madera.",
+      "fr": "Mur décoratif à ossature d’acier à côté de l’ossature bois.",
+      "it": "Parete d’accento in struttura metallica accanto alla struttura in legno."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-03-1280.jpg",
+     "src": "P05_IMG_3143",
+     "caption": {
+      "en": "Boarding a double-height stair wall from scaffold.",
+      "pt": "Placas em parede de escada de pé-direito duplo, a partir do andaime.",
+      "es": "Colocando placa en un muro de escalera de doble altura desde el andamio.",
+      "fr": "Pose de panneaux sur un mur d’escalier double hauteur, depuis l’échafaudage.",
+      "it": "Posa delle lastre su una parete scala a doppia altezza, dal ponteggio."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-04-1280.jpg",
+     "src": "P05_IMG_3454",
+     "caption": {
+      "en": "Setting the next sheet on a bare wall.",
+      "pt": "Posicionando a próxima placa em uma parede nua.",
+      "es": "Colocando la siguiente placa en un muro desnudo.",
+      "fr": "Mise en place du panneau suivant sur un mur nu.",
+      "it": "Posa della lastra successiva su una parete grezza."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-05-1280.jpg",
+     "src": "P05_IMG_4057",
+     "caption": {
+      "en": "Checking moisture-resistant board for plumb.",
+      "pt": "Conferindo o prumo de uma placa resistente à umidade.",
+      "es": "Comprobando el aplomo de una placa resistente a la humedad.",
+      "fr": "Contrôle d’aplomb d’un panneau résistant à l’humidité.",
+      "it": "Verifica del piombo di una lastra resistente all’umidità."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-06-1280.jpg",
+     "src": "P05_IMG_4250",
+     "caption": {
+      "en": "Two installers levelling a sheet.",
+      "pt": "Dois instaladores nivelando uma placa.",
+      "es": "Dos instaladores nivelando una placa.",
+      "fr": "Deux poseurs mettent un panneau de niveau.",
+      "it": "Due posatori mettono in bolla una lastra."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-07-1280.jpg",
+     "src": "P05_IMG_4065",
+     "caption": {
+      "en": "Cement board on a tall wet-area wall.",
+      "pt": "Placa cimentícia em uma parede alta de área molhada.",
+      "es": "Placa de cemento en un muro alto de zona húmeda.",
+      "fr": "Panneau de ciment sur un mur haut de pièce humide.",
+      "it": "Lastra cementizia su una parete alta di zona umida."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-08-1280.jpg",
+     "src": "P05_IMG_9397",
+     "caption": {
+      "en": "High wall boarded from the scaffold deck.",
+      "pt": "Parede alta com placas, a partir da plataforma do andaime.",
+      "es": "Muro alto con placa, desde la plataforma del andamio.",
+      "fr": "Mur haut posé depuis le plancher de l’échafaudage.",
+      "it": "Parete alta con lastre, dal piano del ponteggio."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-09-1280.jpg",
+     "src": "P05_IMG_5488",
+     "caption": {
+      "en": "Taped wall between tall slot windows.",
+      "pt": "Parede com fita entre janelas altas e estreitas.",
+      "es": "Muro encintado entre ventanas altas y estrechas.",
+      "fr": "Mur tiré entre de hautes fenêtres étroites.",
+      "it": "Parete nastrata tra alte finestre strette."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-10-1280.jpg",
+     "src": "P05_IMG_9473",
+     "caption": {
+      "en": "Two-person check on a door opening.",
+      "pt": "Conferência a dois em um vão de porta.",
+      "es": "Revisión entre dos en un vano de puerta.",
+      "fr": "Vérification à deux d’une ouverture de porte.",
+      "it": "Verifica in due di un vano porta."
+     }
+    },
+    {
+     "file": "m/pj-ellis-park-11-1280.jpg",
+     "src": "P05_IMG_7228",
+     "caption": {
+      "en": "Lantern skylight well, finished.",
+      "pt": "Poço de claraboia lanterna, acabado.",
+      "es": "Pozo de claraboya linterna, terminado.",
+      "fr": "Puits de lanterneau, fini.",
+      "it": "Pozzo del lucernario a lanterna, finito."
+     }
+    }
+   ],
+   "notes": "Folder Project 05. Owner to confirm: city, builder/client permission. Crew faces clearly visible in 3454/4057/4250/9473 (team consent needed; Ricarti-branded clothing visible). PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+  },
+  {
+   "id": "sorauren",
+   "name": "Sorauren",
+   "published": true,
+   "location": {
+    "street": "Sorauren",
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": null,
+   "documented_work": [
+    "insulation",
+    "drywall-finishing"
+   ],
+   "summary": {
+    "en": "An attic taken from open rafters to finished rooms: insulation, board under the skylights, finishing on stilts, and floors protected for the next trade.",
+    "pt": "Um sótão das tesouras abertas a cômodos acabados: isolamento, placas sob as claraboias, acabamento sobre pernas de pau e pisos protegidos para o próximo ofício.",
+    "es": "Un ático de las cerchas abiertas a habitaciones terminadas: aislamiento, placa bajo las claraboyas, acabado sobre zancos y suelos protegidos para el siguiente oficio.",
+    "fr": "Un grenier des chevrons ouverts aux pièces finies : isolation, panneaux sous les lanterneaux, finition sur échasses et planchers protégés pour le corps de métier suivant.",
+    "it": "Un sottotetto dalle capriate a vista alle stanze finite: isolamento, lastre sotto i lucernari, finitura sui trampoli e pavimenti protetti per la lavorazione successiva."
+   },
+   "cover": {
+    "file": "pf2-sorauren.jpg",
+    "file_small": "pf2-sorauren-600.jpg",
+    "src": "P06_IMG_5893",
+    "alt": {
+     "en": "Open timber attic framing with a window at the gable end, Sorauren",
+     "pt": "Estrutura de madeira aberta do sótão com uma janela na empena, Sorauren",
+     "es": "Estructura de madera abierta del ático con una ventana en el hastial, Sorauren",
+     "fr": "Charpente de grenier ouverte avec une fenêtre au pignon, Sorauren",
+     "it": "Struttura in legno del sottotetto a vista con una finestra sul timpano, Sorauren"
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pj-sorauren-01-1280.jpg",
+     "src": "P06_IMG_5893",
+     "caption": {
+      "en": "Open attic framing before insulation.",
+      "pt": "Estrutura aberta do sótão antes do isolamento.",
+      "es": "Estructura abierta del ático antes del aislamiento.",
+      "fr": "Charpente du grenier ouverte, avant l’isolation.",
+      "it": "Struttura del sottotetto a vista, prima dell’isolamento."
+     }
+    },
+    {
+     "file": "m/pj-sorauren-02-1280.jpg",
+     "src": "P06_IMG_7664",
+     "caption": {
+      "en": "Installing batt insulation by the bay window.",
+      "pt": "Instalando isolamento em mantas junto à janela saliente.",
+      "es": "Instalando aislamiento en mantas junto al ventanal.",
+      "fr": "Pose d’isolant en matelas près de la fenêtre en saillie.",
+      "it": "Posa di isolante in pannelli vicino al bovindo."
+     }
+    },
+    {
+     "file": "m/pj-sorauren-03-1280.jpg",
+     "src": "P06_IMG_8109",
+     "caption": {
+      "en": "Two finishers on stilts under the skylights.",
+      "pt": "Dois acabadores sobre pernas de pau sob as claraboias.",
+      "es": "Dos acabadores sobre zancos bajo las claraboyas.",
+      "fr": "Deux finisseurs sur échasses sous les lanterneaux.",
+      "it": "Due rifinitori sui trampoli sotto i lucernari."
+     }
+    },
+    {
+     "file": "m/pj-sorauren-04-1280.jpg",
+     "src": "P06_IMG_8110",
+     "caption": {
+      "en": "Coating around a skylight well.",
+      "pt": "Aplicando massa ao redor do poço da claraboia.",
+      "es": "Aplicando masilla alrededor del pozo de la claraboya.",
+      "fr": "Enduit autour d’un puits de lanterneau.",
+      "it": "Stuccatura attorno al pozzo del lucernario."
+     }
+    },
+    {
+     "file": "m/pj-sorauren-05-1280.jpg",
+     "src": "P06_IMG_8219",
+     "caption": {
+      "en": "Finishing the lower joints.",
+      "pt": "Acabamento das juntas inferiores.",
+      "es": "Acabado de las juntas inferiores.",
+      "fr": "Finition des joints du bas.",
+      "it": "Finitura dei giunti inferiori."
+     }
+    },
+    {
+     "file": "m/pj-sorauren-06-1280.jpg",
+     "src": "P06_IMG_8220",
+     "caption": {
+      "en": "Attic room taped, ready for final coats.",
+      "pt": "Cômodo do sótão com fita, pronto para as demãos finais.",
+      "es": "Habitación del ático encintada, lista para las manos finales.",
+      "fr": "Pièce du grenier tirée, prête pour les dernières couches.",
+      "it": "Stanza del sottotetto nastrata, pronta per le mani finali."
+     }
+    },
+    {
+     "file": "m/pj-sorauren-07-1280.jpg",
+     "src": "P06_IMG_9256",
+     "caption": {
+      "en": "Attic room finished, ready for paint.",
+      "pt": "Cômodo do sótão acabado, pronto para pintura.",
+      "es": "Habitación del ático terminada, lista para pintar.",
+      "fr": "Pièce du grenier finie, prête à peindre.",
+      "it": "Stanza del sottotetto finita, pronta per la pittura."
+     }
+    },
+    {
+     "file": "m/pj-sorauren-08-1280.jpg",
+     "src": "P06_IMG_1739",
+     "caption": {
+      "en": "Finished attic with floors protected.",
+      "pt": "Sótão acabado com pisos protegidos.",
+      "es": "Ático terminado con suelos protegidos.",
+      "fr": "Grenier fini, planchers protégés.",
+      "it": "Sottotetto finito con pavimenti protetti."
+     }
+    },
+    {
+     "file": "m/pj-sorauren-09-1280.jpg",
+     "src": "P06_IMG_1741",
+     "caption": {
+      "en": "Gable wall and windows, finished.",
+      "pt": "Parede da empena e janelas, acabadas.",
+      "es": "Muro hastial y ventanas, terminados.",
+      "fr": "Mur pignon et fenêtres, finis.",
+      "it": "Parete del timpano e finestre, finite."
+     }
+    },
+    {
+     "file": "m/pj-sorauren-10-1280.jpg",
+     "src": "P06_IMG_1738",
+     "caption": {
+      "en": "Long attic room finished, floors protected.",
+      "pt": "Longo cômodo do sótão acabado, pisos protegidos.",
+      "es": "Larga habitación del ático terminada, suelos protegidos.",
+      "fr": "Longue pièce du grenier finie, planchers protégés.",
+      "it": "Lunga stanza del sottotetto finita, pavimenti protetti."
+     }
+    }
+   ],
+   "notes": "Folder Project 06. Owner to confirm: city, whether this is a renovation of an existing house, client permission, that 5893 and 8220/1738 are the same attic. Crew faces in 7664/8109/8110. PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+  },
+  {
    "id": "rotunda",
    "name": "Domed Rotunda",
-   "published": true,
+   "published": false,
    "collection": true,
    "location": {
     "street": null,
@@ -84,12 +1103,12 @@
      }
     }
    ],
-   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project."
+   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   },
   {
    "id": "ceilings",
    "name": "Architectural Ceilings",
-   "published": true,
+   "published": false,
    "collection": true,
    "location": {
     "street": null,
@@ -174,12 +1193,12 @@
      }
     }
    ],
-   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project."
+   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   },
   {
    "id": "skylights",
    "name": "Skylights & Vaults",
-   "published": true,
+   "published": false,
    "collection": true,
    "location": {
     "street": null,
@@ -241,12 +1260,12 @@
      }
     }
    ],
-   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project."
+   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   },
   {
    "id": "steel-interior",
    "name": "Steel-Framed Interior",
-   "published": true,
+   "published": false,
    "collection": true,
    "location": {
     "street": null,
@@ -299,12 +1318,12 @@
      }
     }
    ],
-   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project."
+   "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   },
   {
    "id": "kent",
    "name": "Kent",
-   "published": true,
+   "published": false,
    "location": {
     "street": "Kent",
     "neighbourhood": null,
@@ -392,12 +1411,12 @@
      }
     }
    ],
-   "notes": "Photos show board, tape and finish through finished, painted rooms, the stair hall and the kitchen."
+   "notes": "Photos show board, tape and finish through finished, painted rooms, the stair hall and the kitchen. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   },
   {
    "id": "brule",
    "name": "Brule",
-   "published": true,
+   "published": false,
    "location": {
     "street": "Brule",
     "neighbourhood": null,
@@ -487,12 +1506,12 @@
      }
     }
    ],
-   "notes": "Photos show spray foam at the roof, board throughout, arches and a barrel-vaulted nook, steel channel ceiling grid."
+   "notes": "Photos show spray foam at the roof, board throughout, arches and a barrel-vaulted nook, steel channel ceiling grid. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   },
   {
    "id": "stanton",
    "name": "Stanton",
-   "published": true,
+   "published": false,
    "location": {
     "street": "Stanton",
     "neighbourhood": null,
@@ -552,12 +1571,12 @@
      }
     }
    ],
-   "notes": "Photos show spray foam, mineral wool and resilient channel; no board or finish photos yet."
+   "notes": "Photos show spray foam, mineral wool and resilient channel; no board or finish photos yet. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   },
   {
    "id": "lauther",
    "name": "Lauther Ave",
-   "published": true,
+   "published": false,
    "location": {
     "street": "Lauther Ave",
     "neighbourhood": null,
@@ -597,12 +1616,12 @@
      }
     }
    ],
-   "notes": "Photos show an old lath-and-plaster ceiling removed and a new ceiling taped around the original medallion and crown."
+   "notes": "Photos show an old lath-and-plaster ceiling removed and a new ceiling taped around the original medallion and crown. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   },
   {
    "id": "thompson",
    "name": "Thompson",
-   "published": true,
+   "published": false,
    "location": {
     "street": "Thompson",
     "neighbourhood": null,
@@ -634,7 +1653,7 @@
      }
     }
    ],
-   "notes": "One usable photo (a second shows a crew member's face and is held back until permission is confirmed)."
+   "notes": "One usable photo (a second shows a crew member's face and is held back until permission is confirmed). Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   }
  ]
 }

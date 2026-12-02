@@ -157,15 +157,17 @@ def header(active='', lang='en', alts=None, over=False):
 import json as _json, os as _os
 _PROJ = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'content', 'projects.json')))
 # Album = every published project photo, in project order (single source of truth: content/projects.json)
-ALBUM = [(ph['file'], ph['caption']['en']) for pr in _PROJ['projects'] if pr.get('published') for ph in pr['photos']]
-TILES = ['brule-04.jpg', 'kent-03.jpg', 'stanton-02.jpg', 'brule-07.jpg', 'lauther-02.jpg', 'stanton-04.jpg']
+ALBUM = [(ph['file'], ph['caption']['en'], pr['name']) for pr in _PROJ['projects'] if pr.get('published') for ph in pr['photos']]
+# one tile per project (Task 014 final): process and craft, not only finished rooms
+TILES = ['m/pj-mississauga-heights-07-1280.jpg', 'm/pj-kingsway-crescent-06-1280.jpg', 'm/pj-elderwood-01-1280.jpg',
+         'm/pj-country-heights-05-1280.jpg', 'm/pj-ellis-park-03-1280.jpg', 'm/pj-sorauren-03-1280.jpg']
 T['en'].update(album_k='Project album', album_h='Fresh off the trowel.', album_all='View all %d photos')
 
 def ig_strip(lang='en'):
-    t = T[lang]; idx = {f: i for i, (f, _) in enumerate(ALBUM)}
+    t = T[lang]; idx = {f: i for i, (f, _, _) in enumerate(ALBUM)}
     tiles = ''.join('<a href="/images/%s" data-lb="%d"><img src="/images/%s" alt="%s" loading="lazy" decoding="async" width="300" height="300"><span>%s</span></a>'
-                    % (f, idx[f], f, ALBUM[idx[f]][1], ALBUM[idx[f]][1].split(',')[0].upper()) for f in TILES)
-    album = ''.join('<li data-src="/images/%s">%s</li>' % (f, c) for f, c in ALBUM)
+                    % (f, idx[f], f.replace('-1280.', '-640.'), ALBUM[idx[f]][1], ALBUM[idx[f]][2].upper()) for f in TILES)
+    album = ''.join('<li data-src="/images/%s">%s</li>' % (f, c) for f, c, _ in ALBUM)
     return ('<section class="rd-ig" aria-labelledby="ig-h"><header><div><p class="rd-kicker">%s</p><h2 id="ig-h">%s</h2></div>'
             '<div style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="rd-btn" data-lb="0">%s</button><a class="rd-btn-o" href="%s" rel="noopener">%s %s</a></div></header>'
             '<div class="rd-grid">%s</div><ul class="rd-album" hidden>%s</ul></section>\n'

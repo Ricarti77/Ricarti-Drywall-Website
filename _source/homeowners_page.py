@@ -88,6 +88,7 @@ def body():
 <p class="rd-lede">Floors covered and rooms sealed while we work, and surfaces left smooth, clean and ready for your painter.</p></header>
 <div class="rd-m-strip">%(care)s</div>
 </section>
+%(motion)s
 
 <section class="rd-wrap rd-sec" aria-labelledby="process-h">
 <header class="rd-exp-head"><div><p class="rd-kicker">Our process</p><h2 id="process-h" class="rd-h2">Simple, clear, <em>step by step.</em></h2></div>
@@ -118,7 +119,7 @@ def body():
 </div>
 <div class="rd-b-cta-r"><h3>To get started, send us</h3><dl><div><dt>Photos</dt><dd>A few photos of each room or area</dd></div><div><dt>Address</dt><dd>Your street or postal code</dd></div><div><dt>Plans</dt><dd>Drawings, if you have them</dd></div><div><dt>Timing</dt><dd>When you would like to start</dd></div></dl></div>
 </div></section>
-''' % dict(hero=media.pic('home-vaulted-bedroom', '(max-width: 820px) 100vw, 40vw', eager=True), hero_cap=media.caption('home-vaulted-bedroom'),
+''' % dict(motion=media.motion('v-home-protection') + media.VIDEO_JS, hero=media.pic('home-vaulted-bedroom', '(max-width: 820px) 100vw, 40vw', eager=True), hero_cap=media.caption('home-vaulted-bedroom'),
            care=''.join(media.fig(x, '(max-width: 700px) 72vw, 23vw') for x in ['home-protected-hallway', 'home-sealed-room', 'home-lit-niches', 'home-smooth-walls']),
            before=img('lauther-01.jpg', 'Crew taking down a failing lath-and-plaster ceiling, chandelier wrapped and walls protected, Lauther Ave', 900, 1600),
            after=img('lauther-02.jpg', 'New drywall ceiling taped around the original plaster medallion and crown moulding, Lauther Ave', 900, 1600),

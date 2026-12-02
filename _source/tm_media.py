@@ -81,6 +81,12 @@ T = {
  'Care and results': ('Cuidado e resultados', 'Cuidado y resultados', 'Soin et résultats', 'Cura e risultati'),
  'Respect for your home, <0>start to finish.</0>': ('Respeito pela sua casa, <0>do início ao fim.</0>', 'Respeto por su hogar, <0>de principio a fin.</0>', 'Le respect de votre maison, <0>du début à la fin.</0>', 'Rispetto per la Sua casa, <0>dall’inizio alla fine.</0>'),
  'Floors covered and rooms sealed while we work, and surfaces left smooth, clean and ready for your painter.': ('Pisos cobertos e cômodos vedados enquanto trabalhamos, e superfícies entregues lisas, limpas e prontas para o seu pintor.', 'Suelos cubiertos y habitaciones selladas mientras trabajamos, y superficies lisas, limpias y listas para su pintor.', 'Planchers couverts et pièces isolées pendant les travaux, et des surfaces laissées lisses, propres et prêtes pour votre peintre.', 'Pavimenti coperti e stanze sigillate mentre lavoriamo, e superfici lasciate lisce, pulite e pronte per il Suo imbianchino.'),
+ 'Insulated walls under open joists, before board.': ('Paredes isoladas sob as vigas abertas, antes das placas.', 'Muros aislados bajo las vigas abiertas, antes de las placas.', 'Murs isolés sous les solives ouvertes, avant les panneaux.', 'Pareti isolate sotto i travetti a vista, prima delle lastre.'),
+ 'Sunburst coffered ceiling, finished and ready for paint.': ('Teto em caixotão com desenho de sol, acabado e pronto para pintura.', 'Techo de casetón con diseño en sol, terminado y listo para pintar.', 'Plafond à caisson en soleil, fini et prêt à peindre.', 'Soffitto a cassettone a raggiera, finito e pronto per la pittura.'),
+ 'Quatrefoil ceiling coffer, coated and ready to sand.': ('Caixotão de teto em quadrifólio, com massa e pronto para lixar.', 'Casetón de techo en cuadrifolio, con masilla y listo para lijar.', 'Caisson de plafond en quadrilobe, enduit et prêt à poncer.', 'Cassettone a soffitto a quadrifoglio, stuccato e pronto per la carteggiatura.'),
+ 'Sanding with dust extraction, Kingsway Crescent.': ('Lixamento com extração de pó, Kingsway Crescent.', 'Lijado con extracción de polvo, Kingsway Crescent.', 'Ponçage avec aspiration des poussières, Kingsway Crescent.', 'Carteggiatura con aspirazione delle polveri, Kingsway Crescent.'),
+ 'Rooms sealed and floors protected during finishing, Kingsway Crescent.': ('Cômodos vedados e pisos protegidos durante o acabamento, Kingsway Crescent.', 'Habitaciones selladas y suelos protegidos durante el acabado, Kingsway Crescent.', 'Pièces isolées et planchers protégés pendant la finition, Kingsway Crescent.', 'Stanze sigillate e pavimenti protetti durante la finitura, Kingsway Crescent.'),
+ 'Walking a steel-framed floor, Country Heights.': ('Percorrendo um andar em estrutura de aço, Country Heights.', 'Recorriendo una planta con estructura de acero, Country Heights.', 'Visite d’un étage à ossature d’acier, Country Heights.', 'Percorrendo un piano in struttura d’acciaio, Country Heights.'),
  # portfolio collection names
  'Domed Rotunda': ('Rotunda com Cúpula', 'Rotonda con Cúpula', 'Rotonde à Coupole', 'Rotonda a Cupola'),
  'Architectural Ceilings': ('Tetos Arquitetônicos', 'Techos Arquitectónicos', 'Plafonds Architecturaux', 'Soffitti Architettonici'),
@@ -97,8 +103,6 @@ def run():
                 t['attrs'][en] = tr[i]
         json.dump(t, open(f, 'w'), ensure_ascii=False, indent=1)
 
-if __name__ == '__main__':
-    run(); print(len(T), 'entries')
 
 def derived():
     """Strings whose translations follow existing patterns (counts, names, composites)."""
@@ -129,5 +133,40 @@ def derived():
                 A['Open the %s gallery, %d photos' % (name, n)] = og.replace('Kent', T[name][i]).replace('9', str(n))
         json.dump(t, open(f, 'w'), ensure_ascii=False, indent=1)
 
+
+def portfolio2():
+    """Task 014 final: translations for the six new projects (captions, alt, summaries, counts, categories)."""
+    import html, re, curation
+    e = lambda s: html.escape(s, quote=True)
+    d = json.load(open(os.path.join(HERE, 'content', 'projects.json')))
+    pub = [p for p in d['projects'] if p.get('published')]
+    for i, l in enumerate(('pt', 'es', 'fr', 'it')):
+        f = os.path.join(HERE, 'tm_%s.json' % l); t = json.load(open(f)); S, A = t['segments'], t['attrs']
+        cat = {}
+        for k, en in (('custom-homes', 'Custom Homes'), ('architectural', 'Architectural Finishing'), ('drywall-finishing', 'Drywall &amp; Finishing'), ('insulation', 'Insulation')):
+            v = S.get(en + '<0>1</0>') or S.get(en + '<0>2</0>') or S.get(en + '<0>3</0>')
+            cat[k] = v.split('<0>')[0] if v else None
+        cat['custom-homes'] = cat['custom-homes'] or ('Casas sob medida', 'Casas a medida', 'Maisons sur mesure', 'Case su misura')[i]
+        cat['framing'] = e(curation.CAT_FRAMING[i + 1])
+        en_cat = {c['key']: e(c['en']) for c in d['categories']}
+        for k in cat:
+            for n in range(1, 30):
+                S['%s<0>%d</0>' % (en_cat[k], n)] = '%s<0>%d</0>' % (cat[k], n)
+        S[e(curation.CAT_FRAMING[0])] = cat['framing']
+        og = A['Open the Kent gallery, 9 photos']
+        for p in pub:
+            S[' · '.join(en_cat[k] for k in p['documented_work'])] = ' · '.join(cat[k] for k in p['documented_work'])
+            S[e(p['summary']['en'])] = e(p['summary'][l])
+            A[p['cover']['alt']['en']] = p['cover']['alt'][l]
+            for ph in p['photos']:
+                S[e(ph['caption']['en'])] = e(ph['caption'][l]); A[ph['caption']['en']] = ph['caption'][l]
+            S['<0><1/><2>MISSISSAUGA HEIGHTS</2></0><3><4/><5>KINGSWAY CRESCENT</5></3><6><7/><8>ELDERWOOD</8></6><9><10/><11>COUNTRY HEIGHTS</11></9><12><13/><14>ELLIS PARK</14></12><15><16/><17>SORAUREN</17></15>'] = '<0><1/><2>MISSISSAUGA HEIGHTS</2></0><3><4/><5>KINGSWAY CRESCENT</5></3><6><7/><8>ELDERWOOD</8></6><9><10/><11>COUNTRY HEIGHTS</11></9><12><13/><14>ELLIS PARK</14></12><15><16/><17>SORAUREN</17></15>'  # album tile labels
+            S[e(p['name'])] = e(p['name']); S[e(p['name']).upper()] = e(p['name']).upper()
+            A['Open the %s gallery, %d photos' % (p['name'], len(p['photos']))] = og.replace('Kent', p['name']).replace('9', str(len(p['photos'])))
+        json.dump(t, open(f, 'w'), ensure_ascii=False, indent=1)
+
 if __name__ == '__main__':
-    derived(); print('derived ok')
+    run(); print(len(T), 'entries')
+
+if __name__ == '__main__':
+    derived(); portfolio2(); print("derived ok")

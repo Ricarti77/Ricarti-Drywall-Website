@@ -35,6 +35,10 @@
 2268,
 4032
 ],
+"insulation-walls-joists": [
+2268,
+4032
+],
 "finishing-vault-skylights": [
 3213,
 5712
@@ -56,6 +60,14 @@
 5712
 ],
 "arch-rotunda-dome": [
+3213,
+5712
+],
+"arch-sunburst-ceiling": [
+3213,
+5712
+],
+"arch-quatrefoil": [
 3213,
 5712
 ],
