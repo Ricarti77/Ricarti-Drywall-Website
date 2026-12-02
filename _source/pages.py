@@ -213,7 +213,6 @@ def home():
 <section class="rd-hero" aria-label="Introduction">
 %(hero)s
 <div class="rd-hero-shade%(hshade)s" aria-hidden="true"></div>
-<div class="rd-hero-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="rd-hero-in">
 <div class="rd-hero-txt">
 <p class="rd-eyebrow">Drywall · Insulation · Steel Framing · Architectural Finishing</p>
