@@ -12,6 +12,7 @@ WIDTHS = (640, 960, 1280)
 dims = json.load(open(os.path.join(HERE, 'content', 'media_dims.json')))
 DO_IMG = '--no-img' not in sys.argv
 
+RETOUCHED = {'elderwood', 'sorauren'}  # covers from /home/claude/retouch (reframed + graded; Elderwood floor debris removed)
 entries = []
 for p in curation.PROJECTS:
     photos = []
@@ -37,13 +38,13 @@ for p in curation.PROJECTS:
         'project_type': None, 'client_type': None, 'builder': None, 'year': None, 'services_performed': None,
         'documented_work': p['work'],
         'summary': dict(zip(L, p['summary'])),
-        'cover': {'file': 'pf2-%s.jpg' % p['id'], 'file_small': 'pf2-%s-600.jpg' % p['id'], 'src': key, 'alt': dict(zip(L, p['cover_alt']))},
+        'cover': {'file': ('pf3-%s.jpg' if p['id'] in RETOUCHED else 'pf2-%s.jpg') % p['id'], 'file_small': ('pf3-%s-600.jpg' if p['id'] in RETOUCHED else 'pf2-%s-600.jpg') % p['id'], 'src': key, 'alt': dict(zip(L, p['cover_alt']))},
         'photos': photos,
         'notes': p['notes'] + ' PENDING OWNER CONFIRMATION before launch (Task 014 final).',
     })
 
 f = os.path.join(HERE, 'content', 'projects.json'); d = json.load(open(f))
-old = [x for x in d['projects'] if x['id'] not in {e['id'] for e in entries}]
+old = [x for x in d['projects'] if x['id'] not in {e['id'] for e in entries} and x['id'] != 'kent']  # Kent deleted at owner's request
 for x in old:
     if x.get('published'):
         x['published'] = False

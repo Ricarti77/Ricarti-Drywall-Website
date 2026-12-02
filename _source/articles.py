@@ -33,7 +33,7 @@ dict(
  slug='questions-to-ask-a-drywall-contractor', cat='Hiring', date='2026-11-24', read='5 min',
  title='Seven questions to ask a drywall contractor before you sign',
  desc='Insurance, WSIB, finish level, who is on site, dust, schedule and payments: the questions that separate a good drywall quote from a cheap one.',
- image='kent-04.jpg', alt='Kitchen and living area mid-renovation with finished drywall, Kent, Toronto',
+ image='kingsway-open-room.jpg', alt='Open main floor with finished walls and a tray ceiling, Kingsway Crescent',
  short='Ask for proof of liability insurance and a WSIB clearance certificate, the finish level for each room in writing, who will actually be on site, how dust and clean-up are handled, a schedule, and a payment plan tied to finished stages.',
  body='''
 <p>Two drywall quotes for the same house can be thousands of dollars apart, and the cheaper one is not always cheaper by the time the paint goes on. These seven questions bring the difference into the open before you sign.</p>

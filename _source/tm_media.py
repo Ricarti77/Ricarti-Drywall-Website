@@ -87,6 +87,20 @@ T = {
  'Sanding with dust extraction, Kingsway Crescent.': ('Lixamento com extração de pó, Kingsway Crescent.', 'Lijado con extracción de polvo, Kingsway Crescent.', 'Ponçage avec aspiration des poussières, Kingsway Crescent.', 'Carteggiatura con aspirazione delle polveri, Kingsway Crescent.'),
  'Rooms sealed and floors protected during finishing, Kingsway Crescent.': ('Cômodos vedados e pisos protegidos durante o acabamento, Kingsway Crescent.', 'Habitaciones selladas y suelos protegidos durante el acabado, Kingsway Crescent.', 'Pièces isolées et planchers protégés pendant la finition, Kingsway Crescent.', 'Stanze sigillate e pavimenti protetti durante la finitura, Kingsway Crescent.'),
  'Walking a steel-framed floor, Country Heights.': ('Percorrendo um andar em estrutura de aço, Country Heights.', 'Recorriendo una planta con estructura de acero, Country Heights.', 'Visite d’un étage à ossature d’acier, Country Heights.', 'Percorrendo un piano in struttura d’acciaio, Country Heights.'),
+ 'Feature · Kingsway Crescent': ('Destaque · Kingsway Crescent', 'Destacado · Kingsway Crescent', 'À la une · Kingsway Crescent', 'In evidenza · Kingsway Crescent'),
+ 'One house, every stage, documented.': ('Uma casa, cada etapa, documentada.', 'Una casa, cada etapa, documentada.', 'Une maison, chaque étape, documentée.', 'Una casa, ogni fase, documentata.'),
+ 'Custom home, Kingsway Crescent': ('Casa sob medida, Kingsway Crescent', 'Casa a medida, Kingsway Crescent', 'Maison sur mesure, Kingsway Crescent', 'Casa su misura, Kingsway Crescent'),
+ 'Documented': ('Documentado', 'Documentado', 'Documenté', 'Documentato'),
+ 'Insulation, board, taping and finishing': ('Isolamento, placas, fitas e acabamento', 'Aislamiento, placas, encintado y acabado', 'Isolation, panneaux, bandes et finition', 'Isolamento, lastre, nastratura e finitura'),
+ 'Site care': ('Cuidado com a obra', 'Cuidado de la obra', 'Soin du chantier', 'Cura del cantiere'),
+ 'Floors sealed and protected while finishing': ('Pisos vedados e protegidos durante o acabamento', 'Suelos sellados y protegidos durante el acabado', 'Planchers protégés pendant la finition', 'Pavimenti sigillati e protetti durante la finitura'),
+ 'On Kingsway Crescent we documented the whole sequence: insulated walls under open joists, board lifted in through a window opening by boom, sheets hung and taped on stilts, and every room sealed in red floor protection while the finish coats went on. At the end each wall was checked in the window light, the way low afternoon sun will hit it, and sanded ready for primer.': ('Em Kingsway Crescent documentamos toda a sequência: paredes isoladas sob as vigas abertas, placas içadas por guindaste por uma abertura de janela, chapas instaladas e fitadas sobre pernas de pau, e cada cômodo vedado com proteção vermelha no piso enquanto as demãos de acabamento eram aplicadas. No final, cada parede foi conferida na luz da janela, do jeito que o sol baixo da tarde vai bater nela, e lixada pronta para o primer.', 'En Kingsway Crescent documentamos toda la secuencia: muros aislados bajo las vigas abiertas, placas izadas con grúa por un hueco de ventana, placas colocadas y encintadas sobre zancos, y cada habitación sellada con protección roja en el suelo mientras se aplicaban las manos de acabado. Al final, cada muro se revisó con la luz de la ventana, como la golpeará el sol bajo de la tarde, y se lijó listo para la imprimación.', 'À Kingsway Crescent, nous avons documenté toute la séquence : murs isolés sous les solives ouvertes, panneaux montés à la flèche par une ouverture de fenêtre, panneaux posés et tirés sur échasses, et chaque pièce protégée au sol en rouge pendant les couches de finition. À la fin, chaque mur a été vérifié à la lumière de la fenêtre, comme le frappera le soleil bas de l’après-midi, puis poncé, prêt pour l’apprêt.', 'A Kingsway Crescent abbiamo documentato l’intera sequenza: pareti isolate sotto i travetti a vista, lastre sollevate con la gru attraverso un’apertura di finestra, lastre posate e nastrate sui trampoli, e ogni stanza sigillata con la protezione rossa a pavimento mentre si davano le mani di finitura. Alla fine ogni parete è stata controllata alla luce della finestra, come la colpirà il sole basso del pomeriggio, e carteggiata pronta per il primer.'),
+ 'When the painters arrive, the walls should disappear into the rooms. Which is exactly the point.': ('Quando os pintores chegam, as paredes devem desaparecer nos ambientes. E é exatamente essa a ideia.', 'Cuando llegan los pintores, los muros deben desaparecer en las habitaciones. Y de eso se trata exactamente.', 'Quand les peintres arrivent, les murs doivent disparaître dans les pièces. C’est exactement le but.', 'Quando arrivano gli imbianchini, le pareti devono sparire nelle stanze. Ed è proprio questo il punto.'),
+ 'Reviewing finish coats in the window light, Kingsway Crescent.': ('Conferindo as demãos de acabamento na luz da janela, Kingsway Crescent.', 'Revisando las manos de acabado con la luz de la ventana, Kingsway Crescent.', 'Contrôle des couches de finition à la lumière de la fenêtre, Kingsway Crescent.', 'Controllo delle mani di finitura alla luce della finestra, Kingsway Crescent.'),
+ 'Taped and sanded walls in a sunlit room, Kingsway Crescent': ('Paredes com fita e lixadas em um ambiente ensolarado, Kingsway Crescent', 'Muros encintados y lijados en una habitación soleada, Kingsway Crescent', 'Murs tirés et poncés dans une pièce ensoleillée, Kingsway Crescent', 'Pareti nastrate e carteggiate in una stanza soleggiata, Kingsway Crescent'),
+ 'Finisher reviewing a wall in the window light, Kingsway Crescent': ('Acabador conferindo uma parede na luz da janela, Kingsway Crescent', 'Acabador revisando un muro con la luz de la ventana, Kingsway Crescent', 'Finisseur vérifiant un mur à la lumière de la fenêtre, Kingsway Crescent', 'Rifinitore che controlla una parete alla luce della finestra, Kingsway Crescent'),
+ 'Finished room, ready for paint, Elderwood': ('Cômodo acabado, pronto para pintura, Elderwood', 'Habitación terminada, lista para pintar, Elderwood', 'Pièce finie, prête à peindre, Elderwood', 'Stanza finita, pronta per la pittura, Elderwood'),
+ 'Open main floor with finished walls and a tray ceiling, Kingsway Crescent': ('Térreo aberto com paredes acabadas e teto rebaixado, Kingsway Crescent', 'Planta principal abierta con muros terminados y techo de bandeja, Kingsway Crescent', 'Étage principal ouvert, murs finis et plafond à caisson, Kingsway Crescent', 'Piano principale aperto con pareti finite e soffitto a vassoio, Kingsway Crescent'),
  # portfolio collection names
  'Domed Rotunda': ('Rotunda com Cúpula', 'Rotonda con Cúpula', 'Rotonde à Coupole', 'Rotonda a Cupola'),
  'Architectural Ceilings': ('Tetos Arquitetônicos', 'Techos Arquitectónicos', 'Plafonds Architecturaux', 'Soffitti Architettonici'),
@@ -127,10 +141,10 @@ def derived():
             S['All Projects<0>%d</0>' % n] = ap.format(n=n); S['Architectural Finishing<0>%d</0>' % n] = af.format(n=n); S['Drywall &amp; Finishing<0>%d</0>' % n] = df.format(n=n)
         S['Architectural Finishing · Drywall &amp; Finishing'] = af.split('<0>')[0] + ' · ' + df.split('<0>')[0]
         S['Skylights &amp; Vaults'] = T['Skylights & Vaults'][i].replace('&', '&amp;')
-        og = A['Open the Kent gallery, 9 photos']
+        og = A['Open the Mississauga Heights gallery, 13 photos']
         for name in ('Domed Rotunda', 'Architectural Ceilings', 'Skylights & Vaults', 'Steel-Framed Interior'):
             for n in range(2, 40):
-                A['Open the %s gallery, %d photos' % (name, n)] = og.replace('Kent', T[name][i]).replace('9', str(n))
+                A['Open the %s gallery, %d photos' % (name, n)] = og.replace('Mississauga Heights', T[name][i]).replace('13', str(n))
         json.dump(t, open(f, 'w'), ensure_ascii=False, indent=1)
 
 
@@ -153,7 +167,7 @@ def portfolio2():
             for n in range(1, 30):
                 S['%s<0>%d</0>' % (en_cat[k], n)] = '%s<0>%d</0>' % (cat[k], n)
         S[e(curation.CAT_FRAMING[0])] = cat['framing']
-        og = A['Open the Kent gallery, 9 photos']
+        og = A['Open the Mississauga Heights gallery, 13 photos']
         for p in pub:
             S[' · '.join(en_cat[k] for k in p['documented_work'])] = ' · '.join(cat[k] for k in p['documented_work'])
             S[e(p['summary']['en'])] = e(p['summary'][l])
@@ -162,7 +176,7 @@ def portfolio2():
                 S[e(ph['caption']['en'])] = e(ph['caption'][l]); A[ph['caption']['en']] = ph['caption'][l]
             S['<0><1/><2>MISSISSAUGA HEIGHTS</2></0><3><4/><5>KINGSWAY CRESCENT</5></3><6><7/><8>ELDERWOOD</8></6><9><10/><11>COUNTRY HEIGHTS</11></9><12><13/><14>ELLIS PARK</14></12><15><16/><17>SORAUREN</17></15>'] = '<0><1/><2>MISSISSAUGA HEIGHTS</2></0><3><4/><5>KINGSWAY CRESCENT</5></3><6><7/><8>ELDERWOOD</8></6><9><10/><11>COUNTRY HEIGHTS</11></9><12><13/><14>ELLIS PARK</14></12><15><16/><17>SORAUREN</17></15>'  # album tile labels
             S[e(p['name'])] = e(p['name']); S[e(p['name']).upper()] = e(p['name']).upper()
-            A['Open the %s gallery, %d photos' % (p['name'], len(p['photos']))] = og.replace('Kent', p['name']).replace('9', str(len(p['photos'])))
+            A['Open the %s gallery, %d photos' % (p['name'], len(p['photos']))] = og.replace('Mississauga Heights', p['name']).replace('13', str(len(p['photos'])))
         json.dump(t, open(f, 'w'), ensure_ascii=False, indent=1)
 
 if __name__ == '__main__':

@@ -264,18 +264,18 @@ def home():
 </section>
 
 <article class="rd-feature" aria-labelledby="feat-h">
-<figure>%(feat)s<figcaption><p>Feature · Kent, Toronto</p><h2 id="feat-h">One house, every wall, three coats.</h2></figcaption></figure>
+<figure>%(feat)s<figcaption><p>Feature · Kingsway Crescent</p><h2 id="feat-h">One house, every stage, documented.</h2></figcaption></figure>
 <div class="rd-wrap rd-story">
-<aside><dl><dt>Project</dt><dd>Full house, Kent, Toronto</dd><dt>Scope</dt><dd>Board, tape and finish throughout, stair hall included</dd><dt>Finish</dt><dd>Level 4, painted</dd><dt>Year</dt><dd>2026</dd></dl></aside>
+<aside><dl><dt>Project</dt><dd>Custom home, Kingsway Crescent</dd><dt>Documented</dt><dd>Insulation, board, taping and finishing</dd><dt>Site care</dt><dd>Floors sealed and protected while finishing</dd></dl></aside>
 <div class="rd-prose">
 <p>Nobody walks into a finished room and admires the drywall. They notice the light from the window, the colour of the paint, the height of the ceiling. If they notice the wall, something has gone wrong: a joint catching the afternoon sun, a ridge along the ceiling, a corner that is not quite straight.</p>
 <details class="rd-more"><summary>Read the full story</summary><div>
-<p>On Kent we boarded, taped and finished the whole house, from the bedrooms to the long stair hall where light runs down the wall from above. Stair halls are where shortcuts show first. Every joint got its coats, every screw was set and filled, and every wall was checked at the end with a work light held flat to the surface, the way low winter sun will hit it.</p>
-<p>Then the painters came, and the walls disappeared into the rooms. Which is exactly the point.</p>
+<p>On Kingsway Crescent we documented the whole sequence: insulated walls under open joists, board lifted in through a window opening by boom, sheets hung and taped on stilts, and every room sealed in red floor protection while the finish coats went on. At the end each wall was checked in the window light, the way low afternoon sun will hit it, and sanded ready for primer.</p>
+<p>When the painters arrive, the walls should disappear into the rooms. Which is exactly the point.</p>
 </div></details>
 <p><a class="rd-link" href="/drywall-finishing-toronto">How we finish, and what Level 4 and 5 mean</a></p>
 </div>
-<div class="rd-side">%(kent2)s<p class="rd-cap">The stair hall on Kent, boarded and finished before paint.</p></div>
+<div class="rd-side">%(kent2)s<p class="rd-cap">Reviewing finish coats in the window light, Kingsway Crescent.</p></div>
 </div>
 </article>
 
@@ -323,8 +323,8 @@ def home():
 </section>
 </main>
 ''' % dict(hero=hero_final.hero(hero) , hshade=hero_final.shade_class(), team=TEAM_HTML(),
-           feat=img('hero-kent.jpg', 'A finished bedroom on Kent, Toronto: smooth painted walls and ceiling with a wide window', w=2160, h=1215),
-           kent2=img('kent-02.jpg', 'Long stair hall with finished drywall walls, Kent, Toronto'),
+           feat=img('feat-kingsway.jpg', 'Taped and sanded walls in a sunlit room, Kingsway Crescent', w=2160, h=1215),
+           kent2=img('kingsway-review.jpg', 'Finisher reviewing a wall in the window light, Kingsway Crescent'),
            stanton=img('stanton-03.jpg', 'Mineral wool insulation behind steel resilient channel, Stanton, Toronto'),
            thompson=img('thompson-01.jpg', 'A finisher on stilts skimming a ceiling, Thompson, Toronto'),
            q0=REVIEWS[0][1], n0=REVIEWS[0][0].upper(), expertise=expertise, portfolio=portfolio.section(), cards=''.join(card(a) for a in ARTICLES[:3]),
@@ -493,7 +493,7 @@ def journal():
 <a class="rd-card" href="/drywall-finishing-toronto">%(fimg)s<span class="rd-label">Finishing · 7 min read</span><span class="rd-ct">Level 4 or Level 5? The drywall finish levels in plain words</span></a>
 </div>
 </main>''' % dict(lead, img=img(lead['image'], lead['alt'], eager=True, style='width:100%;aspect-ratio:4/3;object-fit:cover;display:block'), others=others,
-                  fimg=img('kent-01.jpg', 'Finished, painted bedroom walls, Kent, Toronto'))
+                  fimg=img('elderwood-finished.jpg', 'Finished room, ready for paint, Elderwood'))
     body += band('Questions about your project? <em>Ask us.</em>')
     build.write_page('/journal', 'Journal: drywall, insulation and finishing guides | Ricarti Drywall',
         'Guides on spray foam vs batts, drywall finish levels, soundproofing, lath and plaster repair, and pricing drywall for builders. From a Toronto drywall contractor.',

@@ -11,7 +11,7 @@ ROBOTS = '' if os.environ.get('RD_LAUNCH') == '1' else '<meta name="robots" cont
 
 assets = json.load(open('/home/claude/photos/assets.json'))
 BLOB = {v: k for k, v in assets.items()}
-NAMES = {'hero': 'hero-kent.jpg'}
+NAMES = {'hero': 'og-ricarti.jpg'}
 LOGOS = {
     '8f18e82e41c96b8822b5f013aa22b872': 'lockup-graphite.png',
     '6bcd78f61c0c3284734eb3518b7d95be': 'lockup-plaster.png',
@@ -49,7 +49,7 @@ BUSINESS = {
     "name": "Ricarti Drywall",
     "url": SITE + "/",
     "logo": SITE + "/images/lockup-graphite-refined.png",
-    "image": SITE + "/images/hero-kent.jpg",
+    "image": SITE + "/images/og-ricarti.jpg",
     "telephone": "+1-647-482-1139",
     "email": "cris@ricartidrywall.ca",
     "foundingDate": "2009",
@@ -75,7 +75,7 @@ HEAD_COMMON = """<link rel="preload" href="/assets/fonts/cormorant-garamond.woff
 <link rel="stylesheet" href="/assets/site.css">"""
 LOC = {'en': 'en_CA', 'pt': 'pt_BR', 'fr': 'fr_CA', 'it': 'it_IT', 'he': 'he_IL'}
 
-def write_page(out_path, title, desc, body, helmet='', css='', extra_schema=None, lang='en', alts=None, image='hero-kent.jpg', ptype='WebPage', crumbs=None):
+def write_page(out_path, title, desc, body, helmet='', css='', extra_schema=None, lang='en', alts=None, image='og-ricarti.jpg', ptype='WebPage', crumbs=None):
     body = d_palette(body); css = d_palette(css); helmet = d_palette(helmet)
     if crumbs and len(crumbs) > 1 and 'aria-label="Breadcrumb"' not in body:
         trail = ' / '.join(['<a href="%s">%s</a>' % (u, html.escape(n)) for n, u in crumbs[:-1]] + [html.escape(crumbs[-1][0])])

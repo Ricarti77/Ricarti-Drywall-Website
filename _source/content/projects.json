@@ -444,8 +444,8 @@
     "it": "Una casa moderna su misura con soffitti a struttura metallica: un soffitto tondo e una parete finestrata ad arco, dalla struttura a una finitura liscia e precisa."
    },
    "cover": {
-    "file": "pf2-elderwood.jpg",
-    "file_small": "pf2-elderwood-600.jpg",
+    "file": "pf3-elderwood.jpg",
+    "file_small": "pf3-elderwood-600.jpg",
     "src": "P01_IMG_6894",
     "alt": {
      "en": "Arched window wall boarded and taped, Elderwood",
@@ -600,7 +600,7 @@
      }
     }
    ],
-   "notes": "Folder Project 01. Owner to confirm: city, builder/client permission, that 8888/6885/8010 are the same round ceiling (used for Hero B). Exterior 8019 and crane videos 3743/3747 not used (house front and vehicles). PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+   "notes": "Folder Project 01. Owner to confirm: city, builder/client permission, that 8888/6885/8010 are the same round ceiling (used for Hero B). Exterior 8019 and crane videos 3743/3747 not used (house front and vehicles). PENDING OWNER CONFIRMATION before launch (Task 014 final). Cover is a retouched copy (reframed, tonal grade, floor debris removed); original untouched."
   },
   {
    "id": "country-heights",
@@ -932,8 +932,8 @@
     "it": "Un sottotetto dalle capriate a vista alle stanze finite: isolamento, lastre sotto i lucernari, finitura sui trampoli e pavimenti protetti per la lavorazione successiva."
    },
    "cover": {
-    "file": "pf2-sorauren.jpg",
-    "file_small": "pf2-sorauren-600.jpg",
+    "file": "pf3-sorauren.jpg",
+    "file_small": "pf3-sorauren-600.jpg",
     "src": "P06_IMG_5893",
     "alt": {
      "en": "Open timber attic framing with a window at the gable end, Sorauren",
@@ -1055,7 +1055,7 @@
      }
     }
    ],
-   "notes": "Folder Project 06. Owner to confirm: city, whether this is a renovation of an existing house, client permission, that 5893 and 8220/1738 are the same attic. Crew faces in 7664/8109/8110. PENDING OWNER CONFIRMATION before launch (Task 014 final)."
+   "notes": "Folder Project 06. Owner to confirm: city, whether this is a renovation of an existing house, client permission, that 5893 and 8220/1738 are the same attic. Crew faces in 7664/8109/8110. PENDING OWNER CONFIRMATION before launch (Task 014 final). Cover is a retouched copy (reframed, tonal grade); original untouched."
   },
   {
    "id": "rotunda",
@@ -1319,99 +1319,6 @@
     }
    ],
    "notes": "Task 014 collection from the owner's 2027 photo folder. Grouped by type of work, not a single confirmed project: owner to confirm job, street and city, and client permission before naming it as a project. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
-  },
-  {
-   "id": "kent",
-   "name": "Kent",
-   "published": false,
-   "location": {
-    "street": "Kent",
-    "neighbourhood": null,
-    "city": null,
-    "city_verified": false
-   },
-   "project_type": null,
-   "client_type": null,
-   "builder": null,
-   "year": null,
-   "services_performed": null,
-   "documented_work": [
-    "drywall-finishing"
-   ],
-   "cover": {
-    "file": "pf-kent.jpg",
-    "file_small": "pf-kent-600.jpg",
-    "alt": {
-     "en": "Staircase wall with panel mouldings and seamless painted walls, Kent",
-     "pt": "Parede da escada com molduras em painéis e paredes pintadas sem emendas aparentes, Kent"
-    }
-   },
-   "photos": [
-    {
-     "file": "kent-08.jpg",
-     "caption": {
-      "en": "Kent — stair wall with panel mouldings, painted, before final clean-up",
-      "pt": "Kent — parede da escada com molduras em painéis, pintada, antes da limpeza final"
-     }
-    },
-    {
-     "file": "hero-kent.jpg",
-     "caption": {
-      "en": "Kent, Toronto — finished bedroom after paint",
-      "pt": "Kent, Toronto — quarto pronto, depois da pintura"
-     }
-    },
-    {
-     "file": "kent-01.jpg",
-     "caption": {
-      "en": "Kent, Toronto — smooth walls and ceiling, painted",
-      "pt": "Kent, Toronto — paredes e teto lisos, já pintados"
-     }
-    },
-    {
-     "file": "kent-02.jpg",
-     "caption": {
-      "en": "Kent, Toronto — the long stair hall, finished before paint",
-      "pt": "Kent, Toronto — o longo hall da escada, com o acabamento pronto antes da pintura"
-     }
-    },
-    {
-     "file": "kent-03.jpg",
-     "caption": {
-      "en": "Kent, Toronto — painted bedroom under window light",
-      "pt": "Kent, Toronto — quarto pintado sob a luz da janela"
-     }
-    },
-    {
-     "file": "kent-04.jpg",
-     "caption": {
-      "en": "Kent, Toronto — kitchen and living area, finished drywall",
-      "pt": "Kent, Toronto — cozinha e sala com o drywall acabado"
-     }
-    },
-    {
-     "file": "kent-05.jpg",
-     "caption": {
-      "en": "Kent, Toronto — finish coats done, floors protected",
-      "pt": "Kent, Toronto — demãos de acabamento concluídas, pisos protegidos"
-     }
-    },
-    {
-     "file": "kent-06.jpg",
-     "caption": {
-      "en": "Kent, Toronto — bedroom ready for paint",
-      "pt": "Kent, Toronto — quarto pronto para pintar"
-     }
-    },
-    {
-     "file": "kent-07.jpg",
-     "caption": {
-      "en": "Kent, Toronto — open main floor during finishing",
-      "pt": "Kent, Toronto — térreo aberto durante o acabamento"
-     }
-    }
-   ],
-   "notes": "Photos show board, tape and finish through finished, painted rooms, the stair hall and the kitchen. Unpublished in Task 014 final (kept as backup; its photos belong to the six new projects or are superseded)."
   },
   {
    "id": "brule",
