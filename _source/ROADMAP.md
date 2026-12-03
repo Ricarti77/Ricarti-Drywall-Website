@@ -292,3 +292,10 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Production deployment is separated from the domain cutover: (1) merge -> production on the vercel.app address, still noindex, real tests with Production env vars; (2) domain cutover later: add domain in Vercel, change only apex A + www CNAME, then remove noindex + apply redirects.
 - Enquiry failure handling while AWS persistence is deferred: see "Enquiry failure-handling procedure" in the launch plan.
 - WordPress hosting kept active for at least 30 days after launch (rollback path).
+
+## Task 011 — WordPress migration & DNS cutover plan (2026-12-03)
+- WordPress XML export (2026-12-03) covers only 7 pages + 3 posts (base URL 1245637.us16.myftpupload.com); the LIVE site has 64 posts (10 Aug–2 Dec 2026, still auto-publishing). Inventory built from the live sitemap and post pages (read-only). Full WordPress backup (files + DB, 1.04 GB) kept by the owner.
+- 157 redirect rules in vercel.json on preview/task-014-final, tested (pages, posts, archives, feeds, Yoast sitemaps, Elementor/MetForm URLs; unknown URLs stay 404). The 64 post rules are 'proposed' until owner approval; the launch build writes only approved rules (redirects.py --apply).
+- DNS cutover: change ONLY @ A (now 160.153.0.198) and www CNAME (now @) to the values Vercel shows; all other 24 records (Microsoft 365, Resend, SPF, DKIM, DMARC, Google verification, GoDaddy) unchanged; nameservers stay at GoDaddy. Lower TTL to 600 the day before; rollback = restore the two old values. Backup: owner's zone export 2026-12-03.
+- Open: pause the blog auto-publishing before cutover; confirm Search Console domain property access (2 google-site-verification TXT records exist) and export Pages (3 months) to decide which posts to migrate as Journal articles (option B).
+- Observation (not changed): SPF authorises only secureserver.net with -all; Microsoft 365 DKIM + DMARC p=none carry delivery. Optional separate email task.
