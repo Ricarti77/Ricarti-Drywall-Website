@@ -215,7 +215,7 @@
 .rd-ef-link{background:none;border:0;padding:12px 0;font:inherit;font-weight:600;color:var(--ink);border-bottom:1px solid var(--bronze);cursor:pointer}
 .rd-ef [data-path][hidden],.rd-eq-card [data-path][hidden]{display:none!important}
 @media (max-width:640px){.rd-seg,.rd-ef-grid{grid-template-columns:1fr}.rd-ef-btn{width:100%}.rd-seg-o{padding:14px 14px 14px 44px}}
-.rd-ef-ts{margin:8px 0 18px}
+.rd-ef-ts{margin:8px 0 18px;min-height:0}@media (max-width:400px){.rd-ef-ts{display:flex;justify-content:center;margin-left:-8px;margin-right:-8px}}
 @media (prefers-reduced-motion:reduce){.rd-files .bar i{transition:none}}
 </style>
 <script type="application/ld+json">
@@ -438,6 +438,7 @@
 </fieldset>
 <div aria-hidden="true" class="rd-hp"><label for="f-hp">Lasciate vuoto questo campo</label><input autocomplete="off" id="f-hp" name="_honey" tabindex="-1" type="text"/></div>
 <div class="rd-ef-ts"><div class="cf-turnstile" data-action="estimate" data-appearance="interaction-only" data-language="auto" data-refresh-expired="auto" data-retry="auto" data-sitekey="0x4AAAAAAGezJnLCIhHt3IPu" data-size="flexible" data-theme="light"></div></div>
+<script>(function(){var l=(document.documentElement.lang||"en").toLowerCase(),m={"pt-br":"pt-br","pt":"pt-br"},w=document.querySelector(".cf-turnstile");if(w)w.setAttribute("data-language",m[l]||l.split("-")[0]);})();</script>
 <script async="" defer="" src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
 <div class="rd-ef-send">
 <button class="rd-ef-btn" data-cta="estimate-submit" data-cta-loc="estimate-form" id="rd-submit" type="submit"><span data-path="home">Invia la richiesta</span><span data-path="builder">Richiedi i prezzi</span></button>

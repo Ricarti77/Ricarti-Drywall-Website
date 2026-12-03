@@ -217,7 +217,7 @@ CSS = '''
 .rd-ef-link{background:none;border:0;padding:12px 0;font:inherit;font-weight:600;color:var(--ink);border-bottom:1px solid var(--bronze);cursor:pointer}
 .rd-ef [data-path][hidden],.rd-eq-card [data-path][hidden]{display:none!important}
 @media (max-width:640px){.rd-seg,.rd-ef-grid{grid-template-columns:1fr}.rd-ef-btn{width:100%}.rd-seg-o{padding:14px 14px 14px 44px}}
-.rd-ef-ts{margin:8px 0 18px}\n@media (prefers-reduced-motion:reduce){.rd-files .bar i{transition:none}}
+.rd-ef-ts{margin:8px 0 18px;min-height:0}@media (max-width:400px){.rd-ef-ts{display:flex;justify-content:center;margin-left:-8px;margin-right:-8px}}\n@media (prefers-reduced-motion:reduce){.rd-files .bar i{transition:none}}
 '''
 
 def turnstile_widget():
@@ -226,6 +226,8 @@ def turnstile_widget():
     k = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'turnstile.json'))).get('site_key', '').strip()
     if not k: return ''
     return ('<div class="rd-ef-ts"><div class="cf-turnstile" data-sitekey="%s" data-action="estimate" data-theme="light" data-language="auto" data-size="flexible" data-appearance="interaction-only" data-refresh-expired="auto" data-retry="auto"></div></div>\n'
+            '<script>(function(){var l=(document.documentElement.lang||"en").toLowerCase(),m={"pt-br":"pt-br","pt":"pt-br"},w=document.querySelector(".cf-turnstile");'
+            'if(w)w.setAttribute("data-language",m[l]||l.split("-")[0]);})();</script>\n'
             '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' % html.escape(k))
 
 def main():
