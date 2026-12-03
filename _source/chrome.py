@@ -101,7 +101,7 @@ HEADER = '''<div><a class="rd-skip" href="#main">%(skip)s</a></div>
 %(main)s<div class="rd-pm-sub">%(sub)s</div></nav>
 <details class="rd-pm-svcd" open><summary><span>%(svc_l)s</span>%(caret)s</summary><ol class="rd-pm-svc">%(svc)s</ol><a class="rd-pm-all" href="/#services">%(svc_all)s →</a></details>
 <div class="rd-pm-side">
-<img src="/images/menu-mh-480.jpg" alt="" width="480" height="600" loading="lazy" decoding="async">
+<img src="/images/menu-skylight-480.jpg" alt="" width="480" height="600" loading="lazy" decoding="async">
 <address><a href="tel:+16474821139" data-cta="call" data-cta-loc="menu">(647) 482-1139</a><br><a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="menu">cris@ricartidrywall.ca</a></address>
 %(soc_menu)s
 <nav class="rd-mlangs" aria-label="%(lang_l)s">%(langs_s)s</nav>
