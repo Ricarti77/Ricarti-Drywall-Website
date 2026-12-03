@@ -57,7 +57,7 @@ PHOTOS = {
  # Team & work in progress
  'team-stilts-pair': ('09_IMG_1489', 'Two finishers on stilts, taping a ceiling.', '50% 50%'),
  'team-precision-cut': ('05_2026-04-30', 'Prefab drywall, produced by our own crew.', '45% 40%'),
- 'team-working-height': ('09_IMG_2137', 'Working at height, with the room sealed in plastic.', '60% 35%'),
+ 'team-working-height': ('09_IMG_2137', 'Renovation with care: the room sealed against dust before the first board goes up.', '60% 35%'),
  'team-door-opening': ('04_2025-10-30_11_25_00', 'Finisher on stilts at a door opening.', '50% 40%'),
  # Portfolio collections (lightbox + covers)
  'pf-rotunda-scaffold': ('04_IMG_3808', 'Scaffold rising to the rotunda dome.', '50% 35%'),
