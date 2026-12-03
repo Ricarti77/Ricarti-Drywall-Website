@@ -1831,7 +1831,8 @@
   "Professional crews, workplace safety, $5M liability insurance, and documented project scopes.": "Cuadrillas profesionales, seguridad laboral, seguro de responsabilidad de 5 M CAD y alcances de proyecto documentados.",
   "The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and $5M liability insurance before day one.": "El gremio de aislamiento, estructura de acero y drywall para casas unifamiliares, dúplex y bloques de townhouses. Precios a partir de planos, certificado de la WSIB y seguro de 5 M CAD antes del primer día.",
   "Drywall · Insulation · Steel Framing · Architectural Finishing": "Drywall · Aislamiento · Estructura de acero · Acabados arquitectónicos",
-  "<0>Perfection <1>Starts Here!</1></0><2>Premium Drywall, Insulation, Steel Framing &amp; Architectural Finishing.</2>": "<0>Perfection <1>Starts Here!</1></0><2>Drywall, aislamiento, estructura de acero y acabados arquitectónicos de primera calidad.</2>"
+  "<0>Perfection <1>Starts Here!</1></0><2>Premium Drywall, Insulation, Steel Framing &amp; Architectural Finishing.</2>": "<0>Perfection <1>Starts Here!</1></0><2>Drywall, aislamiento, estructura de acero y acabados arquitectónicos de primera calidad.</2>",
+  "Prefab drywall, produced by our own crew.": "Drywall prefabricado, producido por nuestro propio equipo."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2351,7 +2352,8 @@
   "Yes. Ricarti Drywall carries $5 million in commercial general liability insurance and is registered with the WSIB. Builders receive our WSIB clearance certificate and certificate of insurance before work begins.": "Sí. Ricarti Drywall cuenta con un seguro de responsabilidad civil general comercial de 5 millones de CAD y está registrada en el WSIB, el organismo de seguro de accidentes laborales de Ontario. Las constructoras reciben nuestro certificado de conformidad del WSIB y el certificado de seguro antes de empezar la obra.",
   "Professional crews, workplace safety, $5M liability insurance, and documented project scopes.": "Cuadrillas profesionales, seguridad laboral, seguro de responsabilidad de 5 M CAD y alcances de proyecto documentados.",
   "The insulation, steel framing and drywall trade for detached homes, semis and townhouse blocks. Pricing from drawings, WSIB clearance and $5M liability insurance before day one.": "El gremio de aislamiento, estructura de acero y drywall para casas unifamiliares, dúplex y bloques de townhouses. Precios a partir de planos, certificado de la WSIB y seguro de 5 M CAD antes del primer día.",
-  "Drywall · Insulation · Steel Framing · Architectural Finishing": "Drywall · Aislamiento · Estructura de acero · Acabados arquitectónicos"
+  "Drywall · Insulation · Steel Framing · Architectural Finishing": "Drywall · Aislamiento · Estructura de acero · Acabados arquitectónicos",
+  "Prefab drywall, produced by our own crew.": "Drywall prefabricado, producido por nuestro propio equipo."
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS O PLANOS (OPCIONAL)\":\"PLANOS (PDF)\"",
