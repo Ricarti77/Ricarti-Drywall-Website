@@ -18,7 +18,7 @@ RULES = [
     ('/services-ricarti-drywall', '/#services', 'confirmed', 'Services overview -> Services section'),
     ('/projects', '/#projects', 'confirmed', 'Projects page -> Selected projects'),
     ('/contact-us', '/estimate', 'confirmed', 'Contact -> estimate and contact page'),
-    ('/landing-page', '/', 'confirmed', 'Old landing page'),
+    ('/landing-page', '/homeowners', 'confirmed', 'Old landing page (drywall repair & small renovations for homeowners)'),
     # all 65 blog posts from the live post-sitemap.xml (read 2026-12-03); 'proposed' until the owner approves the map
     ('/batt-insulation-installation-service', '/insulation-spray-foam-toronto', 'proposed', 'old blog post (live sitemap 2026-12-03)'),
     ('/professional-drywall-taping-and-finishing', '/drywall-finishing-toronto', 'proposed', 'old blog post (live sitemap 2026-12-03)'),
@@ -91,6 +91,11 @@ RULES = [
     ('/blog', '/journal', 'confirmed', 'Posts page (listed in the live sitemap)'),
     ('/elementor-hf/:slug*', '/', 'confirmed', 'Elementor header/footer templates'),
     ('/feed', '/journal', 'confirmed', 'RSS feed'),
+    ('/comments/feed', '/journal', 'confirmed', 'Comments feed'),
+    ('/elementor-56', '/', 'confirmed', 'Home page internal slug'),
+    ('/metform-form/:slug*', '/estimate', 'confirmed', 'Old form endpoints'),
+    ('/author-sitemap.xml', '/sitemap.xml', 'confirmed', 'Yoast author sitemap'),
+    ('/elementor-hf-sitemap.xml', '/sitemap.xml', 'confirmed', 'Yoast template sitemap'),
     ('/sitemap_index.xml', '/sitemap.xml', 'confirmed', 'Yoast sitemap index'),
     ('/wp-sitemap.xml', '/sitemap.xml', 'confirmed', 'WordPress core sitemap'),
     ('/post-sitemap.xml', '/sitemap.xml', 'confirmed', 'Yoast post sitemap'),
@@ -116,9 +121,9 @@ if __name__ == '__main__':
     for s, d, st, n in RULES:
         print('%-48s -> %-34s %-9s %s' % (s, d, st, n))
     print('destinations missing:', bad or 'none')
-    if '--apply' in sys.argv:
+    if '--apply' in sys.argv or '--preview' in sys.argv:
         if bad: sys.exit('refusing: missing destinations')
         vj = json.load(open(ROOT + 'vercel.json'))
-        vj['redirects'] = expand(RULES)
+        vj['redirects'] = expand(RULES, only_confirmed='--preview' not in sys.argv)  # --preview: include proposed rules, for testing on the preview branch
         json.dump(vj, open(ROOT + 'vercel.json', 'w'), indent=2)
         print('vercel.json: %d redirect rules written' % len(vj['redirects']))
