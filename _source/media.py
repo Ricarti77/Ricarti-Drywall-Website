@@ -127,7 +127,14 @@ def pic(pid, sizes='(max-width: 700px) 80vw, 30vw', eager=False, cls='rd-m-img')
             '<img class="%s" src="/images/m/%s-%d.jpg" srcset="%s" sizes="%s" alt="%s" width="%d" height="%d" style="object-position:%s" %s></picture>'
             % (ss('avif'), sizes, cls, pid, ws[min(1, len(ws) - 1)], ss('jpg'), sizes, esc(alt), ws[-1], round(ws[-1] * h / w), pos, load))
 
+# Editorial captions (owner request 2026-12-03): shown under the photo; the alt text stays descriptive.
+CAPTIONS = {
+ 'team-door-opening': 'The headlamp finds every flaw. We find it first.',
+ 'team-stilts-pair': 'Two finishers, one standard. Ceilings are where a finish proves itself.',
+}
+
 def caption(pid):
+    if pid in CAPTIONS: return esc(CAPTIONS[pid])
     return esc(KEEP[pid][1] if pid in KEEP else PHOTOS[pid][1])
 
 def fig(pid, sizes='(max-width: 700px) 80vw, 25vw', eager=False):
