@@ -1835,7 +1835,10 @@
   "Prefab drywall, produced by our own crew.": "Cartongesso prefabbricato, prodotto dalla nostra squadra.",
   "Renovation with care: the room sealed against dust before the first board goes up.": "Ristrutturazione con cura: la stanza sigillata contro la polvere prima della prima lastra.",
   "The headlamp finds every flaw. We find it first.": "La lampada frontale rivela ogni difetto. Noi lo troviamo prima.",
-  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Due rifinitori, un solo standard. È sul soffitto che una finitura dimostra il suo valore."
+  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Due rifinitori, un solo standard. È sul soffitto che una finitura dimostra il suo valore.",
+  "Foam backer board in a shower, every fastener set with a washer, ready for tile.": "Pannello in schiuma in una doccia, ogni fissaggio con la sua rondella, pronto per le piastrelle.",
+  "Foam board, fastened right: a washer at every screw, ready for tile.": "Pannello in schiuma, fissato a regola d’arte: una rondella a ogni vite, pronto per le piastrelle.",
+  "Boarding an exclusive curved staircase: every sheet shaped to follow the sweep.": "Rivestimento di un’esclusiva scala curva: ogni lastra modellata per seguirne la curva."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2359,7 +2362,10 @@
   "Prefab drywall, produced by our own crew.": "Cartongesso prefabbricato, prodotto dalla nostra squadra.",
   "Renovation with care: the room sealed against dust before the first board goes up.": "Ristrutturazione con cura: la stanza sigillata contro la polvere prima della prima lastra.",
   "The headlamp finds every flaw. We find it first.": "La lampada frontale rivela ogni difetto. Noi lo troviamo prima.",
-  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Due rifinitori, un solo standard. È sul soffitto che una finitura dimostra il suo valore."
+  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Due rifinitori, un solo standard. È sul soffitto che una finitura dimostra il suo valore.",
+  "Foam backer board in a shower, every fastener set with a washer, ready for tile.": "Pannello in schiuma in una doccia, ogni fissaggio con la sua rondella, pronto per le piastrelle.",
+  "Foam board, fastened right: a washer at every screw, ready for tile.": "Pannello in schiuma, fissato a regola d’arte: una rondella a ogni vite, pronto per le piastrelle.",
+  "Boarding an exclusive curved staircase: every sheet shaped to follow the sweep.": "Rivestimento di un’esclusiva scala curva: ogni lastra modellata per seguirne la curva."
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTO O DISEGNI (FACOLTATIVO)\":\"DISEGNI (PDF)\"",

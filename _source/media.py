@@ -8,6 +8,7 @@ PHOTOS = {
  'drywall-skylight-shaft': ('02_IMG_7414', 'Skylight shaft boarded from scaffold, ready for taping.', '50% 35%'),
  'drywall-barrel-dormer': ('02_2025-10-17', 'Barrel-vaulted dormer in moisture-resistant board.', '50% 45%'),
  'drywall-shower-backer': ('02_IMG_9458', 'Tile-backer board in a shower, before tile.', '50% 50%'),
+ 'drywall-shower-foam': ('R02_shower_foam', 'Foam backer board in a shower, every fastener set with a washer, ready for tile.', '50% 50%'),  # cropped copy: blue sheet edge removed
  'drywall-curved-detail': ('02_2025-12-08', 'Installing a curved ceiling detail.', '50% 30%'),
  'drywall-vaulted-skylights': ('02_IMG_8597', 'Long vaulted ceiling with skylights, boarded.', '50% 40%'),
  # Insulation & Spray Foam
@@ -81,7 +82,7 @@ PHOTOS = {
 
 # id: (source video, start s, duration s, HDR?, English caption)
 VIDEOS = {
- 'v-drywall-stair-shaft': ('05 - Architectural Finishing/IMG_9090.MOV', 0, 6.2, False, 'Boarding a tall stair shaft.'),
+ 'v-drywall-stair-shaft': ('05 - Architectural Finishing/IMG_9090.MOV', 0, 6.2, False, 'Boarding an exclusive curved staircase: every sheet shaped to follow the sweep.'),
  'v-finishing-raking-light': ('04 - Taping & Level 5 Finishing/IMG_7491.MOV', 0, 10.8, False, 'Checking a finished wall under raking light.'),
  'v-arch-dome-crew': ('02 - Drywall Systems/Video 2025-10-15, 10 37 47 AM.mov', 0, 8.7, True, 'Crew finishing a domed ceiling from scaffold.'),
  'v-builders-sanding': ('11 – New Project Portfolio/Project 02 – Kingsway Crescent/IMG_6532.MOV', 3, 9, False, 'Sanding with dust extraction, Kingsway Crescent.'),
@@ -129,6 +130,7 @@ def pic(pid, sizes='(max-width: 700px) 80vw, 30vw', eager=False, cls='rd-m-img')
 
 # Editorial captions (owner request 2026-12-03): shown under the photo; the alt text stays descriptive.
 CAPTIONS = {
+ 'drywall-shower-foam': 'Foam board, fastened right: a washer at every screw, ready for tile.',
  'team-door-opening': 'The headlamp finds every flaw. We find it first.',
  'team-stilts-pair': 'Two finishers, one standard. Ceilings are where a finish proves itself.',
 }

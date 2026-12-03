@@ -204,7 +204,7 @@ LEVELS = [('0', 'Board hung. No tape or compound.', 'Temporary walls'), ('1', 'T
           ('4', 'A third coat, sanded smooth.', 'Most painted rooms: flat and eggshell paint'), ('5', 'Level 4 plus a skim coat over the whole surface.', 'Raking light, tall walls, curved walls, glossy or dark paint')]
 
 MEDIA = {
- 'drywall': dict(hero='drywall-skylight-shaft', photos=['drywall-barrel-dormer', 'drywall-shower-backer', 'drywall-curved-detail', 'drywall-vaulted-skylights'], video='v-drywall-stair-shaft'),
+ 'drywall': dict(hero='drywall-skylight-shaft', photos=['drywall-barrel-dormer', 'drywall-shower-foam', 'drywall-curved-detail', 'drywall-vaulted-skylights'], video='v-drywall-stair-shaft'),
  'insulation': dict(hero='insulation-foam-basement', photos=['insulation-foam-joists', 'insulation-foam-room', 'insulation-walls-joists', 'insulation-foam-steel-grid']),
  'finishing': dict(hero='finishing-vault-skylights', photos=['finishing-stilts-skim', 'finishing-pole-sanding', 'finishing-skylight-vault', 'finishing-tray-ceiling'], video='v-finishing-raking-light'),
  'architectural': dict(hero='arch-sunburst-ceiling', photos=['arch-groin-vault', 'arch-quatrefoil', 'arch-curved-stair', 'arch-curve-measure'], video='v-arch-dome-crew'),

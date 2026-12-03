@@ -1835,7 +1835,10 @@
   "Prefab drywall, produced by our own crew.": "Gypse préfabriqué, produit par notre propre équipe.",
   "Renovation with care: the room sealed against dust before the first board goes up.": "Rénovation soignée : la pièce isolée contre la poussière avant le premier panneau.",
   "The headlamp finds every flaw. We find it first.": "La lampe frontale révèle chaque défaut. Nous le trouvons avant elle.",
-  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Deux finisseurs, une seule exigence. C’est au plafond qu’une finition fait ses preuves."
+  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Deux finisseurs, une seule exigence. C’est au plafond qu’une finition fait ses preuves.",
+  "Foam backer board in a shower, every fastener set with a washer, ready for tile.": "Panneau de mousse dans une douche, chaque fixation posée avec sa rondelle, prêt pour la céramique.",
+  "Foam board, fastened right: a washer at every screw, ready for tile.": "Panneau de mousse, fixé dans les règles : une rondelle à chaque vis, prêt pour la céramique.",
+  "Boarding an exclusive curved staircase: every sheet shaped to follow the sweep.": "Habillage d’un escalier courbe d’exception : chaque panneau façonné pour épouser la courbe."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2359,7 +2362,10 @@
   "Prefab drywall, produced by our own crew.": "Gypse préfabriqué, produit par notre propre équipe.",
   "Renovation with care: the room sealed against dust before the first board goes up.": "Rénovation soignée : la pièce isolée contre la poussière avant le premier panneau.",
   "The headlamp finds every flaw. We find it first.": "La lampe frontale révèle chaque défaut. Nous le trouvons avant elle.",
-  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Deux finisseurs, une seule exigence. C’est au plafond qu’une finition fait ses preuves."
+  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Deux finisseurs, une seule exigence. C’est au plafond qu’une finition fait ses preuves.",
+  "Foam backer board in a shower, every fastener set with a washer, ready for tile.": "Panneau de mousse dans une douche, chaque fixation posée avec sa rondelle, prêt pour la céramique.",
+  "Foam board, fastened right: a washer at every screw, ready for tile.": "Panneau de mousse, fixé dans les règles : une rondelle à chaque vis, prêt pour la céramique.",
+  "Boarding an exclusive curved staircase: every sheet shaped to follow the sweep.": "Habillage d’un escalier courbe d’exception : chaque panneau façonné pour épouser la courbe."
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"PHOTOS OU PLANS (FACULTATIF)\":\"PLANS (PDF)\"",

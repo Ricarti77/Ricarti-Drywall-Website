@@ -1835,7 +1835,10 @@
   "Prefab drywall, produced by our own crew.": "Drywall prefabricado, producido por nuestro propio equipo.",
   "Renovation with care: the room sealed against dust before the first board goes up.": "Renovación con cuidado: la habitación sellada contra el polvo antes de la primera placa.",
   "The headlamp finds every flaw. We find it first.": "La linterna revela cada imperfección. Nosotros la encontramos primero.",
-  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Dos acabadores, un solo estándar. Es en el techo donde un acabado demuestra lo que vale."
+  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Dos acabadores, un solo estándar. Es en el techo donde un acabado demuestra lo que vale.",
+  "Foam backer board in a shower, every fastener set with a washer, ready for tile.": "Placa de espuma en una ducha, cada fijación con su arandela, lista para el azulejo.",
+  "Foam board, fastened right: a washer at every screw, ready for tile.": "Placa de espuma, bien fijada: una arandela en cada tornillo, lista para el azulejo.",
+  "Boarding an exclusive curved staircase: every sheet shaped to follow the sweep.": "Revistiendo una escalera curva exclusiva: cada placa moldeada para seguir la curva."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2359,7 +2362,10 @@
   "Prefab drywall, produced by our own crew.": "Drywall prefabricado, producido por nuestro propio equipo.",
   "Renovation with care: the room sealed against dust before the first board goes up.": "Renovación con cuidado: la habitación sellada contra el polvo antes de la primera placa.",
   "The headlamp finds every flaw. We find it first.": "La linterna revela cada imperfección. Nosotros la encontramos primero.",
-  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Dos acabadores, un solo estándar. Es en el techo donde un acabado demuestra lo que vale."
+  "Two finishers, one standard. Ceilings are where a finish proves itself.": "Dos acabadores, un solo estándar. Es en el techo donde un acabado demuestra lo que vale.",
+  "Foam backer board in a shower, every fastener set with a washer, ready for tile.": "Placa de espuma en una ducha, cada fijación con su arandela, lista para el azulejo.",
+  "Foam board, fastened right: a washer at every screw, ready for tile.": "Placa de espuma, bien fijada: una arandela en cada tornillo, lista para el azulejo.",
+  "Boarding an exclusive curved staircase: every sheet shaped to follow the sweep.": "Revistiendo una escalera curva exclusiva: cada placa moldeada para seguir la curva."
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS O PLANOS (OPCIONAL)\":\"PLANOS (PDF)\"",
