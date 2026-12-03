@@ -88,7 +88,7 @@ VIDEOS = {
  'v-builders-sanding': ('11 – New Project Portfolio/Project 02 – Kingsway Crescent/IMG_6532.MOV', 3, 9, False, 'Sanding with dust extraction, Kingsway Crescent.'),
  'v-home-protection': ('11 – New Project Portfolio/Project 02 – Kingsway Crescent/IMG_5594.MOV', 0, 7, False, 'Rooms sealed and floors protected during finishing, Kingsway Crescent.'),
  'v-framing-steel-walk': ('11 – New Project Portfolio/Project 03 – Country Heights/IMG_3141.mov', 2, 8, False, 'Walking a steel-framed floor, Country Heights.'),
- 'v-team-taping': ('04 - Taping & Level 5 Finishing/Video 2025-12-09, 11 58 09 AM.mov', 0, 10, True, 'Taping a ceiling joint.'),
+ 'v-team-taping': ('04 - Taping & Level 5 Finishing/Video 2025-12-09, 11 58 09 AM.mov', 0, 10, True, 'Ceilings show everything. That is why we never rush them.'),
 }
 
 # Existing site photos kept on service pages (already translated): (file, alt, caption)

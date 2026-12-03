@@ -66,7 +66,7 @@ T = {
  'Boarding an exclusive curved staircase: every sheet shaped to follow the sweep.': ('Revestindo uma escada curva exclusiva: cada placa moldada para acompanhar a curva.', 'Revistiendo una escalera curva exclusiva: cada placa moldeada para seguir la curva.', 'Habillage d’un escalier courbe d’exception : chaque panneau façonné pour épouser la courbe.', 'Rivestimento di un’esclusiva scala curva: ogni lastra modellata per seguirne la curva.'),
  'Checking a finished wall under raking light.': ('Conferindo uma parede acabada sob luz rasante.', 'Revisando una pared terminada bajo luz rasante.', 'Vérification d’un mur fini sous lumière rasante.', 'Controllo di una parete finita in luce radente.'),
  'Crew finishing a domed ceiling from scaffold.': ('Equipe fazendo o acabamento de um teto em cúpula a partir do andaime.', 'Equipo acabando un techo abovedado desde el andamio.', 'Équipe effectuant la finition d’un plafond en coupole depuis l’échafaudage.', 'Squadra che rifinisce un soffitto a cupola dal ponteggio.'),
- 'Taping a ceiling joint.': ('Aplicando fita numa junta do teto.', 'Encintando una junta del techo.', 'Tirage d’un joint de plafond.', 'Stuccatura di un giunto del soffitto.'),
+ 'Ceilings show everything. That is why we never rush them.': ('O teto mostra tudo. Por isso nunca o fazemos com pressa.', 'El techo lo muestra todo. Por eso nunca lo hacemos con prisa.', 'Un plafond montre tout. C’est pourquoi nous ne le bâclons jamais.', 'Il soffitto mostra tutto. Per questo non lo facciamo mai di fretta.'),
  # interface and section text
  'Pause video': ('Pausar vídeo', 'Pausar vídeo', 'Mettre la vidéo en pause', 'Metti in pausa il video'),
  'Play video': ('Reproduzir vídeo', 'Reproducir vídeo', 'Lire la vidéo', 'Riproduci il video'),
