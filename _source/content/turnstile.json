@@ -1,0 +1,4 @@
+{
+ "site_key": "",
+ "note": "Cloudflare Turnstile PUBLIC site key. Empty = widget off. The secret key goes only into Vercel (TURNSTILE_SECRET_KEY)."
+}

@@ -1,5 +1,7 @@
 """For Homeowners — premium landing page (Task 006). All text is plain markup so the translation memory can localize it (PT now; ES/FR later)."""
 import media
+# Google review quote hidden until GBP support case 7-3682000042514 is resolved (owner, 2026-12-03). Kept here:
+HIDDEN_REVIEW = '<blockquote class="rd-b-quote"><p>“Not only was the dry wall installed perfectly they also repaired a lath and plaster wall. Would highly recommend them.”</p><footer>JENNIFER PETURSSON · GOOGLE REVIEW</footer></blockquote>\n'
 SERVICES = [
  ('Home renovations &amp; drywall installation', 'New walls and ceilings for renovations and additions, hung and finished to match the rest of your home.', '/drywall-installation-toronto'),
  ('Basement finishing', 'Framing, insulation for warmth and quiet, moisture-resistant drywall and bulkheads, finished ready for paint.', '/metal-stud-framing-toronto'),
@@ -78,7 +80,6 @@ def body():
 <div class="rd-h-why-img">
 <div class="rd-h-pair"><figure>%(before)s<figcaption class="rd-cap">Before · Elderwood — the arched window wall in framing.</figcaption></figure>
 <figure>%(after)s<figcaption class="rd-cap">After · the same wall — boarded, with the arch formed and taped.</figcaption></figure></div>
-<blockquote class="rd-b-quote"><p>“Not only was the dry wall installed perfectly they also repaired a lath and plaster wall. Would highly recommend them.”</p><footer>JENNIFER PETURSSON · GOOGLE REVIEW</footer></blockquote>
 </div>
 </div>
 </section>

@@ -284,3 +284,11 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Rule: NO further visual or content changes to the Hero Section without the owner's explicit approval.
 - Backups kept: preview/hero-final-b (one ceiling, three stages) and preview/hero-final-c (site film); original Concept D hero rebuildable with RD_HERO2=d.
 - Not merged into Concept D or main; production unchanged.
+
+## Final pre-launch phase (owner, 2026-12-03) — target Saturday 5 Dec 2026, subject to validation
+- Historical Google reviews HIDDEN sitewide (homepage, Reviews, Builders, Homeowners) until Google resolves GBP support case 7-3682000042514; content kept in pages.py (REVIEWS, SHOW_REVIEWS), builders_page.py / homeowners_page.py (HIDDEN_REVIEW). No review count or rating published. Google Business Profiles are not to be modified.
+- Cloudflare Turnstile approved as a pre-launch requirement. Code ready and inactive: widget renders when content/turnstile.json has the public site key; /api/enquiry verifies when Vercel has TURNSTILE_SECRET_KEY (optional RD_TURNSTILE_HOSTNAMES). Cloudflare outage -> enquiry accepted and flagged "[Security check unavailable]"; missing/failed check -> refused with a translated message.
+- Redirect map prepared from the live sitemap (read-only, 2026-12-03): 6 pages + /blog + 65 posts -> service pages / Journal (build/redirects.py, posts 'proposed' until owner approval). Applied only at the domain cutover.
+- Production deployment is separated from the domain cutover: (1) merge -> production on the vercel.app address, still noindex, real tests with Production env vars; (2) domain cutover later: add domain in Vercel, change only apex A + www CNAME, then remove noindex + apply redirects.
+- Enquiry failure handling while AWS persistence is deferred: see "Enquiry failure-handling procedure" in the launch plan.
+- WordPress hosting kept active for at least 30 days after launch (rollback path).

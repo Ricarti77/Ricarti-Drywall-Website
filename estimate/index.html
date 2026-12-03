@@ -215,6 +215,7 @@
 .rd-ef-link{background:none;border:0;padding:12px 0;font:inherit;font-weight:600;color:var(--ink);border-bottom:1px solid var(--bronze);cursor:pointer}
 .rd-ef [data-path][hidden],.rd-eq-card [data-path][hidden]{display:none!important}
 @media (max-width:640px){.rd-seg,.rd-ef-grid{grid-template-columns:1fr}.rd-ef-btn{width:100%}.rd-seg-o{padding:14px 14px 14px 44px}}
+.rd-ef-ts{margin:8px 0 18px}
 @media (prefers-reduced-motion:reduce){.rd-files .bar i{transition:none}}
 </style>
 <script type="application/ld+json">
@@ -467,31 +468,31 @@
       check: 'Please check the highlighted fields.', type: 'File type not accepted. Use PDF, JPG, PNG, WebP or HEIC.', size: 'This file is larger than 50 MB.',
       many: 'You can attach up to 20 files.', total: 'The files add up to more than 200 MB. Please send fewer or smaller files.', dup: 'This file is already in the list.', empty: 'This file is empty.',
       remove: 'Remove', ready: 'Ready', waiting: 'Will not be uploaded', uploading: 'Uploading… %p%', uploaded: 'Uploaded', upfail: 'Upload failed',
-      upmsg: 'Uploading file %i of %n…', sending: 'Sending your enquiry…', upErr: '“%f” could not be uploaded.', sendErr: 'We could not send your enquiry.', netErr: 'The connection was interrupted.', unk: 'We could not confirm that your enquiry arrived (reference %r).',
+      upmsg: 'Uploading file %i of %n…', sending: 'Sending your enquiry…', upErr: '“%f” could not be uploaded.', sendErr: 'We could not send your enquiry.', captcha: 'Please complete the security check just above the button, then send again.', netErr: 'The connection was interrupted.', unk: 'We could not confirm that your enquiry arrived (reference %r).',
       files: '%n file(s) received in private storage.', removed: '%f removed.', added: '%n file(s) added.' },
     pt: { req: 'Preencha este campo.', email: 'Informe um e-mail válido, por exemplo nome@exemplo.com.', phone: 'Informe um telefone válido.',
       check: 'Verifique os campos destacados.', type: 'Tipo de arquivo não aceito. Use PDF, JPG, PNG, WebP ou HEIC.', size: 'Este arquivo tem mais de 50 MB.',
       many: 'Você pode anexar até 20 arquivos.', total: 'Os arquivos somam mais de 200 MB. Envie menos arquivos ou arquivos menores.', dup: 'Este arquivo já está na lista.', empty: 'Este arquivo está vazio.',
       remove: 'Remover', ready: 'Pronto', waiting: 'Não será enviado', uploading: 'Enviando… %p%', uploaded: 'Enviado', upfail: 'Falha no envio',
-      upmsg: 'Enviando arquivo %i de %n…', sending: 'Enviando sua solicitação…', upErr: 'Não foi possível enviar “%f”.', sendErr: 'Não foi possível enviar sua solicitação.', netErr: 'A conexão foi interrompida.', unk: 'Não conseguimos confirmar se a sua solicitação chegou (referência %r).',
+      upmsg: 'Enviando arquivo %i de %n…', sending: 'Enviando sua solicitação…', upErr: 'Não foi possível enviar “%f”.', sendErr: 'Não foi possível enviar sua solicitação.', captcha: 'Conclua a verificação de segurança logo acima do botão e envie novamente.', netErr: 'A conexão foi interrompida.', unk: 'Não conseguimos confirmar se a sua solicitação chegou (referência %r).',
       files: '%n arquivo(s) recebido(s) em armazenamento privado.', removed: '%f removido.', added: '%n arquivo(s) adicionado(s).' },
     es: { req: 'Complete este campo.', email: 'Ingrese un correo electrónico válido, por ejemplo nombre@ejemplo.com.', phone: 'Ingrese un número de teléfono válido.',
       check: 'Revise los campos resaltados.', type: 'Tipo de archivo no aceptado. Use PDF, JPG, PNG, WebP o HEIC.', size: 'Este archivo supera los 50 MB.',
       many: 'Puede adjuntar hasta 20 archivos.', total: 'Los archivos suman más de 200 MB. Envíe menos archivos o archivos más pequeños.', dup: 'Este archivo ya está en la lista.', empty: 'Este archivo está vacío.',
       remove: 'Quitar', ready: 'Listo', waiting: 'No se subirá', uploading: 'Subiendo… %p%', uploaded: 'Subido', upfail: 'Error al subir',
-      upmsg: 'Subiendo archivo %i de %n…', sending: 'Enviando su solicitud…', upErr: 'No se pudo subir “%f”.', sendErr: 'No pudimos enviar su solicitud.', netErr: 'Se interrumpió la conexión.', unk: 'No pudimos confirmar si su solicitud llegó (referencia %r).',
+      upmsg: 'Subiendo archivo %i de %n…', sending: 'Enviando su solicitud…', upErr: 'No se pudo subir “%f”.', sendErr: 'No pudimos enviar su solicitud.', captcha: 'Complete la verificación de seguridad justo encima del botón y vuelva a enviar.', netErr: 'Se interrumpió la conexión.', unk: 'No pudimos confirmar si su solicitud llegó (referencia %r).',
       files: '%n archivo(s) recibido(s) en almacenamiento privado.', removed: '%f quitado.', added: '%n archivo(s) agregado(s).' },
     fr: { req: 'Veuillez remplir ce champ.', email: 'Veuillez entrer une adresse courriel valide, par exemple nom@exemple.com.', phone: 'Veuillez entrer un numéro de téléphone valide.',
       check: 'Veuillez vérifier les champs indiqués.', type: 'Type de fichier non accepté. Utilisez PDF, JPG, PNG, WebP ou HEIC.', size: 'Ce fichier dépasse 50 Mo.',
       many: 'Vous pouvez joindre jusqu’à 20 fichiers.', total: 'Les fichiers dépassent 200 Mo au total. Envoyez moins de fichiers ou des fichiers plus légers.', dup: 'Ce fichier est déjà dans la liste.', empty: 'Ce fichier est vide.',
       remove: 'Retirer', ready: 'Prêt', waiting: 'Ne sera pas téléversé', uploading: 'Téléversement… %p %', uploaded: 'Téléversé', upfail: 'Échec du téléversement',
-      upmsg: 'Téléversement du fichier %i sur %n…', sending: 'Envoi de votre demande…', upErr: 'Impossible de téléverser « %f ».', sendErr: 'Nous n’avons pas pu envoyer votre demande.', netErr: 'La connexion a été interrompue.', unk: 'Nous n’avons pas pu confirmer la réception de votre demande (référence %r).',
+      upmsg: 'Téléversement du fichier %i sur %n…', sending: 'Envoi de votre demande…', upErr: 'Impossible de téléverser « %f ».', sendErr: 'Nous n’avons pas pu envoyer votre demande.', captcha: 'Veuillez effectuer la vérification de sécurité juste au-dessus du bouton, puis renvoyer.', netErr: 'La connexion a été interrompue.', unk: 'Nous n’avons pas pu confirmer la réception de votre demande (référence %r).',
       files: '%n fichier(s) reçu(s) en stockage privé.', removed: '%f retiré.', added: '%n fichier(s) ajouté(s).' },
     it: { req: 'Compilate questo campo.', email: 'Inserite un indirizzo email valido, ad esempio nome@esempio.com.', phone: 'Inserite un numero di telefono valido.',
       check: 'Controllate i campi evidenziati.', type: 'Tipo di file non accettato. Usate PDF, JPG, PNG, WebP o HEIC.', size: 'Questo file supera i 50 MB.',
       many: 'Potete allegare fino a 20 file.', total: 'I file superano in totale i 200 MB. Inviate meno file o file più leggeri.', dup: 'Questo file è già nell’elenco.', empty: 'Questo file è vuoto.',
       remove: 'Rimuovi', ready: 'Pronto', waiting: 'Non verrà caricato', uploading: 'Caricamento… %p%', uploaded: 'Caricato', upfail: 'Caricamento non riuscito',
-      upmsg: 'Caricamento del file %i di %n…', sending: 'Invio della richiesta…', upErr: 'Impossibile caricare “%f”.', sendErr: 'Non è stato possibile inviare la richiesta.', netErr: 'La connessione si è interrotta.', unk: 'Non è stato possibile confermare se la richiesta è arrivata (riferimento %r).',
+      upmsg: 'Caricamento del file %i di %n…', sending: 'Invio della richiesta…', upErr: 'Impossibile caricare “%f”.', sendErr: 'Non è stato possibile inviare la richiesta.', captcha: 'Completi la verifica di sicurezza appena sopra il pulsante, poi invii di nuovo.', netErr: 'La connessione si è interrotta.', unk: 'Non è stato possibile confermare se la richiesta è arrivata (riferimento %r).',
       files: '%n file ricevuti in archiviazione privata.', removed: '%f rimosso.', added: '%n file aggiunti.' }
   };
   var L = T[LG] || T.en;
@@ -630,6 +631,8 @@
     if (form.elements._honey.value) return;                          // bots: nothing is sent, nothing is shown
     var bad = validate();
     if (bad.length) { say(L.check); bad[0].focus(); return; }
+    var tsBox = form.querySelector('.cf-turnstile'), tsIn = form.querySelector('input[name="cf-turnstile-response"]');
+    if (tsBox && (!tsIn || !tsIn.value)) { fail(L.captcha); return; }
     enquiryId = enquiryId || newId();
     lock(true);
     ready.then(function () {
@@ -644,6 +647,7 @@
       lock(false); say('');
       if (x && x.file) fail(fmt(L.upErr, { f: x.file.file.name }));
       else if (x && x.net) { if (window.console) console.warn('[enquiry] delivery status unknown', x.detail || ''); fail(fmt(L.unk, { r: enquiryId }), true); }
+      else if (x && x.server === 'captcha') { try { window.turnstile && window.turnstile.reset(); } catch (e2) {} fail(L.captcha); }
       else { if (window.console) console.warn('[enquiry] delivery refused', x && x.server); fail(L.sendErr); }
     });
   });
@@ -667,6 +671,8 @@
       attachments: stored, attachments_not_received: notUp,
       crm: { provider: (window.RD_CRM || {}).provider || 'gohighlevel', connected: false }
     };
+    var tsEl = form.querySelector('input[name="cf-turnstile-response"]');
+    if (tsEl) payload.turnstile = tsEl.value;
     payload._honey = form.elements._honey.value;
     payload.elapsed_ms = Date.now() - T0;
     // Our own server function validates it and emails it to the office through our email provider (Resend).

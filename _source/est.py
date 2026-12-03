@@ -5,7 +5,7 @@ endpoint, so the page only shows success when the service confirms it. Files go 
 short-lived presigned URLs issued by /api/uploads/sign — only when that store has been created and switched on
 (see /api/uploads/config). Until then the page says so plainly and sends the enquiry without the files.
 """
-import os, sys, html
+import os, html, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build, chrome, pages
 
@@ -111,7 +111,7 @@ BODY = '''
 
 <div class="rd-hp" aria-hidden="true"><label for="f-hp">Leave this field empty</label><input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
 
-<div class="rd-ef-send">
+%(turnstile)s<div class="rd-ef-send">
 <button type="submit" class="rd-ef-btn" id="rd-submit" data-cta="estimate-submit" data-cta-loc="estimate-form"><span data-path="home">Send enquiry</span><span data-path="builder">Request pricing</span></button>
 <p class="rd-hint">By sending, you agree to the use of your details described above.</p>
 </div>
@@ -217,8 +217,16 @@ CSS = '''
 .rd-ef-link{background:none;border:0;padding:12px 0;font:inherit;font-weight:600;color:var(--ink);border-bottom:1px solid var(--bronze);cursor:pointer}
 .rd-ef [data-path][hidden],.rd-eq-card [data-path][hidden]{display:none!important}
 @media (max-width:640px){.rd-seg,.rd-ef-grid{grid-template-columns:1fr}.rd-ef-btn{width:100%}.rd-seg-o{padding:14px 14px 14px 44px}}
-@media (prefers-reduced-motion:reduce){.rd-files .bar i{transition:none}}
+.rd-ef-ts{margin:8px 0 18px}\n@media (prefers-reduced-motion:reduce){.rd-files .bar i{transition:none}}
 '''
+
+def turnstile_widget():
+    # Cloudflare Turnstile: rendered only when content/turnstile.json holds the PUBLIC site key.
+    import json
+    k = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'turnstile.json'))).get('site_key', '').strip()
+    if not k: return ''
+    return ('<div class="rd-ef-ts"><div class="cf-turnstile" data-sitekey="%s" data-theme="light" data-language="auto" data-size="flexible" data-appearance="interaction-only"></div></div>\n'
+            '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' % html.escape(k))
 
 def main():
     body = BODY % dict(
@@ -226,7 +234,8 @@ def main():
         htimes='\n'.join(opt(v, t) for v, t in HTIMES),
         btimes='\n'.join(opt(v, t) for v, t in BTIMES),
         services='\n'.join(chk('services', v, t, p) for v, t, p in SERVICES),
-        soc=chrome.social_row('estimate'))
+        soc=chrome.social_row('estimate'),
+        turnstile=turnstile_widget())
     js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'estimate.js')).read()
     body = body + '<script>\n' + js + '\n</script>\n'
     build.write_page('/estimate', 'Request an estimate or send drawings | Ricarti Drywall',

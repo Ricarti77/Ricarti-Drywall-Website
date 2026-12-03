@@ -1,5 +1,7 @@
 """For Builders — premium B2B landing page (Task 005)."""
 import media
+# Google review quote hidden until GBP support case 7-3682000042514 is resolved (owner, 2026-12-03). Kept here:
+HIDDEN_REVIEW = '<blockquote class="rd-b-quote"><p>“We’ve used Ricarti for a number of projects already, and have been pleased with the work.”</p><footer>ADAM TABAC · GOOGLE REVIEW</footer></blockquote>\n'
 FAQ = [
  ('Do you supply materials or labour only?', 'Either. We price supply-and-install or labour only, and say which on the quote.'),
  ('Can you run several houses at once?', 'Yes. Tell us your phasing and we will staff to it.'),
@@ -66,7 +68,6 @@ def body():
 <header class="rd-exp-head"><div><p class="rd-kicker">Why builders choose Ricarti</p><h2 id="why-h" class="rd-h2">A Partner You Can <em>Build With.</em></h2></div>
 <p class="rd-lede">More than a drywall subcontractor: one accountable team for insulation, drywall and architectural finishing, from drawings to paint-ready handover.</p></header>
 <ol class="rd-b-grid">%(strengths)s</ol>
-<blockquote class="rd-b-quote"><p>“We’ve used Ricarti for a number of projects already, and have been pleased with the work.”</p><footer>ADAM TABAC · GOOGLE REVIEW</footer></blockquote>
 </section>
 
 <section class="rd-wrap rd-sec" aria-labelledby="caps-h">

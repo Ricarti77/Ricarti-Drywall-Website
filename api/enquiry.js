@@ -10,6 +10,7 @@ import { build } from './_lib/email.js';
 import { sendMail as graphSend, configured as graphConfigured } from './_lib/graph.js';
 import { send as resendSend, configured as resendConfigured, officeAddress } from './_lib/resend.js';
 import { buildAck } from './_lib/ack.js';
+import { verifyTurnstile } from './_lib/turnstile.js';
 
 const provider = () => (String(process.env.MAIL_PROVIDER || 'resend').trim().toLowerCase() === 'graph' ? 'graph' : 'resend');
 const switchedOff = () => String(process.env.RD_ENQUIRY_ENABLED || '').trim().toLowerCase() === 'false';
@@ -44,6 +45,12 @@ export default async function handler(req, res, deps = {}) {
   if (rateLimited(clientKey(req))) return reply(res, 429, 'failed', data.id, 'rate-limited');
   const flags = spamSignals(data, Number(b.elapsed_ms));
   if (flags.tooFast) return reply(res, 400, 'failed', data.id, 'too-fast');
+
+  // Cloudflare Turnstile (active only once TURNSTILE_SECRET_KEY is set in Vercel).
+  const ipHdr = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ts = await (deps.verifyTurnstile || verifyTurnstile)(b.turnstile, ipHdr);
+  if (ts.result === 'fail') { console.log(JSON.stringify({ ref: data.id, event: 'captcha', code: ts.code })); return reply(res, 403, 'failed', data.id, 'captcha'); }
+  if (ts.result === 'unverified') flags.captchaUnverified = true;
 
   const rec = record(data, { channel: mailer === 'graph' ? 'microsoft-graph' : 'resend' });
   const mail = build(rec, flags);

@@ -13,6 +13,10 @@ import hero_final
 OUT = build.OUT
 GMAPS = 'https://www.google.com/maps/search/?api=1&query=Ricarti+Drywall+Toronto'
 
+# Historical Google reviews: HIDDEN until Google resolves GBP support case 7-3682000042514 (owner, 2026-12-03).
+# Content kept here unchanged. Set SHOW_REVIEWS = True to restore the homepage section and the quotes on /reviews.
+SHOW_REVIEWS = False
+
 REVIEWS = [
  ('Ioana Popa', 'He completed everything on time and on budget, and the end result was flawless.'),
  ('Jennifer Petursson', 'Not only was the dry wall installed perfectly they also repaired a lath and plaster wall. Would highly recommend them.'),
@@ -301,12 +305,7 @@ def home():
 </div>
 </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="reviews-h">
-<div class="rd-sec-head"><div><p class="rd-kicker">Client words</p><h2 id="reviews-h" class="rd-h2">In their words, not ours.</h2></div><p class="rd-sec-links"><a class="rd-link" href="/reviews">All reviews</a><a class="rd-link" href="%(gmaps)s" rel="noopener">See us on Google</a></p></div>
-<blockquote class="rd-pull"><p>“%(q0)s”</p><footer>%(n0)s · GOOGLE REVIEW</footer></blockquote>
-<div class="rd-quotes rd-scroll">%(quotes)s</div>
-</section>
-
+%(reviews_sec)s
 <section class="rd-wrap rd-sec" aria-labelledby="journal-h">
 <div class="rd-sec-head"><div><p class="rd-kicker">The Journal</p><h2 id="journal-h" class="rd-h2">Know what you are <em>paying for.</em></h2></div><p class="rd-sec-links"><a class="rd-link" href="/journal">All articles</a></p></div>
 <div class="rd-cards rd-scroll">%(cards)s</div>
@@ -326,6 +325,7 @@ def home():
            kent2=img('mh-scaffold-oculus.jpg', 'Scaffold rising to a stained-glass oculus in a boarded shaft, Mississauga Heights'),
            stanton=img('notes-ew-insul.jpg', 'Insulated walls under a steel ceiling grid, before board, Elderwood'),
            thompson=img('onsite-mh.jpg', 'Finisher on stilts taping a ceiling joint, Mississauga Heights'),
+           reviews_sec=(HOME_REVIEWS % dict(gmaps=GMAPS, q0=REVIEWS[0][1], n0=REVIEWS[0][0].upper(), quotes=quotes)) if SHOW_REVIEWS else '',
            q0=REVIEWS[0][1], n0=REVIEWS[0][0].upper(), expertise=expertise, portfolio=portfolio.section(), cards=''.join(card(a) for a in ARTICLES[:3]),
            quotes=quotes, gmaps=GMAPS, faq=faq_html())
     body += closing() + hero_final.js()
@@ -339,6 +339,8 @@ def home():
 FOUNDER_NOTE = '<section class="rd-wrap rd-sec" aria-labelledby="founder-h">\n<div class="rd-letter">\n<figure style="margin:0">%(thompson)s<figcaption class="rd-cap">On site at Mississauga Heights.</figcaption></figure>\n<div class="rd-founder">\n<p class="rd-kicker" id="founder-h">A note from the founder</p>\n<p class="rd-f-lead">From my earliest days as a drywall installer, I understood that I was building more than walls and ceilings. Behind every project was someone’s vision, someone’s investment, and often a family’s dream.</p>\n<p>That understanding shaped the way I work — with dedication, respect, an uncompromising attention to detail, and the quiet satisfaction of knowing that we had helped bring another dream to life.</p>\n<p>Over the years, Ricarti Drywall has grown, but the values that inspired its beginning have never changed.</p>\n<p>Today, as I drive through the neighbourhoods of Toronto and beyond, I take great pride in seeing the homes and buildings we have helped create. <em class="rd-f-em">In every one of them, we have left a little piece of who we are.</em></p>\n<p>To me, that is the true measure of our success. Not simply how many projects we have completed, but the legacy of craftsmanship, trust and dedication we leave behind.</p>\n<p class="rd-f-slogan">Perfection Starts Here!</p>\n<div class="rd-f-sign"><p class="rd-sig">Cris Ricarti</p><p class="rd-f-role">Founder &amp; Owner, Ricarti Drywall · <a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a></p></div>\n</div>\n</div>\n</section>\n'
 # Owner note (old draft, superseded by FOUNDER_NOTE): hidden until Cris writes or approves the wording (it was a draft).
 OWNER_NOTE = '<section class="rd-wrap rd-sec" aria-label="From the owner">\n<div class="rd-letter">\n<figure style="margin:0">%(thompson)s<figcaption class="rd-cap">On site at Mississauga Heights.</figcaption></figure>\n<div style="max-width:680px">\n<p class="rd-kicker">A note from the owner</p>\n<blockquote>[Draft — rewrite in your own words.] I want to be judged on the last coat, not the quote. Every house we finish carries our name, so I walk every room with you before we leave, and I tell you plainly if a wall needs more work than you were told.</blockquote>\n<p class="rd-sig">Cris</p>\n<p style="margin:0;font-size:14px">Cris Ricarti · Owner, Ricarti Drywall · <a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a></p>\n</div>\n</div>\n</section>\n'
+
+HOME_REVIEWS = '<section class="rd-wrap rd-sec" aria-labelledby="reviews-h">\n<div class="rd-sec-head"><div><p class="rd-kicker">Client words</p><h2 id="reviews-h" class="rd-h2">In their words, not ours.</h2></div><p class="rd-sec-links"><a class="rd-link" href="/reviews">All reviews</a><a class="rd-link" href="%(gmaps)s" rel="noopener">See us on Google</a></p></div>\n<blockquote class="rd-pull"><p>“%(q0)s”</p><footer>%(n0)s · GOOGLE REVIEW</footer></blockquote>\n<div class="rd-quotes rd-scroll">%(quotes)s</div>\n</section>\n'
 
 def closing():
     return ('<section class="rd-band rd-closing" aria-labelledby="close-h"><div><img class="rd-mark" src="/images/lockup-plaster-refined.png" alt="" width="193" height="38" loading="lazy">'
@@ -465,15 +467,16 @@ def reviews():
 <section style="padding-top:clamp(48px,7vw,96px)">
 <p class="rd-kicker">Reviews</p>
 <h1 class="rd-h2" style="font-size:clamp(44px,6vw,88px);max-width:1000px">What our clients say about the <em>finished walls.</em></h1>
-<p class="rd-lede" style="margin-top:28px;max-width:640px">Homeowners and builders across Toronto and the GTA, in their own words. These reviews come from our Google Business Profile.</p>
+%s
 </section>
-<blockquote class="rd-pull" style="border-top:1px solid var(--hair);margin-top:56px"><p>“%s”</p><footer>%s · GOOGLE REVIEW</footer></blockquote>
-<div class="rd-quotes" style="grid-template-columns:repeat(2,minmax(0,1fr))">%s</div>
-<section class="rd-sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px 64px;align-items:center">
+%s<section class="rd-sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px 64px;align-items:center">
 <div><p class="rd-kicker">Worked with us?</p><h2 class="rd-h2">A review helps the next family find a good crew.</h2></div>
 <div style="display:flex;flex-wrap:wrap;gap:14px"><a class="rd-btn" href="%s" rel="noopener">Leave a Google review</a><a class="rd-btn-o" href="%s" rel="noopener">Tag us on Instagram</a></div>
 </section>
-</main>''' % (big[1], big[0].upper(), rest, GMAPS, chrome.IG)
+</main>''' % (('<p class="rd-lede" style="margin-top:28px;max-width:640px">Homeowners and builders across Toronto and the GTA, in their own words. These reviews come from our Google Business Profile.</p>' if SHOW_REVIEWS else
+        '<p class="rd-lede" style="margin-top:28px;max-width:640px">Read what our clients say on Google, or share your own experience with us.</p>'),
+       ('<blockquote class="rd-pull" style="border-top:1px solid var(--hair);margin-top:56px"><p>“%s”</p><footer>%s · GOOGLE REVIEW</footer></blockquote><div class="rd-quotes" style="grid-template-columns:repeat(2,minmax(0,1fr))">%s</div>' % (big[1], big[0].upper(), rest)) if SHOW_REVIEWS else '',
+       GMAPS, chrome.IG)
     body += band('Your project could be <em>next.</em>')
     build.write_page('/reviews', 'Reviews | Ricarti Drywall, Toronto',
         'Google reviews from homeowners and builders who hired Ricarti Drywall for insulation, drywall, taping and plaster repair in Toronto and the GTA.',

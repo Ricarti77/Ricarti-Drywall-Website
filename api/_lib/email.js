@@ -57,7 +57,8 @@ export function build(rec, flags) {
   const spam = !!(flags && (flags.manyLinks || flags.nameHasLink));
   const tag = rec.preferred_language === 'en-CA' ? '' : '[' + rec.preferred_language.slice(0, 2).toUpperCase() + '] ';
   const kind = b ? 'Builder enquiry' : 'Homeowner enquiry';
-  const subject = ((spam ? '[Possible spam] ' : '') + tag + kind + ' — ' + rec.contact.name + ' — ' + rec.id).slice(0, 240);
+  const unv = !!(flags && flags.captchaUnverified);
+  const subject = ((spam ? '[Possible spam] ' : '') + (unv ? '[Security check unavailable] ' : '') + tag + kind + ' — ' + rec.contact.name + ' — ' + rec.id).slice(0, 240);
   const date = when(rec.received_at);
   const loc = rec.project.location, st = locationStatus(loc, rec.project.routing);
   const services = rec.services.map((s) => LABEL.services[s]).filter(Boolean);
