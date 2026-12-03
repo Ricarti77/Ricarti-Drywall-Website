@@ -46,10 +46,13 @@ export default async function handler(req, res, deps = {}) {
   const flags = spamSignals(data, Number(b.elapsed_ms));
   if (flags.tooFast) return reply(res, 400, 'failed', data.id, 'too-fast');
 
-  // Cloudflare Turnstile (active only once TURNSTILE_SECRET_KEY is set in Vercel).
-  const ipHdr = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  const ts = await (deps.verifyTurnstile || verifyTurnstile)(b.turnstile, ipHdr);
-  if (ts.result === 'fail') { console.log(JSON.stringify({ ref: data.id, event: 'captcha', code: ts.code })); return reply(res, 403, 'failed', data.id, 'captcha'); }
+  // Cloudflare Turnstile: mandatory server-side verification (see _lib/turnstile.js). Runs before anything is sent.
+  const ipHdr = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ts = await (deps.verifyTurnstile || verifyTurnstile)(b.turnstile, ipHdr, undefined, data.id);
+  if (ts.result !== 'pass' && ts.result !== 'off') console.log(JSON.stringify({ ref: data.id, event: 'captcha', result: ts.result, code: ts.code }));
+  if (ts.result === 'fail') return reply(res, 403, 'failed', data.id, 'captcha');
+  if (ts.result === 'unavailable') return reply(res, 503, 'failed', data.id, 'captcha-unavailable');
+  if (ts.result === 'misconfigured') return reply(res, 503, 'failed', data.id, 'not-configured');
   if (ts.result === 'unverified') flags.captchaUnverified = true;
 
   const rec = record(data, { channel: mailer === 'graph' ? 'microsoft-graph' : 'resend' });

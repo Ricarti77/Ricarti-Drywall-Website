@@ -170,11 +170,13 @@
     if (form.elements._honey.value) return;                          // bots: nothing is sent, nothing is shown
     var bad = validate();
     if (bad.length) { say(L.check); bad[0].focus(); return; }
-    var tsBox = form.querySelector('.cf-turnstile'), tsIn = form.querySelector('input[name="cf-turnstile-response"]');
-    if (tsBox && (!tsIn || !tsIn.value)) { fail(L.captcha); return; }
     enquiryId = enquiryId || newId();
     lock(true);
-    ready.then(function () {
+    // Security check (Cloudflare Turnstile): usually invisible; wait briefly for its token instead of failing at once.
+    tsToken().then(function (tok) {
+      if (tok === null) throw { server: 'captcha' };
+      return ready;
+    }).then(function () {
       var good = files.filter(function (f) { return !f.err; });
       var todo = uploads.enabled ? good.filter(function (f) { return f.state !== 'done'; }) : [];
       var chain = Promise.resolve(), k = 0;
@@ -184,12 +186,26 @@
       done(stored);
     }).catch(function (x) {
       lock(false); say('');
+      tsReset();                                                     // a token is single-use: get a fresh one for the next try
       if (x && x.file) fail(fmt(L.upErr, { f: x.file.file.name }));
       else if (x && x.net) { if (window.console) console.warn('[enquiry] delivery status unknown', x.detail || ''); fail(fmt(L.unk, { r: enquiryId }), true); }
-      else if (x && x.server === 'captcha') { try { window.turnstile && window.turnstile.reset(); } catch (e2) {} fail(L.captcha); }
+      else if (x && x.server === 'captcha') fail(L.captcha);
       else { if (window.console) console.warn('[enquiry] delivery refused', x && x.server); fail(L.sendErr); }
     });
   });
+
+  function tsInput() { return form.querySelector('.cf-turnstile input[name="cf-turnstile-response"]') || form.querySelector('input[name="cf-turnstile-response"]'); }
+  function tsToken() {                                               // '' = no widget on this page; null = no token in time
+    if (!form.querySelector('.cf-turnstile')) return Promise.resolve('');
+    return new Promise(function (res) {
+      var n = 0, t = setInterval(function () {
+        var i = tsInput();
+        if (i && i.value) { clearInterval(t); res(i.value); }
+        else if (++n > 40) { clearInterval(t); res(null); }           // ~10 s
+      }, 250);
+    });
+  }
+  function tsReset() { try { if (window.turnstile && form.querySelector('.cf-turnstile')) window.turnstile.reset(form.querySelector('.cf-turnstile')); } catch (e) {} }
 
   function send(good) {
     say(L.sending);
@@ -210,7 +226,7 @@
       attachments: stored, attachments_not_received: notUp,
       crm: { provider: (window.RD_CRM || {}).provider || 'gohighlevel', connected: false }
     };
-    var tsEl = form.querySelector('input[name="cf-turnstile-response"]');
+    var tsEl = tsInput();
     if (tsEl) payload.turnstile = tsEl.value;
     payload._honey = form.elements._honey.value;
     payload.elapsed_ms = Date.now() - T0;

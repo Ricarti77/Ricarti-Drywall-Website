@@ -225,7 +225,7 @@ def turnstile_widget():
     import json
     k = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'turnstile.json'))).get('site_key', '').strip()
     if not k: return ''
-    return ('<div class="rd-ef-ts"><div class="cf-turnstile" data-sitekey="%s" data-theme="light" data-language="auto" data-size="flexible" data-appearance="interaction-only"></div></div>\n'
+    return ('<div class="rd-ef-ts"><div class="cf-turnstile" data-sitekey="%s" data-action="estimate" data-theme="light" data-language="auto" data-size="flexible" data-appearance="interaction-only" data-refresh-expired="auto" data-retry="auto"></div></div>\n'
             '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' % html.escape(k))
 
 def main():
