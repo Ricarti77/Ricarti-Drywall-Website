@@ -61,7 +61,7 @@ export function button(href, label) {
     + '</td></tr></table></td></tr>';
 }
 
-export function layout({ lang = 'en', title, preheader = '', body, footerNote = '' }) {
+export function layout({ lang = 'en', title, preheader = '', body, footerNote = '', contact = [] }) {
   return '<!DOCTYPE html><html lang="' + esc(lang) + '" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting">'
     + '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>' + esc(title) + '</title>'
@@ -70,7 +70,7 @@ export function layout({ lang = 'en', title, preheader = '', body, footerNote = 
     + '.rd-pad .rd-k,.rd-pad .rd-v{display:block!important;width:100%!important;padding:0!important}.rd-pad .rd-k{padding-top:12px!important}.rd-pad .rd-v{padding-bottom:4px!important}'
     + '.rd-ref{font-size:24px!important;line-height:30px!important}}</style></head>'
     + '<body style="margin:0;padding:0;background:' + C.warm + ';-webkit-text-size-adjust:100%">'
-    + '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:' + C.warm + '">' + esc(preheader) + '</div>'
+    + (preheader ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:' + C.warm + '">' + esc(preheader) + '</div>' : '')
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + C.warm + '" style="background:' + C.warm + '"><tr><td align="center" style="padding:24px 12px">'
     + '<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->'
     + '<table role="presentation" class="rd-wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px">'
@@ -85,6 +85,8 @@ export function layout({ lang = 'en', title, preheader = '', body, footerNote = 
     + '<tr><td bgcolor="' + C.charcoal + '" align="center" style="background:' + C.charcoal + ';padding:24px 32px">'
     + '<p style="margin:0 0 4px 0;font-family:' + SANS + ';font-size:11px;letter-spacing:3px;color:#EDE6DA">RICARTI DRYWALL</p>'
     + '<p style="margin:0;font-family:' + SERIF + ';font-size:15px;font-style:italic;color:' + C.bronze + '">Perfection Starts Here!</p>'
+    + (contact.length ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td style="padding:18px 0 0 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td height="1" width="40" style="height:1px;line-height:1px;font-size:1px;background:' + C.bronze + '" bgcolor="' + C.bronze + '">&nbsp;</td></tr></table></td></tr></table>'
+      + contact.map((l, i) => '<p style="margin:' + (i ? '4px' : '14px') + ' 0 0 0;font-family:' + SANS + ';font-size:' + (i ? 12 : 11) + 'px;line-height:17px;' + (i ? '' : 'letter-spacing:1px;') + 'color:' + (i ? '#CFC7BA' : '#EDE6DA') + '">' + esc(l) + '</p>').join('') : '')
     + (footerNote ? '<p style="margin:14px 0 0 0;font-family:' + SANS + ';font-size:11px;line-height:16px;color:' + C.soft + '">' + footerNote + '</p>' : '')
     + '</td></tr></table>'
     + '<!--[if mso]></td></tr></table><![endif]-->'
