@@ -19,6 +19,27 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -710,6 +731,36 @@
     {
       "source": "/warehouse-office-conversion/",
       "destination": "/metal-stud-framing-toronto",
+      "permanent": true
+    },
+    {
+      "source": "/acoustic-partition-design",
+      "destination": "/soundproofing-toronto",
+      "permanent": true
+    },
+    {
+      "source": "/acoustic-partition-design/",
+      "destination": "/soundproofing-toronto",
+      "permanent": true
+    },
+    {
+      "source": "/drywall-versus-plaster-walls",
+      "destination": "/journal/lath-and-plaster-repair-toronto",
+      "permanent": true
+    },
+    {
+      "source": "/drywall-versus-plaster-walls/",
+      "destination": "/journal/lath-and-plaster-repair-toronto",
+      "permanent": true
+    },
+    {
+      "source": "/mineral-wool-reviews-installation",
+      "destination": "/journal/spray-foam-vs-batt-insulation",
+      "permanent": true
+    },
+    {
+      "source": "/mineral-wool-reviews-installation/",
+      "destination": "/journal/spray-foam-vs-batt-insulation",
       "permanent": true
     },
     {
