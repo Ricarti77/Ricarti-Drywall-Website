@@ -84,6 +84,9 @@ RULES = [
     ('/how-to-frame-partitions', '/metal-stud-framing-toronto', 'proposed', 'old blog post (live sitemap 2026-12-03)'),
     ('/light-gauge-framing-guide', '/metal-stud-framing-toronto', 'proposed', 'old blog post (live sitemap 2026-12-03)'),
     ('/warehouse-office-conversion', '/metal-stud-framing-toronto', 'proposed', 'old blog post (live sitemap 2026-12-03)'),
+    ('/acoustic-partition-design', '/soundproofing-toronto', 'proposed', 'old blog post (published by Soro 2026-12-04)'),
+    ('/drywall-versus-plaster-walls', '/journal/lath-and-plaster-repair-toronto', 'proposed', 'old blog post (published by Soro 2026-12-06)'),
+    ('/mineral-wool-reviews-installation', '/journal/spray-foam-vs-batt-insulation', 'proposed', 'old blog post (published by Soro 2026-12-08)'),
     # WordPress archives and machine URLs
     ('/category/:slug*', '/journal', 'confirmed', 'Category archives'),
     ('/tag/:slug*', '/journal', 'confirmed', 'Tag archives'),
