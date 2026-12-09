@@ -94,18 +94,18 @@ BODY = '''
 
 <div class="rd-f rd-f-wide rd-up">
 <p class="rd-up-l" id="up-l"><span data-path="home">Photos <span class="rd-opt">optional</span></span><span data-path="builder">Architectural drawings <span class="rd-opt">optional</span></span></p>
-<div class="rd-drop" id="rd-drop">
+<div class="rd-drop" id="rd-drop" hidden>
 <input id="f-files" class="rd-drop-in" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif" aria-labelledby="up-l" aria-describedby="up-h up-off">
 <label for="f-files" class="rd-drop-t"><span class="rd-drop-ico" aria-hidden="true"></span><span><b>Drag and drop files here</b> or <u>choose files</u></span></label>
-<p class="rd-hint" id="up-h">PDF drawings, JPG, PNG, WebP or HEIC photos. Up to 20 files, 50 MB each.</p>
+<p class="rd-hint" id="up-h" hidden>PDF drawings, JPG, PNG, WebP or HEIC photos. Up to 20 files, 50 MB each.</p>
 </div>
-<p class="rd-up-off" id="up-off" hidden>Secure file upload is not switched on yet. Your enquiry will be sent without the files, and we will ask you to email them.</p>
+<p class="rd-up-off" id="up-off">Have photos or drawings? After you send this form, simply reply to your confirmation email with them, or email <a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a> and mention your reference.</p>
 <ul class="rd-files" id="rd-files" aria-live="polite"></ul>
 </div>
 
 <fieldset class="rd-ef-consent">
 <legend class="rd-vh">Privacy and consent</legend>
-<p class="rd-privacy" id="rd-privacy">We use the details you send only to reply to your enquiry and to prepare your estimate. Your enquiry is sent through our website's secure server and our email delivery provider (Resend, United States) to Ricarti Drywall's business email, and we email you a confirmation; files you upload are kept in private storage and are not publicly accessible. We do not sell your information. To see, correct or delete it, email <a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a>.</p>
+<p class="rd-privacy" id="rd-privacy">We use the details you send only to reply to your enquiry and to prepare your estimate. Your enquiry is sent through our website's secure server and our email delivery provider (Resend, United States) to Ricarti Drywall's business email, and we email you a confirmation. We do not sell your information. See our <a href="/privacy">Privacy Policy</a>, or email <a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a> to see, correct or delete your details.</p>
 <label class="rd-check"><input type="checkbox" name="marketing_opt_in" value="yes"><span>Optional: I would like to receive occasional project news and seasonal tips from Ricarti Drywall by email. I can unsubscribe at any time.</span></label>
 </fieldset>
 
@@ -146,7 +146,7 @@ CSS = '''
 .rd-eq-steps li span:first-child{font-family:'Cormorant Garamond',Georgia,serif;color:var(--spruce);font-size:17px}
 .rd-eq-card{flex:999 1 520px;min-width:0;max-width:780px;background:#fff;padding:clamp(22px,4vw,48px);box-sizing:border-box;border:1px solid var(--hair)}
 .rd-ef{display:flex;flex-direction:column;gap:30px}
-.rd-ef[hidden],.rd-eq-done[hidden],.rd-alert[hidden],.rd-alert p[hidden],.rd-up-off[hidden]{display:none!important}
+.rd-ef[hidden],.rd-eq-done[hidden],.rd-alert[hidden],.rd-alert p[hidden],.rd-up-off[hidden],.rd-drop[hidden],.rd-hint[hidden]{display:none!important}
 .rd-ef fieldset{border:0;margin:0;padding:0;min-width:0}
 .rd-ef legend,.rd-ef label:not(.rd-chip):not(.rd-seg-o):not(.rd-check):not(.rd-drop-t),.rd-up-l{display:block;margin:0 0 10px;padding:0;font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:var(--ink)}
 .rd-req,.rd-opt,.rd-hint-i{font-size:10.5px;letter-spacing:.08em;font-weight:500;color:var(--spruce);margin-left:6px;text-transform:uppercase}

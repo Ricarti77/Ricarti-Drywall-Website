@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 URLS = {'pt': {
  '/': '/pt', '/homeowners': '/pt/proprietarios', '/builders': '/pt/construtoras', '/areas': '/pt/areas-atendidas',
- '/drywall-finishing-toronto': '/pt/acabamento-de-drywall-toronto', '/estimate': '/pt/orcamento', '/journal': '/pt/guias',
+ '/drywall-finishing-toronto': '/pt/acabamento-de-drywall-toronto', '/estimate': '/pt/orcamento', '/privacy': '/pt/privacidade', '/journal': '/pt/guias',
  '/reviews': '/pt/avaliacoes', '/search': '/pt/busca',
  '/drywall-installation-toronto': '/pt/instalacao-de-drywall-toronto', '/insulation-spray-foam-toronto': '/pt/isolamento-e-espuma-projetada-toronto',
  '/architectural-drywall-finishing-toronto': '/pt/acabamentos-arquitetonicos-toronto', '/soundproofing-toronto': '/pt/isolamento-acustico-toronto',
@@ -26,7 +26,7 @@ URLS = {'pt': {
 },
 'es': {
  '/': '/es', '/homeowners': '/es/propietarios', '/builders': '/es/constructoras', '/areas': '/es/areas-de-servicio',
- '/drywall-finishing-toronto': '/es/acabado-de-drywall-toronto', '/estimate': '/es/cotizacion', '/journal': '/es/guias',
+ '/drywall-finishing-toronto': '/es/acabado-de-drywall-toronto', '/estimate': '/es/cotizacion', '/privacy': '/es/privacidad', '/journal': '/es/guias',
  '/reviews': '/es/resenas', '/search': '/es/buscar',
  '/drywall-installation-toronto': '/es/instalacion-de-drywall-toronto', '/insulation-spray-foam-toronto': '/es/aislamiento-y-espuma-en-aerosol-toronto',
  '/architectural-drywall-finishing-toronto': '/es/acabados-arquitectonicos-toronto', '/soundproofing-toronto': '/es/insonorizacion-toronto',
@@ -39,7 +39,7 @@ URLS = {'pt': {
 },
 'fr': {
  '/': '/fr', '/homeowners': '/fr/proprietaires', '/builders': '/fr/constructeurs', '/areas': '/fr/secteurs-desservis',
- '/drywall-finishing-toronto': '/fr/tirage-de-joints-toronto', '/estimate': '/fr/soumission', '/journal': '/fr/guides',
+ '/drywall-finishing-toronto': '/fr/tirage-de-joints-toronto', '/estimate': '/fr/soumission', '/privacy': '/fr/confidentialite', '/journal': '/fr/guides',
  '/reviews': '/fr/avis', '/search': '/fr/recherche',
  '/drywall-installation-toronto': '/fr/pose-de-gypse-toronto', '/insulation-spray-foam-toronto': '/fr/isolation-et-mousse-giclee-toronto',
  '/architectural-drywall-finishing-toronto': '/fr/finitions-architecturales-toronto', '/soundproofing-toronto': '/fr/insonorisation-toronto',
@@ -52,7 +52,7 @@ URLS = {'pt': {
 },
 'it': {
  '/': '/it', '/homeowners': '/it/proprietari', '/builders': '/it/imprese-edili', '/areas': '/it/zone-servite',
- '/drywall-finishing-toronto': '/it/finitura-cartongesso-toronto', '/estimate': '/it/preventivo', '/journal': '/it/guide',
+ '/drywall-finishing-toronto': '/it/finitura-cartongesso-toronto', '/estimate': '/it/preventivo', '/privacy': '/it/privacy', '/journal': '/it/guide',
  '/reviews': '/it/recensioni', '/search': '/it/cerca',
  '/drywall-installation-toronto': '/it/installazione-cartongesso-toronto', '/insulation-spray-foam-toronto': '/it/isolamento-e-schiuma-a-spruzzo-toronto',
  '/architectural-drywall-finishing-toronto': '/it/finiture-architettoniche-toronto', '/soundproofing-toronto': '/it/insonorizzazione-toronto',

@@ -44,819 +44,830 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ricartidrywall.ca"
+        }
+      ],
+      "destination": "https://ricartidrywall.ca/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/about-us",
       "destination": "/#about",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about-us/",
       "destination": "/#about",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services-ricarti-drywall",
       "destination": "/#services",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services-ricarti-drywall/",
       "destination": "/#services",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/projects",
       "destination": "/#projects",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/projects/",
       "destination": "/#projects",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/contact-us",
       "destination": "/estimate",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/contact-us/",
       "destination": "/estimate",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/landing-page",
       "destination": "/homeowners",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/landing-page/",
       "destination": "/homeowners",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/batt-insulation-installation-service",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/batt-insulation-installation-service/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/professional-drywall-taping-and-finishing",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/professional-drywall-taping-and-finishing/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/when-is-a-level-5-drywall-finish-worth-it",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/when-is-a-level-5-drywall-finish-worth-it/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/soundproof-insulation-for-walls",
       "destination": "/soundproofing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/soundproof-insulation-for-walls/",
       "destination": "/soundproofing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/insulate-basement-walls-before-drywall",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/insulate-basement-walls-before-drywall/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/basement-drywall-finishing-contractor",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/basement-drywall-finishing-contractor/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/office-drywall-partition-installation",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/office-drywall-partition-installation/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tenant-improvement-drywall-contractor",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tenant-improvement-drywall-contractor/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/fire-rated-drywall-installation",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/fire-rated-drywall-installation/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/spray-foam-versus-fiberglass",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/spray-foam-versus-fiberglass/",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/choosing-drywall-and-insulation-contractor",
       "destination": "/journal/questions-to-ask-a-drywall-contractor",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/choosing-drywall-and-insulation-contractor/",
       "destination": "/journal/questions-to-ask-a-drywall-contractor",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-installation-cost-toronto",
       "destination": "/journal/what-a-drywall-subcontractor-needs-to-price-your-project",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-installation-cost-toronto/",
       "destination": "/journal/what-a-drywall-subcontractor-needs-to-price-your-project",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/steel-framing-contractor-toronto",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/steel-framing-contractor-toronto/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-paint-ready-finish",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-paint-ready-finish/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/commercial-interior-buildout-guide",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/commercial-interior-buildout-guide/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-insulation-for-condos",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-insulation-for-condos/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/paper-tape-versus-mesh-tape",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/paper-tape-versus-mesh-tape/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-inspect-drywall-seams",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-inspect-drywall-seams/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/what-is-thermal-bridging",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/what-is-thermal-bridging/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/when-should-walls-be-insulated",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/when-should-walls-be-insulated/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wood-versus-steel-studs",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wood-versus-steel-studs/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blown-insulation-versus-batts",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blown-insulation-versus-batts/",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-plan-interior-framing",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-plan-interior-framing/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-insulation-for-exterior-walls",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-insulation-for-exterior-walls/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-drywall-materials-for-bathrooms",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-drywall-materials-for-bathrooms/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/vapor-barriers-where-they-belong-in-a-wall",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/vapor-barriers-where-they-belong-in-a-wall/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/where-moisture-resistant-drywall-works-best",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/where-moisture-resistant-drywall-works-best/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/custom-home-insulation",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/custom-home-insulation/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-wall-finishing-options",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-wall-finishing-options/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/commercial-drywall-specifications",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/commercial-drywall-specifications/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-avoid-drywall-cracks",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-avoid-drywall-cracks/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/spray-foam-reviews-what-actually-matters",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/spray-foam-reviews-what-actually-matters/",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/why-drywall-cracks-after-renovation",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/why-drywall-cracks-after-renovation/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/preventing-drywall-nail-pops",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/preventing-drywall-nail-pops/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/condo-acoustic-retrofit",
       "destination": "/soundproofing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/condo-acoustic-retrofit/",
       "destination": "/soundproofing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-rim-joist-insulation",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-rim-joist-insulation/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/can-spray-foam-trap-moisture",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/can-spray-foam-trap-moisture/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/top-signs-wall-moisture",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/top-signs-wall-moisture/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/open-cell-versus-closed-cell-foam",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/open-cell-versus-closed-cell-foam/",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/paint-ready-wall-checklist",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/paint-ready-wall-checklist/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-soundproofing-materials-for-apartments",
       "destination": "/journal/soundproofing-a-room",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/best-soundproofing-materials-for-apartments/",
       "destination": "/journal/soundproofing-a-room",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/when-to-replace-water-damaged-drywall",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/when-to-replace-water-damaged-drywall/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-choose-drywall-thickness",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-choose-drywall-thickness/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-soundproof-shared-walls",
       "destination": "/journal/soundproofing-a-room",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-soundproof-shared-walls/",
       "destination": "/journal/soundproofing-a-room",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-reduce-room-echo",
       "destination": "/journal/soundproofing-a-room",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-reduce-room-echo/",
       "destination": "/journal/soundproofing-a-room",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/professional-ceiling-damage-restoration-work",
       "destination": "/journal/lath-and-plaster-repair-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/professional-ceiling-damage-restoration-work/",
       "destination": "/journal/lath-and-plaster-repair-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-cracks-what-they-mean",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-cracks-what-they-mean/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/efficient-home-retrofit-inside-walls",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/efficient-home-retrofit-inside-walls/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-long-does-drywall-take",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-long-does-drywall-take/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-moisture-prevention-guide",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-moisture-prevention-guide/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/mineral-wool-versus-fiberglass",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/mineral-wool-versus-fiberglass/",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/why-drywall-joints-show",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/why-drywall-joints-show/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/sound-rated-partition-guide",
       "destination": "/soundproofing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/sound-rated-partition-guide/",
       "destination": "/soundproofing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-schedule-renovation-trades",
       "destination": "/journal/questions-to-ask-a-drywall-contractor",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-schedule-renovation-trades/",
       "destination": "/journal/questions-to-ask-a-drywall-contractor",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-estimate-insulation-needs",
       "destination": "/journal/what-a-drywall-subcontractor-needs-to-price-your-project",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-estimate-insulation-needs/",
       "destination": "/journal/what-a-drywall-subcontractor-needs-to-price-your-project",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-finish-drywall-corners",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-finish-drywall-corners/",
       "destination": "/drywall-finishing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/what-insulation-blocks-traffic-noise",
       "destination": "/journal/soundproofing-a-room",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/what-insulation-blocks-traffic-noise/",
       "destination": "/journal/soundproofing-a-room",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/can-drywall-hide-uneven-studs",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/can-drywall-hide-uneven-studs/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-versus-cement-board",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-versus-cement-board/",
       "destination": "/drywall-installation-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/commercial-framing-systems-built-to-perform",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/commercial-framing-systems-built-to-perform/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/insulation-versus-air-sealing",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/insulation-versus-air-sealing/",
       "destination": "/insulation-spray-foam-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-frame-partitions",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/how-to-frame-partitions/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/light-gauge-framing-guide",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/light-gauge-framing-guide/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/warehouse-office-conversion",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/warehouse-office-conversion/",
       "destination": "/metal-stud-framing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/acoustic-partition-design",
       "destination": "/soundproofing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/acoustic-partition-design/",
       "destination": "/soundproofing-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-versus-plaster-walls",
       "destination": "/journal/lath-and-plaster-repair-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/drywall-versus-plaster-walls/",
       "destination": "/journal/lath-and-plaster-repair-toronto",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/mineral-wool-reviews-installation",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/mineral-wool-reviews-installation/",
       "destination": "/journal/spray-foam-vs-batt-insulation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/category/:slug*",
       "destination": "/journal",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tag/:slug*",
       "destination": "/journal",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/author/:slug*",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog",
       "destination": "/journal",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/",
       "destination": "/journal",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/elementor-hf/:slug*",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/feed",
       "destination": "/journal",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/feed/",
       "destination": "/journal",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/comments/feed",
       "destination": "/journal",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/comments/feed/",
       "destination": "/journal",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/elementor-56",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/elementor-56/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/metform-form/:slug*",
       "destination": "/estimate",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/author-sitemap.xml",
       "destination": "/sitemap.xml",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/elementor-hf-sitemap.xml",
       "destination": "/sitemap.xml",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/sitemap_index.xml",
       "destination": "/sitemap.xml",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wp-sitemap.xml",
       "destination": "/sitemap.xml",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/post-sitemap.xml",
       "destination": "/sitemap.xml",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/page-sitemap.xml",
       "destination": "/sitemap.xml",
-      "permanent": true
+      "statusCode": 301
     }
   ]
 }

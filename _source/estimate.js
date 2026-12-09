@@ -64,7 +64,7 @@
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { ctl && ctl.abort(); }, 5000);
     return fetch('/api/uploads/config', { signal: ctl && ctl.signal, headers: { Accept: 'application/json' }, cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
-      .then(function (c) { clearTimeout(to); uploads.enabled = !!(c && c.enabled === true); uploads.checked = true; $('up-off').hidden = uploads.enabled; paint(); return uploads.enabled; });
+      .then(function (c) { clearTimeout(to); uploads.enabled = !!(c && c.enabled === true); uploads.checked = true; $('up-off').hidden = uploads.enabled; $('rd-drop').hidden = !uploads.enabled; $('up-h').hidden = !uploads.enabled; paint(); return uploads.enabled; });
   }
   var ready = checkUploads();
 
