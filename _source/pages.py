@@ -172,7 +172,7 @@ SERVICES = [
 
 FAQ = [
  ('Do you work for homeowners or only for builders?', 'Both. We take projects directly from homeowners who are building or renovating, and we work as the insulation and drywall trade for builders and general contractors on detached homes, semis and townhouses.'),
- ('Which areas do you serve?', 'The whole Greater Toronto Area, plus Hamilton, Kitchener–Cambridge and the Muskoka region.'),
+ ('Which areas do you serve?', 'The whole Greater Toronto Area, plus Hamilton, Waterloo Region, Simcoe County and the Muskoka region.'),
  ('Are you insured and registered with the WSIB?', 'Yes. Ricarti Drywall carries $5 million in commercial general liability insurance and is registered with the WSIB. Builders receive our WSIB clearance certificate and certificate of insurance before work begins.'),
  ('What is the difference between a Level 4 and a Level 5 finish?', 'Level 4 is three coats over the joints and screws, and suits most painted rooms. Level 5 adds a skim coat over the entire wall or ceiling, so joints do not show under raking light, gloss paint or dark colours.'),
  ('How long does drywall take on a new house?', 'It depends on size, ceiling height and finish level. You get a schedule with your quote.'),
@@ -240,7 +240,7 @@ def home():
 <div class="rd-wrap">
 <p class="rd-kicker">The practice</p>
 <h2 id="practice-h" class="rd-statement rd-rv">We build the surfaces architecture is judged by: the walls, the ceilings, and the way light falls across them.</h2>
-<p class="rd-lede rd-practice-p">Since 2009, Ricarti Drywall has delivered exceptional craftsmanship, precision, and reliability across custom homes, commercial projects, and residential renovations throughout Toronto, the GTA, Hamilton, Kitchener-Cambridge, and Muskoka.</p>
+<p class="rd-lede rd-practice-p">Since 2009, Ricarti Drywall has delivered exceptional craftsmanship, precision, and reliability across custom homes, commercial projects, and residential renovations throughout Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka.</p>
 </div>
 </section>
 
@@ -331,7 +331,7 @@ def home():
     body += closing() + hero_final.js()
     page = '<div>' + chrome.header('/', over=True) + body + chrome.ig_strip() + chrome.footer() + '</div>'
     build.write_page('', 'Ricarti Drywall | Drywall, insulation and finishing in Toronto and the GTA',
-        'Family-owned since 2009. Insulation, steel framing, drywall and Level 4 or Level 5 finishing for homeowners and builders across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka.',
+        'Family-owned since 2009. Insulation, steel framing, drywall and Level 4 or Level 5 finishing for homeowners and builders across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka.',
         page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS + media.CSS + TEAM_CSS + hero_final.css(), image=hero_final.og('hero-d-1600.jpg'), extra_schema=[portfolio.schema()],
         helmet=hero_final.helmet('<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
                '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">'))

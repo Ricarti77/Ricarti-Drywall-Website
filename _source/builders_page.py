@@ -8,7 +8,7 @@ FAQ = [
  ('Do you work on high-rise towers or commercial projects?', 'We do not work on high-rise towers. Our focus is custom homes and low-rise residential (detached homes, semis and townhouses), and we take on selected commercial projects.'),
  ('What are your payment terms?', "Payment terms are set out in writing with the quote. Statutory holdback under Ontario's Construction Act applies as usual."),
  ('How do you handle deficiencies?', 'We walk the house with your site supervisor at handover and close the list. Touch-ups after other trades are priced per visit.'),
- ('Which areas do you cover?', 'Toronto and the whole Greater Toronto Area, plus Hamilton, Kitchener–Cambridge and the Muskoka region. <a href="/areas">See where we work</a>.'),
+ ('Which areas do you cover?', 'Toronto and the whole Greater Toronto Area, plus Hamilton, Waterloo Region, Simcoe County and the Muskoka region. <a href="/areas">See where we work</a>.'),
 ]
 STRENGTHS = [
  ('Technical Expertise', 'Specialized knowledge of insulation, drywall systems, architectural details, and premium finishing.'),
@@ -35,7 +35,7 @@ STEPS = [
 SEND = [('Drawings', 'Floor plans, sections and reflected ceiling plans (PDF)'), ('Energy spec', 'SB-12 compliance package or insulation schedule'),
         ('Finish spec', 'Finish level by area, corner details, fire and sound ratings'), ('Schedule', 'Insulation-ready and board-ready dates, phasing'),
         ('Supply', 'Labour only, or supply and install')]
-AREAS = ['Toronto', 'Greater Toronto Area', 'Hamilton', 'Kitchener-Cambridge', 'Muskoka']
+AREAS = ['Toronto', 'Greater Toronto Area', 'Hamilton', 'Waterloo Region', 'Simcoe County', 'Muskoka']
 
 def img(src, alt, w, h, srcset='', sizes='', eager=False, cls=''):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
@@ -58,7 +58,7 @@ def body():
 <h1><span class="rd-display">Your Vision. <em>Our Precision.</em></span></h1>
 <p class="rd-lede">Since 2009, Ricarti Drywall has partnered with builders and construction professionals to deliver precision, reliability, and exceptional craftsmanship across every stage of insulation, drywall, and architectural finishing.</p>
 <div class="rd-cover-cta"><a class="rd-btn" href="/estimate?type=builder">Send Your Drawings</a><a class="rd-btn-o" href="tel:+16474821139">Discuss Your Project</a><a class="rd-link" href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a></div>
-<div class="rd-short rd-b-short"><b>IN SHORT</b>Ricarti Drywall is the insulation, drywall and architectural finishing partner for custom home builders, general contractors, architects, interior designers and residential developers, and for selected commercial contractors, across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka. Family-owned, since 2009.</div>
+<div class="rd-short rd-b-short"><b>IN SHORT</b>Ricarti Drywall is the insulation, drywall and architectural finishing partner for custom home builders, general contractors, architects, interior designers and residential developers, and for selected commercial contractors, across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka. Family-owned, since 2009.</div>
 </div>
 <figure>%(hero)s<figcaption class="rd-cap">%(hero_cap)s</figcaption></figure>
 </section>

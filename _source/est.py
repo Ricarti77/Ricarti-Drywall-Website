@@ -241,7 +241,7 @@ def main():
     js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'estimate.js')).read()
     body = body + '<script>\n' + js + '\n</script>\n'
     build.write_page('/estimate', 'Request an estimate or send drawings | Ricarti Drywall',
-                     'Homeowners: send a few details and photos. Builders and contractors: send drawings for pricing. Insulation, drywall and finishing across the GTA, Hamilton, Kitchener-Cambridge and Muskoka.',
+                     'Homeowners: send a few details and photos. Builders and contractors: send drawings for pricing. Insulation, drywall and finishing across the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka.',
                      pages.shell('/estimate', body, ig=False), css=pages.HOME_CSS + CSS,
                      crumbs=[('Home', '/'), ('Estimate', '/estimate')])
 

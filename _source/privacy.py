@@ -4,7 +4,7 @@
 import html
 import build, pages
 
-LEGAL_NAME = ''          # e.g. 'Ricarti Drywall Inc.' once confirmed -> "<legal name>, operating as Ricarti Drywall"
+LEGAL_NAME = '17252790 Canada Inc'          # e.g. 'Ricarti Drywall Inc.' once confirmed -> "<legal name>, operating as Ricarti Drywall"
 EFFECTIVE = ''           # set to the launch date, e.g. 'December 9, 2026'
 
 CSS = '''
@@ -30,7 +30,7 @@ def ul(items): return '<ul>' + ''.join('<li>%s</li>' % i for i in items) + '</ul
 def h2(t): return '<h2>%s</h2>' % t
 
 def main():
-    who = ('%s, operating as Ricarti Drywall' % html.escape(LEGAL_NAME)) if LEGAL_NAME else 'Ricarti Drywall'
+    who = ('%s, operating as Ricarti Drywall,' % html.escape(LEGAL_NAME)) if LEGAL_NAME else 'Ricarti Drywall'
     eff = ('Effective %s' % EFFECTIVE) if EFFECTIVE else 'Effective on the launch of this website.'
     mail = '<a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a>'
     rows = [
@@ -96,7 +96,7 @@ def main():
         h2('11. Changes to this policy'),
         p('We may update this policy when our website or services change. The current version is always on this page, with its effective date.'),
         h2('12. Contact us'),
-        p('Ricarti Drywall<br>56 Hartley Ave, York, ON M6E 4E8<br>%s · (647) 482-1139' % mail),
+        p('%s, operating as Ricarti Drywall<br>Toronto, Ontario, Canada<br>%s · (647) 482-1139' % (html.escape(LEGAL_NAME), mail)),
         '<p class="rd-pp-note">Translations of this policy are provided for convenience. If a translation differs from the English version, the English version applies.</p>',
         '</div></main>',
     ])

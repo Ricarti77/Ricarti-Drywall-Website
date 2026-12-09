@@ -64,9 +64,9 @@ T = {
    areas='Service areas', search='Search the site', search_ph='Search: spray foam, Level 5, soundproofing…', close='CLOSE', menu='Menu', menu_close='Close',
    sugg='Popular:', sugg_list=['Level 5 finish', 'Spray foam', 'Soundproofing', 'Plaster repair', 'Builders', 'WSIB'],
    est='Request an Estimate', enq='Enquire', call='Call', est_short='Estimate', skip='Skip to content', home='Ricarti Drywall, home',
-   lang_label='Language', slogan='Perfection Starts Here!', region='Toronto · GTA · Hamilton · Kitchener–Cambridge · Muskoka',
+   lang_label='Language', slogan='Perfection Starts Here!', region='Toronto · GTA · Hamilton · Waterloo Region · Simcoe County · Muskoka',
    ig_k='On Instagram', ig_h='Fresh off the trowel.', ig_follow='Follow @ricarti_drywall',
-   f_blurb='Insulation, steel framing, drywall and architectural finishing for homes across the GTA, Hamilton, Kitchener–Cambridge and Muskoka. Family-owned since 2009.',
+   f_blurb='Insulation, steel framing, drywall and architectural finishing for homes across the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka. Family-owned since 2009.',
    f_services='Services', f_company='Company', f_contact='Contact',
    services=[(x['url'], x['label']) for x in _json_nav['services']],
    company=[('/homeowners', 'For homeowners'), ('/builders', 'For builders'), ('/areas', 'Service areas'), ('/journal', 'Journal'), ('/reviews', 'Reviews'), ('/estimate', 'Estimate & site visit'), ('/privacy', 'Privacy Policy')],
@@ -177,7 +177,7 @@ FOOTER = '''<footer class="rd-foot"><div><div class="rd-cols">
 <div class="rd-f-brand"><img src="/images/lockup-plaster-refined.png" alt="Ricarti Drywall" width="203" height="40" loading="lazy" style="height:40px;width:auto;display:block"><em>%(slogan)s</em><p>%(blurb)s</p></div>
 <div><h2>%(fs)s</h2><ul>%(services)s</ul></div>
 <div><h2>%(fc)s</h2><ul>%(company)s</ul></div>
-<div class="rd-f-contact"><address id="contact" style="font-style:normal"><h2>%(fct)s</h2><p style="margin:0;line-height:1.8">56 Hartley Ave<br>York, ON M6E 4E8<br><a href="tel:+16474821139" data-cta="call" data-cta-loc="footer">(647) 482-1139</a><br><a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="footer">cris@ricartidrywall.ca</a></p></address>%(soc)s</div>
+<div class="rd-f-contact"><address id="contact" style="font-style:normal"><h2>%(fct)s</h2><p style="margin:0;line-height:1.8">Toronto, Ontario, Canada<br><a href="tel:+16474821139" data-cta="call" data-cta-loc="footer">(647) 482-1139</a><br><a href="mailto:cris@ricartidrywall.ca" data-cta="email" data-cta-loc="footer">cris@ricartidrywall.ca</a></p></address>%(soc)s</div>
 </div>
 <div class="rd-fine"><span>%(legal)s</span><span>%(region)s</span></div>
 <div class="rd-fine" style="border:0;margin-top:0"><nav class="rd-flangs" aria-label="Language">%(langs)s</nav><p>%(disc)s</p></div>

@@ -2,7 +2,7 @@
 All text is plain markup so the translation memory localizes it (PT now, ES/FR later)."""
 import media
 
-AREAS = ['Toronto', 'Greater Toronto Area', 'Hamilton', 'Kitchener-Cambridge', 'Muskoka']
+AREAS = ['Toronto', 'Greater Toronto Area', 'Hamilton', 'Waterloo Region', 'Simcoe County', 'Muskoka']
 
 PAGES = [
 dict(
@@ -11,7 +11,7 @@ dict(
  desc='Drywall systems for custom homes, renovations and selected commercial interiors: walls, ceilings, bulkheads, Type X, moisture-resistant and multi-layer assemblies.',
  eyebrow='Service 01 · Drywall Systems', h1='Drywall, Installed <em>with Intent.</em>',
  lede='Every finish starts with how the board goes up. We plan layouts, joints and fastening so walls and ceilings are flat, solid and ready for an exceptional finish.',
- short='Ricarti Drywall installs drywall systems for custom homes, renovations and selected commercial interiors across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka: walls, ceilings and bulkheads in standard, Type X fire-rated, moisture-resistant and tile-backer board, including multi-layer assemblies.',
+ short='Ricarti Drywall installs drywall systems for custom homes, renovations and selected commercial interiors across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka: walls, ceilings and bulkheads in standard, Type X fire-rated, moisture-resistant and tile-backer board, including multi-layer assemblies.',
  hero=('brule-05.jpg', 'Bright bedroom boarded floor to ceiling around a row of three windows, Brule', 'Brule — walls and ceiling boarded, ready for taping.'),
  intro_h='Flat, solid and <em>planned.</em>',
  intro=['Good drywall work is decided before the first sheet goes up. We review the framing, plan sheet layout to keep joints out of strong light, and choose the right board for each room: standard, fire-rated, moisture-resistant or tile backer.',
@@ -42,7 +42,7 @@ dict(
  desc='Closed-cell spray foam, fibreglass and mineral wool batts, blown-in cellulose, attic insulation upgrades, vapour barrier and air sealing for homes across Toronto and the GTA.',
  eyebrow='Service 02 · Insulation &amp; Spray Foam', h1='Comfort, Built <em>into the Walls.</em>',
  lede='The right insulation, installed carefully and sealed properly, makes a home warmer, quieter and more efficient. We match each material to where it performs best.',
- short='Ricarti Drywall installs two-pound closed-cell spray foam, fibreglass and mineral wool batts and blown-in cellulose, upgrades attic insulation, and installs vapour barriers and air sealing for homes and builders across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka. Required R-values depend on the project specifications, the building assembly and the applicable code.',
+ short='Ricarti Drywall installs two-pound closed-cell spray foam, fibreglass and mineral wool batts and blown-in cellulose, upgrades attic insulation, and installs vapour barriers and air sealing for homes and builders across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka. Required R-values depend on the project specifications, the building assembly and the applicable code.',
  hero=('brule-06.jpg', 'Closed-cell spray foam applied between roof rafters, Brule', 'Brule — closed-cell spray foam between roof rafters.'),
  intro_h='The layer you <em>never see.</em>',
  intro=['Insulation is the part of the wall that decides how a house feels in January. We install spray foam where it earns its cost, batts and blown-in insulation where they are the better value, and a continuous air and vapour barrier that your inspector can check before the board goes up.',

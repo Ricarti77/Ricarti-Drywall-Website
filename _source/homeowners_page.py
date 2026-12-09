@@ -39,7 +39,7 @@ FAQ = [
  ('Can you remove popcorn ceilings?', "Yes. Textured ceilings can be removed and refinished smooth, or covered with new drywall. Ceilings installed before the 1990s may contain asbestos, so the texture should be tested by a qualified lab before any work. If it tests positive, removal must follow Ontario's asbestos regulations."),
  ('Can you help soundproof existing rooms?', 'Yes. Typical upgrades add mineral wool in the walls or ceiling, resilient channel and an extra layer of drywall, with acoustic sealant at every gap. <a href="/journal/soundproofing-a-room">Read our soundproofing guide</a>.'),
  ('Do you work on occupied homes?', 'Yes. We seal off the rooms we are working in, cover floors and control sanding dust, and we let you know in advance which days will be noisiest.'),
- ('Which areas do you serve?', 'Toronto and the whole Greater Toronto Area, plus Hamilton, Kitchener–Cambridge and the Muskoka region. <a href="/areas">See where we work</a>.'),
+ ('Which areas do you serve?', 'Toronto and the whole Greater Toronto Area, plus Hamilton, Waterloo Region, Simcoe County and the Muskoka region. <a href="/areas">See where we work</a>.'),
 ]
 GUIDES = [('/drywall-finishing-toronto', 'Level 4 or Level 5: what you are paying for'), ('/journal/questions-to-ask-a-drywall-contractor', 'Seven questions to ask a drywall contractor'),
           ('/journal/spray-foam-vs-batt-insulation', 'Spray foam or batts: which goes where')]
@@ -61,7 +61,7 @@ def body():
 <h1><span class="rd-display">Your Home. <em>Our Commitment.</em></span></h1>
 <p class="rd-lede">Your home deserves exceptional craftsmanship. Since 2009, Ricarti Drywall has helped homeowners create more comfortable, beautiful, and energy-efficient living spaces through professional insulation, drywall, and architectural finishing solutions.</p>
 <div class="rd-cover-cta"><a class="rd-btn" href="/estimate">Request an Estimate</a><a class="rd-btn-o" href="#services">Explore Our Services</a><a class="rd-link" href="tel:+16474821139">or call (647) 482-1139</a></div>
-<div class="rd-short rd-b-short"><b>IN SHORT</b>Ricarti Drywall helps homeowners across Toronto, the GTA, Hamilton, Kitchener-Cambridge and Muskoka with renovations, basements, insulation upgrades, soundproofing, repairs and premium drywall finishing. A visit, a detailed written estimate, a clean and protected home, and a final walkthrough with you. Family-owned, since 2009.</div>
+<div class="rd-short rd-b-short"><b>IN SHORT</b>Ricarti Drywall helps homeowners across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka with renovations, basements, insulation upgrades, soundproofing, repairs and premium drywall finishing. A visit, a detailed written estimate, a clean and protected home, and a final walkthrough with you. Family-owned, since 2009.</div>
 </div>
 <figure>%(hero)s<figcaption class="rd-cap">%(hero_cap)s</figcaption></figure>
 </section>
@@ -78,8 +78,8 @@ def body():
 <div class="rd-h-why">
 <ul class="rd-h-why-list">%(why)s</ul>
 <div class="rd-h-why-img">
-<div class="rd-h-pair"><figure>%(before)s<figcaption class="rd-cap">Before · Elderwood — the arched window wall in framing.</figcaption></figure>
-<figure>%(after)s<figcaption class="rd-cap">After · the same wall — boarded, with the arch formed and taped.</figcaption></figure></div>
+<div class="rd-h-pair"><figure>%(before)s<figcaption class="rd-cap">Elderwood — an arched window wall in framing.</figcaption></figure>
+<figure>%(after)s<figcaption class="rd-cap">Elderwood — an arch formed, boarded and taped.</figcaption></figure></div>
 </div>
 </div>
 </section>
@@ -123,7 +123,7 @@ def body():
 ''' % dict(motion=media.motion('v-home-protection') + media.VIDEO_JS, hero=media.pic('home-vaulted-bedroom', '(max-width: 820px) 100vw, 40vw', eager=True), hero_cap=media.caption('home-vaulted-bedroom'),
            care=''.join(media.fig(x, '(max-width: 700px) 72vw, 23vw') for x in ['home-protected-hallway', 'home-sealed-room', 'home-lit-niches', 'home-smooth-walls']),
            before=img('ho-before-ew.jpg', 'Arched window wall in framing, Elderwood', 900, 1600),
-           after=img('ho-after-ew.jpg', 'The same arched window wall boarded and taped, Elderwood', 900, 1600),
+           after=img('ho-after-ew.jpg', 'Arched window wall boarded and taped, Elderwood', 900, 1600),
            thompson=img('ho-mh-headlamp.jpg', 'Finisher on stilts checking ceiling tape under a headlamp, Mississauga Heights', 900, 1600),
            svc=svc, why=why, steps=steps, price=price, faq=faq, guides=guides)
 
