@@ -300,6 +300,31 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Open: pause the blog auto-publishing before cutover; confirm Search Console domain property access (2 google-site-verification TXT records exist) and export Pages (3 months) to decide which posts to migrate as Journal articles (option B).
 - Observation (not changed): SPF authorises only secureserver.net with -all; Microsoft 365 DKIM + DMARC p=none carry delivery. Optional separate email task.
 
+## LAUNCH — 9 Dec 2026 (Task 015, approved by the owner 13:05 EST)
+- Live: https://ricartidrywall.ca. DNS switched 06:37 EST (only @ A + www CNAME); indexing enabled 12:03 EST.
+- Production: commit 71e84b2, deployment dpl_E9QoYnfFHVcLPpNdpMrDqUPrtDyz. Launch transform recorded in _source/launch_step_i.py
+  (noindex removed from 95 pages; search + 404 stay noindex, follow; X-Robots-Tag kept on preview hosts and /api;
+  robots.txt allows crawling except /api/; sitemap 95 URLs incl. privacy; Privacy Policy effective 9 Dec 2026).
+- Rollback: Instant Rollback to dpl_8YTZjMMYZ34kS3wtra2suGnRu6pZ (390cc44, noindex) or backup/production-390cc44;
+  older: backup/production-1715825 / -663e08a / -9f0b1a3 / backup/original-main-c681f25; DNS back: @ A 160.153.0.198, www CNAME @.
+- Validation: Step G (live forms/email) PASS; Step H audit PASS (3 non-blocking warnings); Step I done.
+  PageSpeed (owner): Performance 100/100/100/99 (home m/d, estimate m/d), SEO 100 on all four; this is the performance baseline.
+- Search Console: Domain property verified; sitemap submitted, 95 pages discovered; homepage live test "URL is available to Google".
+- Task 015 closes when the post-deployment enquiry test is confirmed.
+- Docs: Final Website Readiness Report, Launch Closeout Report, Launch Execution & Rollback Runbook, Tasks 010-A/B assessment.
+
+## Next phase — Digital Transformation (each phase needs owner approval)
+- A. Post-launch stabilization (Task 018 part 1, Dec 2026–Jan 2027): indexing monitoring (incl. homepage indexing request),
+  crawl/redirect/404 checks, DNS TTL back to 1 h, optional DMARC reporting, WordPress hosting decision after 8 Jan 2027.
+- B. Search & conversion optimization (Task 018 part 2): shorter titles/descriptions, contrast decision (slogan, form hints),
+  logo aspect ratio + responsive logo, image formats (~233 KiB desktop), forced reflow site.js:167, font/critical path,
+  render-blocking CSS, /api/uploads/config on the estimate critical path (with Task 010), CSP report-only first,
+  real-user Core Web Vitals, Google Business Profile alignment after the support case.
+- C. Tasks 010-A/010-B (deferred): DynamoDB enquiry store, owner portal (Microsoft 365), S3 uploads + GuardDuty; limits agreed in
+  principle: 25 files, 1 GB/enquiry; drawings 150 MB, documents 50 MB, spreadsheets 25 MB, photos 30 MB, videos 500 MB (max 3).
+  Existing AWS resources (account 137806983223, ca-central-1 bucket, ricarti-enquiries-preview) preserved; start with a read-only audit.
+- D. Task 012: GoHighLevel CRM, then JobTread.
+- E. Task 017 and later: Instagram growth, privacy-respecting analytics, AI drawing analysis and takeoffs.
 ## Task 014 (in preview, 10 Dec 2026)
 - Founding year corrected by the owner: established 2011 (not 2009). Updated across all 5 languages, metadata, JSON-LD foundingDate, search indexes and build sources.
 - Glen Park added (preview; title "Glen Park" per owner): Selected Projects #02 (4-photo gallery, cover IMG_0403), featured section on Architectural Finishing (IMG_0404, IMG_0405), one photo on Builders (IMG_0406, replaces the duplicate acoustic photo). Source: _source/add_glen.py; re-run it after any make_portfolio.py run.
