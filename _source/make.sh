@@ -8,3 +8,4 @@ python3 /home/claude/build/pages.py > /tmp/pages.log; tail -1 /tmp/pages.log
 for l in pt es fr it; do python3 /home/claude/build/i18n.py build $l; done
 python3 /home/claude/build/i18n.py relink
 python3 /home/claude/build/social_lang.py
+python3 /home/claude/build/notfound.py > /dev/null
