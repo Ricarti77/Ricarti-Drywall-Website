@@ -11,6 +11,10 @@
 2268,
 4032
 ],
+"drywall-shower-foam": [
+2120,
+3024
+],
 "drywall-curved-detail": [
 3213,
 5712
@@ -85,6 +89,14 @@
 ],
 "arch-curve-measure": [
 4284,
+5712
+],
+"acoustic-wall-assembly": [
+3024,
+4032
+],
+"acoustic-cavities": [
+3213,
 5712
 ],
 "acoustic-crew-board": [
@@ -242,5 +254,33 @@
 "pf-steel-corridor": [
 2268,
 4032
+],
+"pj-glen-park-01": [
+3213,
+5712
+],
+"pj-glen-park-02": [
+5712,
+3213
+],
+"pj-glen-park-03": [
+5712,
+3213
+],
+"pj-glen-park-04": [
+3213,
+5712
+],
+"glen-stair-guard": [
+5712,
+3213
+],
+"glen-stair-side": [
+5712,
+3213
+],
+"glen-stair-long": [
+3213,
+5712
 ]
 }

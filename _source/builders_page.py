@@ -74,7 +74,7 @@ def body():
 <div class="rd-caps">
 <div class="rd-caps-img">
 <figure class="rd-caps-main">%(img_arch)s<figcaption class="rd-cap">Elderwood — round ceiling, boarded and taped.</figcaption></figure>
-<div class="rd-caps-pair"><figure>%(img_ins)s<figcaption class="rd-cap">Elderwood — insulated walls before board.</figcaption></figure><figure>%(img_ac)s<figcaption class="rd-cap">Acoustic wall assembly in progress.</figcaption></figure></div>
+<div class="rd-caps-pair"><figure>%(img_ins)s<figcaption class="rd-cap">Elderwood — insulated walls before board.</figcaption></figure><figure>%(img_ac)s<figcaption class="rd-cap">Glen Park Project — curved stair walls with rounded ends.</figcaption></figure></div>
 </div>
 <div class="rd-caps-txt">
 <p class="rd-kicker">Specialized capabilities</p>
@@ -126,7 +126,7 @@ def body():
            site=''.join(media.fig(x, '(max-width: 700px) 72vw, 23vw') for x in ['builders-boom-delivery', 'builders-protected-floor', 'builders-tray-finishing', 'builders-commercial-ceilings']),
            img_arch=img('b-ew-round.jpg', 'Round ceiling boarded and taped over a hallway, Elderwood', 1000, 1250, '/images/b-ew-round-600.jpg 600w, /images/b-ew-round.jpg 1000w', '(max-width: 820px) 100vw, 40vw'),
            img_ins=img('b-ew-insul-480.jpg', 'Insulated walls under open joists and a steel ceiling grid, Elderwood', 480, 600),
-           img_ac=img('b-acoustic-480.jpg', 'Acoustic wall assembly in progress on a shared wall', 480, 600),
+           img_ac=media.pic('glen-stair-long', '(max-width: 820px) 50vw, 20vw', cls=''),
            strengths=strengths, caps=caps, steps=steps, areas=areas, faq=faq, send=send)
 
 CSS = '''

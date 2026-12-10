@@ -269,6 +269,117 @@
    "client_permission": "approved (owner, 2026-12-02)"
   },
   {
+   "id": "glen-park",
+   "name": "Glen Park Project",
+   "published": true,
+   "location": {
+    "street": null,
+    "neighbourhood": null,
+    "city": null,
+    "city_verified": false
+   },
+   "project_type": null,
+   "client_type": null,
+   "builder": null,
+   "year": null,
+   "services_performed": [
+    "Drywall installation",
+    "Architectural finishing"
+   ],
+   "services_i18n": {
+    "en": [
+     "Drywall installation",
+     "Architectural finishing"
+    ],
+    "pt": [
+     "Instalação de drywall",
+     "Acabamentos arquitetônicos"
+    ],
+    "es": [
+     "Instalación de drywall",
+     "Acabados arquitectónicos"
+    ],
+    "fr": [
+     "Pose de gypse",
+     "Finition architecturale"
+    ],
+    "it": [
+     "Posa di cartongesso",
+     "Finiture architettoniche"
+    ]
+   },
+   "documented_work": [
+    "architectural",
+    "drywall-finishing"
+   ],
+   "summary": {
+    "en": "A custom staircase finished in drywall: curved guard walls, rounded ends and a raked soffit that turns into the wall in one continuous curve. Our architectural drywall work is complete; other construction on the project is still under way.",
+    "pt": "Uma escada sob medida com acabamento em drywall: paredes-guarda curvas, extremidades arredondadas e um forro inclinado que se une à parede em uma única curva contínua. Nosso trabalho de drywall arquitetônico está concluído; outras etapas da obra ainda estão em andamento.",
+    "es": "Una escalera a medida terminada en drywall: muros de protección curvos, extremos redondeados y un plafón inclinado que se une al muro en una sola curva continua. Nuestro trabajo de drywall arquitectónico está terminado; otras etapas de la obra siguen en curso.",
+    "fr": "Un escalier sur mesure fini en gypse : murs-garde-corps courbes, extrémités arrondies et soffite incliné qui rejoint le mur en une seule courbe continue. Nos travaux de gypse architectural sont terminés; d’autres travaux se poursuivent sur le chantier.",
+    "it": "Una scala su misura rifinita in cartongesso: parapetti curvi, estremità arrotondate e un intradosso inclinato che si unisce alla parete in un’unica curva continua. Il nostro lavoro di cartongesso architettonico è concluso; altre lavorazioni del cantiere sono ancora in corso."
+   },
+   "cover": {
+    "file": "pf2-glen-park.jpg",
+    "file_small": "pf2-glen-park-600.jpg",
+    "src": "G12_IMG_0403",
+    "alt": {
+     "en": "Curved drywall stair wall with a rounded end at its base, Glen Park Project",
+     "pt": "Parede curva de drywall na escada, com a extremidade arredondada na base, Glen Park Project",
+     "es": "Muro curvo de drywall en la escalera, con el extremo redondeado en la base, Glen Park Project",
+     "fr": "Mur d’escalier courbe en gypse, avec une extrémité arrondie à sa base, Glen Park Project",
+     "it": "Parete curva in cartongesso della scala, con l’estremità arrotondata alla base, Glen Park Project"
+    }
+   },
+   "photos": [
+    {
+     "file": "m/pj-glen-park-01-1280.jpg",
+     "src": "G12_IMG_0403",
+     "caption": {
+      "en": "Curved stair wall rising to the raked soffit, with a rounded end at its base.",
+      "pt": "Parede curva da escada subindo até o forro inclinado, com a extremidade arredondada na base.",
+      "es": "Muro curvo de la escalera que sube hasta el plafón inclinado, con el extremo redondeado en la base.",
+      "fr": "Mur d’escalier courbe montant jusqu’au soffite incliné, avec une extrémité arrondie à sa base.",
+      "it": "Parete curva della scala che sale fino all’intradosso inclinato, con l’estremità arrotondata alla base."
+     }
+    },
+    {
+     "file": "m/pj-glen-park-02-1280.jpg",
+     "src": "G12_IMG_0404",
+     "caption": {
+      "en": "Curved guard walls around the stair opening, under the raked soffit.",
+      "pt": "Paredes-guarda curvas ao redor da abertura da escada, sob o forro inclinado.",
+      "es": "Muros de protección curvos alrededor del hueco de la escalera, bajo el plafón inclinado.",
+      "fr": "Murs-garde-corps courbes autour de la trémie d’escalier, sous le soffite incliné.",
+      "it": "Parapetti curvi in cartongesso attorno al vano scala, sotto l’intradosso inclinato."
+     }
+    },
+    {
+     "file": "m/pj-glen-park-03-1280.jpg",
+     "src": "G12_IMG_0405",
+     "caption": {
+      "en": "The staircase from the side: raked soffit, guard wall and rounded ends.",
+      "pt": "A escada vista de lado: forro inclinado, parede-guarda e extremidades arredondadas.",
+      "es": "La escalera vista de lado: plafón inclinado, muro de protección y extremos redondeados.",
+      "fr": "L’escalier vu de côté : soffite incliné, mur-garde-corps et extrémités arrondies.",
+      "it": "La scala vista di lato: intradosso inclinato, parapetto ed estremità arrotondate."
+     }
+    },
+    {
+     "file": "m/pj-glen-park-04-1280.jpg",
+     "src": "G12_IMG_0406",
+     "caption": {
+      "en": "The curved stair wall, seen along the length of the main floor.",
+      "pt": "A parede curva da escada, vista ao longo de todo o piso principal.",
+      "es": "El muro curvo de la escalera, visto a lo largo de toda la planta principal.",
+      "fr": "Le mur d’escalier courbe, vu sur toute la longueur de l’étage principal.",
+      "it": "La parete curva della scala, vista lungo tutto il piano principale."
+     }
+    }
+   ],
+   "notes": "Owner photos 9 Dec 2026 (folder 12 - Glen Park Project). Owner confirmed name, client permission, and that the architectural drywall work shown is complete while other construction continues. No city provided."
+  },
+  {
    "id": "kingsway-crescent",
    "name": "Kingsway Crescent",
    "published": true,

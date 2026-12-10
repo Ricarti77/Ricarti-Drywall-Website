@@ -31,6 +31,10 @@ PHOTOS = {
  'arch-sunburst': ('04_IMG_3013', 'Sunburst ceiling medallion, taped.', '50% 30%'),
  'arch-curved-stair': ('05_IMG_9789', 'Curved wall following a staircase.', '50% 45%'),
  'arch-curve-measure': ('05_IMG_8684', 'Checking a curved detail with a tape measure.', '50% 45%'),
+ # Glen Park Project (owner photos 9 Dec 2026; see add_glen.py)
+ 'glen-stair-guard': ('G12_IMG_0404', 'Curved guard walls around the stair opening, under the raked soffit.', '50% 50%'),
+ 'glen-stair-side': ('G12_IMG_0405', 'The staircase from the side: raked soffit, guard wall and rounded ends.', '50% 50%'),
+ 'glen-stair-long': ('G12_IMG_0406', 'The curved stair wall, seen along the length of the main floor.', '50% 50%'),
  # Acoustic & Soundproofing
  'acoustic-wall-assembly': ('06_IMG_0865', 'Acoustic wall assembly in progress on a shared wall.', '50% 50%'),
  'acoustic-cavities': ('P01_IMG_3483', 'Insulated wall cavities beside steel studs, Elderwood.', '50% 55%'),
@@ -139,6 +143,13 @@ def caption(pid):
     if pid in CAPTIONS: return esc(CAPTIONS[pid])
     return esc(KEEP[pid][1] if pid in KEEP else PHOTOS[pid][1])
 
+def pic_wide(pid, sizes, widths=(640, 960, 1280, 1920)):
+    """Landscape photo with a 1920 px step for large editorial layouts."""
+    src, alt, pos = PHOTOS[pid]; w, h = _dims.get(pid, (1920, 1080))
+    ss = lambda ext: ', '.join('/images/m/%s-%d.%s %dw' % (pid, x, ext, x) for x in widths)
+    return ('<picture><source type="image/avif" srcset="%s" sizes="%s"><img class="rd-m-img" src="/images/m/%s-1280.jpg" srcset="%s" sizes="%s" alt="%s" width="1920" height="%d" loading="lazy" decoding="async"></picture>'
+            % (ss('avif'), sizes, pid, ss('jpg'), sizes, esc(alt), round(1920 * h / w)))
+
 def fig(pid, sizes='(max-width: 700px) 80vw, 25vw', eager=False):
     return '<figure class="rd-m-fig">%s<figcaption class="rd-cap">%s</figcaption></figure>' % (pic(pid, sizes, eager), caption(pid))
 
@@ -155,6 +166,17 @@ def motion(vid, kicker='In motion', heading='See the work <em>in motion.</em>', 
             % (vid, kicker, vid, heading, text, video(vid)))
 
 CSS = '''
+.rd-feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
+.rd-feat figure{margin:0;min-width:0}
+.rd-feat img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#e9e4dc}
+.rd-feat-p{margin:20px 0 0;font-size:17px;line-height:1.65;max-width:52ch}
+.rd-feat-list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--hair)}
+.rd-feat-list li{padding:12px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.rd-feat-note{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.rd-feat-cta{margin:22px 0 0}
+.rd-feat-side{margin-top:clamp(24px,3vw,40px)!important}
+.rd-feat-txt{position:sticky;top:120px}
+@media (max-width:900px){.rd-feat{grid-template-columns:1fr}.rd-feat-txt{position:static;order:-1}}
 .rd-m-fig{margin:0;min-width:0}
 .rd-m-fig .rd-m-img,.rd-m-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#e9e4dc}
 .rd-m-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
