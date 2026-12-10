@@ -270,7 +270,7 @@
   },
   {
    "id": "glen-park",
-   "name": "Glen Park Project",
+   "name": "Glen Park",
    "published": true,
    "location": {
     "street": null,
@@ -324,11 +324,11 @@
     "file_small": "pf2-glen-park-600.jpg",
     "src": "G12_IMG_0403",
     "alt": {
-     "en": "Curved drywall stair wall with a rounded end at its base, Glen Park Project",
-     "pt": "Parede curva de drywall na escada, com a extremidade arredondada na base, Glen Park Project",
-     "es": "Muro curvo de drywall en la escalera, con el extremo redondeado en la base, Glen Park Project",
-     "fr": "Mur d’escalier courbe en gypse, avec une extrémité arrondie à sa base, Glen Park Project",
-     "it": "Parete curva in cartongesso della scala, con l’estremità arrotondata alla base, Glen Park Project"
+     "en": "Curved drywall stair wall with a rounded end at its base, Glen Park",
+     "pt": "Parede curva de drywall na escada, com a extremidade arredondada na base, Glen Park",
+     "es": "Muro curvo de drywall en la escalera, con el extremo redondeado en la base, Glen Park",
+     "fr": "Mur d’escalier courbe en gypse, avec une extrémité arrondie à sa base, Glen Park",
+     "it": "Parete curva in cartongesso della scala, con l’estremità arrotondata alla base, Glen Park"
     }
    },
    "photos": [

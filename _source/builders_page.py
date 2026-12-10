@@ -74,7 +74,7 @@ def body():
 <div class="rd-caps">
 <div class="rd-caps-img">
 <figure class="rd-caps-main">%(img_arch)s<figcaption class="rd-cap">Elderwood — round ceiling, boarded and taped.</figcaption></figure>
-<div class="rd-caps-pair"><figure>%(img_ins)s<figcaption class="rd-cap">Elderwood — insulated walls before board.</figcaption></figure><figure>%(img_ac)s<figcaption class="rd-cap">Glen Park Project — curved stair walls with rounded ends.</figcaption></figure></div>
+<div class="rd-caps-pair"><figure>%(img_ins)s<figcaption class="rd-cap">Elderwood — insulated walls before board.</figcaption></figure><figure>%(img_ac)s<figcaption class="rd-cap">Glen Park — curved stair walls with rounded ends.</figcaption></figure></div>
 </div>
 <div class="rd-caps-txt">
 <p class="rd-kicker">Specialized capabilities</p>

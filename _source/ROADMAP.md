@@ -302,4 +302,4 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 
 ## Task 014 (in preview, 10 Dec 2026)
 - Founding year corrected by the owner: established 2011 (not 2009). Updated across all 5 languages, metadata, JSON-LD foundingDate, search indexes and build sources.
-- Glen Park Project added (preview): Selected Projects #02 (4-photo gallery, cover IMG_0403), featured section on Architectural Finishing (IMG_0404, IMG_0405), one photo on Builders (IMG_0406, replaces the duplicate acoustic photo). Source: _source/add_glen.py; re-run it after any make_portfolio.py run.
+- Glen Park added (preview; title "Glen Park" per owner): Selected Projects #02 (4-photo gallery, cover IMG_0403), featured section on Architectural Finishing (IMG_0404, IMG_0405), one photo on Builders (IMG_0406, replaces the duplicate acoustic photo). Source: _source/add_glen.py; re-run it after any make_portfolio.py run.

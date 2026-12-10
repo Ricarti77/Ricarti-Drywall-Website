@@ -219,15 +219,15 @@ def img(src, alt, w=900, h=1600, eager=False):
     return '<img src="/images/%s" alt="%s" width="%d" height="%d" %s>' % (src, alt, w, h, load)
 
 def glen_feature():
-    """Task 014 (Dec 2026): featured Glen Park Project on Architectural Finishing (owner-approved photos)."""
+    """Task 014 (Dec 2026): featured Glen Park on Architectural Finishing (owner-approved photos)."""
     return ('''<section class="rd-wrap rd-sec rd-feat" aria-labelledby="feat-h">
 <div class="rd-feat-imgs"><figure class="rd-feat-main">%s<figcaption class="rd-cap">%s</figcaption></figure>
 <figure class="rd-feat-side">%s<figcaption class="rd-cap">%s</figcaption></figure></div>
-<div class="rd-feat-txt"><p class="rd-kicker">Featured project</p><h2 id="feat-h" class="rd-h2">Glen Park Project: <em>a staircase in curves.</em></h2>
+<div class="rd-feat-txt"><p class="rd-kicker">Featured project</p><h2 id="feat-h" class="rd-h2">Glen Park: <em>a staircase in curves.</em></h2>
 <p class="rd-feat-p">A custom staircase where the drywall carries the architecture: curved guard walls, rounded ends and a raked soffit that turns into the wall in one continuous line.</p>
 <ul class="rd-feat-list"><li>Curved drywall guard walls</li><li>Rounded ends and transitions</li><li>Raked soffit with a curved return</li></ul>
 <p class="rd-feat-note">Our architectural drywall work on this project is complete. Other construction is still under way.</p>
-<p class="rd-feat-cta"><a class="rd-link" href="/#project-glen-park">View the Glen Park Project gallery</a></p></div>
+<p class="rd-feat-cta"><a class="rd-link" href="/#project-glen-park">View the Glen Park gallery</a></p></div>
 </section>''' % (media.pic_wide('glen-stair-guard', '(max-width: 900px) 100vw, 56vw'), media.caption('glen-stair-guard'),
                media.pic_wide('glen-stair-side', '(max-width: 900px) 100vw, 56vw'), media.caption('glen-stair-side')))
 

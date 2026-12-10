@@ -1,5 +1,5 @@
-"""Task 014 (Dec 2026): Glen Park Project — owner photos of 9 Dec 2026 (IMG_0403-0406, owner folder "12 - Glen Park Project").
-Owner confirmed: project name "Glen Park Project"; client permission to publish; the architectural drywall work shown is complete,
+"""Task 014 (Dec 2026): Glen Park — owner photos of 9 Dec 2026 (IMG_0403-0406, owner folder "12 - Glen Park Project").
+Owner confirmed: project name "Glen Park"; client permission to publish; the architectural drywall work shown is complete,
 other construction is still ongoing. No city given, so none is shown. Photos are authentic: converted from HEIC (Display P3 -> sRGB),
 resized only, no retouching. Idempotent: images, projects.json entry, media dims and translation memories."""
 import sys, os, json, html
@@ -9,7 +9,7 @@ from pick import full
 from PIL import Image
 REPO = '/home/claude/ricarti-drywall-website/images'; OUT = REPO + '/m'
 L = ('en', 'pt', 'es', 'fr', 'it')
-NAME = 'Glen Park Project'; PID = 'glen-park'
+NAME = 'Glen Park'; PID = 'glen-park'
 CAPS = {
  'G12_IMG_0403': ('Curved stair wall rising to the raked soffit, with a rounded end at its base.',
                   'Parede curva da escada subindo até o forro inclinado, com a extremidade arredondada na base.',
@@ -38,11 +38,11 @@ SUMMARY = ('A custom staircase finished in drywall: curved guard walls, rounded 
            'Una escalera a medida terminada en drywall: muros de protección curvos, extremos redondeados y un plafón inclinado que se une al muro en una sola curva continua. Nuestro trabajo de drywall arquitectónico está terminado; otras etapas de la obra siguen en curso.',
            'Un escalier sur mesure fini en gypse : murs-garde-corps courbes, extrémités arrondies et soffite incliné qui rejoint le mur en une seule courbe continue. Nos travaux de gypse architectural sont terminés; d’autres travaux se poursuivent sur le chantier.',
            'Una scala su misura rifinita in cartongesso: parapetti curvi, estremità arrotondate e un intradosso inclinato che si unisce alla parete in un’unica curva continua. Il nostro lavoro di cartongesso architettonico è concluso; altre lavorazioni del cantiere sono ancora in corso.')
-COVER_ALT = ('Curved drywall stair wall with a rounded end at its base, Glen Park Project',
-             'Parede curva de drywall na escada, com a extremidade arredondada na base, Glen Park Project',
-             'Muro curvo de drywall en la escalera, con el extremo redondeado en la base, Glen Park Project',
-             'Mur d’escalier courbe en gypse, avec une extrémité arrondie à sa base, Glen Park Project',
-             'Parete curva in cartongesso della scala, con l’estremità arrotondata alla base, Glen Park Project')
+COVER_ALT = ('Curved drywall stair wall with a rounded end at its base, Glen Park',
+             'Parede curva de drywall na escada, com a extremidade arredondada na base, Glen Park',
+             'Muro curvo de drywall en la escalera, con el extremo redondeado en la base, Glen Park',
+             'Mur d’escalier courbe en gypse, avec une extrémité arrondie à sa base, Glen Park',
+             'Parete curva in cartongesso della scala, con l’estremità arrotondata alla base, Glen Park')
 SERVICES = {'en': ['Drywall installation', 'Architectural finishing'], 'pt': ['Instalação de drywall', 'Acabamentos arquitetônicos'],
             'es': ['Instalación de drywall', 'Acabados arquitectónicos'], 'fr': ['Pose de gypse', 'Finition architecturale'],
             'it': ['Posa di cartongesso', 'Finiture architettoniche']}
@@ -51,7 +51,7 @@ MEDIA = {'glen-stair-guard': 'G12_IMG_0404', 'glen-stair-side': 'G12_IMG_0405', 
 # Page text (English source -> pt, es, fr, it); used by service_pages.py / builders_page.py
 TEXT = {
  'Featured project': ('Projeto em destaque', 'Proyecto destacado', 'Projet vedette', 'Progetto in evidenza'),
- 'Glen Park Project: <0>a staircase in curves.</0>': ('Glen Park Project: <0>uma escada em curvas.</0>', 'Glen Park Project: <0>una escalera en curvas.</0>', 'Glen Park Project : <0>un escalier tout en courbes.</0>', 'Glen Park Project: <0>una scala fatta di curve.</0>'),
+ 'Glen Park: <0>a staircase in curves.</0>': ('Glen Park: <0>uma escada em curvas.</0>', 'Glen Park: <0>una escalera en curvas.</0>', 'Glen Park : <0>un escalier tout en courbes.</0>', 'Glen Park: <0>una scala fatta di curve.</0>'),
  'A custom staircase where the drywall carries the architecture: curved guard walls, rounded ends and a raked soffit that turns into the wall in one continuous line.':
    ('Uma escada sob medida em que o drywall define a arquitetura: paredes-guarda curvas, extremidades arredondadas e um forro inclinado que se une à parede em uma linha contínua.',
     'Una escalera a medida en la que el drywall define la arquitectura: muros de protección curvos, extremos redondeados y un plafón inclinado que se une al muro en una línea continua.',
@@ -65,8 +65,8 @@ TEXT = {
  'Curved drywall guard walls': ('Paredes-guarda curvas em drywall', 'Muros de protección curvos en drywall', 'Murs-garde-corps courbes en gypse', 'Parapetti curvi in cartongesso'),
  'Rounded ends and transitions': ('Extremidades e transições arredondadas', 'Extremos y transiciones redondeados', 'Extrémités et transitions arrondies', 'Estremità e transizioni arrotondate'),
  'Raked soffit with a curved return': ('Forro inclinado com retorno curvo', 'Plafón inclinado con retorno curvo', 'Soffite incliné avec retour courbe', 'Intradosso inclinato con risvolto curvo'),
- '<0>View the Glen Park Project gallery</0>': ('<0>Ver a galeria do Glen Park Project</0>', '<0>Ver la galería de Glen Park Project</0>', '<0>Voir la galerie de Glen Park Project</0>', '<0>Vedi la galleria di Glen Park Project</0>'),
- 'Glen Park Project — curved stair walls with rounded ends.': ('Glen Park Project — paredes curvas da escada com extremidades arredondadas.', 'Glen Park Project — muros curvos de la escalera con extremos redondeados.', 'Glen Park Project — murs d’escalier courbes aux extrémités arrondies.', 'Glen Park Project — pareti curve della scala con estremità arrotondate.'),
+ '<0>View the Glen Park gallery</0>': ('<0>Ver a galeria de Glen Park</0>', '<0>Ver la galería de Glen Park</0>', '<0>Voir la galerie de Glen Park</0>', '<0>Vedi la galleria di Glen Park</0>'),
+ 'Glen Park — curved stair walls with rounded ends.': ('Glen Park — paredes curvas da escada com extremidades arredondadas.', 'Glen Park — muros curvos de la escalera con extremos redondeados.', 'Glen Park — murs d’escalier courbes aux extrémités arrondies.', 'Glen Park — pareti curve della scala con estremità arrotondate.'),
 }
 
 def images():

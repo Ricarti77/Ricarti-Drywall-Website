@@ -1958,7 +1958,12 @@
   "Raked soffit with a curved return": "Plafón inclinado con retorno curvo",
   "View the Glen Park Project gallery": "Ver la galería de Glen Park Project",
   "Glen Park Project — curved stair walls with rounded ends.": "Glen Park Project — muros curvos de la escalera con extremos redondeados.",
-  "<0>View the Glen Park Project gallery</0>": "<0>Ver la galería de Glen Park Project</0>"
+  "<0>View the Glen Park Project gallery</0>": "<0>Ver la galería de Glen Park Project</0>",
+  "Glen Park": "Glen Park",
+  "GLEN PARK": "GLEN PARK",
+  "Glen Park: <0>a staircase in curves.</0>": "Glen Park: <0>una escalera en curvas.</0>",
+  "<0>View the Glen Park gallery</0>": "<0>Ver la galería de Glen Park</0>",
+  "Glen Park — curved stair walls with rounded ends.": "Glen Park — muros curvos de la escalera con extremos redondeados."
  },
  "attrs": {
   "Ricarti Drywall": "Ricarti Drywall",
@@ -2582,7 +2587,13 @@
   "Raked soffit with a curved return": "Plafón inclinado con retorno curvo",
   "View the Glen Park Project gallery": "Ver la galería de Glen Park Project",
   "Glen Park Project — curved stair walls with rounded ends.": "Glen Park Project — muros curvos de la escalera con extremos redondeados.",
-  "<0>View the Glen Park Project gallery</0>": "<0>Ver la galería de Glen Park Project</0>"
+  "<0>View the Glen Park Project gallery</0>": "<0>Ver la galería de Glen Park Project</0>",
+  "Curved drywall stair wall with a rounded end at its base, Glen Park": "Muro curvo de drywall en la escalera, con el extremo redondeado en la base, Glen Park",
+  "Open the Glen Park gallery, 4 photos": "Abrir la galería de Glen Park, 4 fotos",
+  "Glen Park": "Glen Park",
+  "Glen Park: <0>a staircase in curves.</0>": "Glen Park: <0>una escalera en curvas.</0>",
+  "<0>View the Glen Park gallery</0>": "<0>Ver la galería de Glen Park</0>",
+  "Glen Park — curved stair walls with rounded ends.": "Glen Park — muros curvos de la escalera con extremos redondeados."
  },
  "scripts": {
   "\"PHOTOS OR PLANS (OPTIONAL)\":\"DRAWINGS (PDF)\"": "\"FOTOS O PLANOS (OPCIONAL)\":\"PLANOS (PDF)\"",
