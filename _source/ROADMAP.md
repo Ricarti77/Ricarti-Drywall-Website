@@ -325,6 +325,7 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
   Existing AWS resources (account 137806983223, ca-central-1 bucket, ricarti-enquiries-preview) preserved; start with a read-only audit.
 - D. Task 012: GoHighLevel CRM, then JobTread.
 - E. Task 017 and later: Instagram growth, privacy-respecting analytics, AI drawing analysis and takeoffs.
-## Task 014 (in preview, 10 Dec 2026)
+## Task 014 — released to production 10 Dec 2026 (owner-approved; the two Glen Park videos are deferred)
 - Founding year corrected by the owner: established 2011 (not 2009). Updated across all 5 languages, metadata, JSON-LD foundingDate, search indexes and build sources.
-- Glen Park added (preview; title "Glen Park" per owner): Selected Projects #02 (4-photo gallery, cover IMG_0403), featured section on Architectural Finishing (IMG_0404, IMG_0405), one photo on Builders (IMG_0406, replaces the duplicate acoustic photo). Source: _source/add_glen.py; re-run it after any make_portfolio.py run.
+- Glen Park added (title "Glen Park" per owner): Selected Projects #02 (4-photo gallery, cover IMG_0403), featured section on Architectural Finishing (IMG_0404, IMG_0405), one photo on Builders (IMG_0406, replaces the duplicate acoustic photo). Source: _source/add_glen.py; re-run it after any make_portfolio.py run.
+- Rollback point before release: backup/production-71e84b2 (deployment dpl_E9QoYnfFHVcLPpNdpMrDqUPrtDyz).
