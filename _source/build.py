@@ -52,7 +52,7 @@ BUSINESS = {
     "image": SITE + "/images/og-ricarti.jpg",
     "telephone": "+1-647-482-1139",
     "email": "cris@ricartidrywall.ca",
-    "foundingDate": "2009",
+    "foundingDate": "2011",
     "founder": {"@type": "Person", "name": "Cris Ricarti", "jobTitle": "Owner", "sameAs": [x['url'] for x in chrome._SOCIAL['profiles'] if x['structured_data'] == 'founder']},
     "description": "Family-owned insulation, steel framing, drywall and finishing contractor for homeowners and builders across the Greater Toronto Area, Hamilton, Waterloo Region, Simcoe County and Muskoka.",
     "legalName": "17252790 Canada Inc", "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"},

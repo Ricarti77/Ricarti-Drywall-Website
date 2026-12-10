@@ -56,9 +56,9 @@ def body():
 <div class="rd-cover-txt">
 <p class="rd-eyebrow">Built for Builders</p>
 <h1><span class="rd-display">Your Vision. <em>Our Precision.</em></span></h1>
-<p class="rd-lede">Since 2009, Ricarti Drywall has partnered with builders and construction professionals to deliver precision, reliability, and exceptional craftsmanship across every stage of insulation, drywall, and architectural finishing.</p>
+<p class="rd-lede">Since 2011, Ricarti Drywall has partnered with builders and construction professionals to deliver precision, reliability, and exceptional craftsmanship across every stage of insulation, drywall, and architectural finishing.</p>
 <div class="rd-cover-cta"><a class="rd-btn" href="/estimate?type=builder">Send Your Drawings</a><a class="rd-btn-o" href="tel:+16474821139">Discuss Your Project</a><a class="rd-link" href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a></div>
-<div class="rd-short rd-b-short"><b>IN SHORT</b>Ricarti Drywall is the insulation, drywall and architectural finishing partner for custom home builders, general contractors, architects, interior designers and residential developers, and for selected commercial contractors, across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka. Family-owned, since 2009.</div>
+<div class="rd-short rd-b-short"><b>IN SHORT</b>Ricarti Drywall is the insulation, drywall and architectural finishing partner for custom home builders, general contractors, architects, interior designers and residential developers, and for selected commercial contractors, across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka. Family-owned, since 2011.</div>
 </div>
 <figure>%(hero)s<figcaption class="rd-cap">%(hero_cap)s</figcaption></figure>
 </section>

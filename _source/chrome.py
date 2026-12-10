@@ -66,7 +66,7 @@ T = {
    est='Request an Estimate', enq='Enquire', call='Call', est_short='Estimate', skip='Skip to content', home='Ricarti Drywall, home',
    lang_label='Language', slogan='Perfection Starts Here!', region='Toronto · GTA · Hamilton · Waterloo Region · Simcoe County · Muskoka',
    ig_k='On Instagram', ig_h='Fresh off the trowel.', ig_follow='Follow @ricarti_drywall',
-   f_blurb='Insulation, steel framing, drywall and architectural finishing for homes across the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka. Family-owned since 2009.',
+   f_blurb='Insulation, steel framing, drywall and architectural finishing for homes across the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka. Family-owned since 2011.',
    f_services='Services', f_company='Company', f_contact='Contact',
    services=[(x['url'], x['label']) for x in _json_nav['services']],
    company=[('/homeowners', 'For homeowners'), ('/builders', 'For builders'), ('/areas', 'Service areas'), ('/journal', 'Journal'), ('/reviews', 'Reviews'), ('/estimate', 'Estimate & site visit'), ('/privacy', 'Privacy Policy')],

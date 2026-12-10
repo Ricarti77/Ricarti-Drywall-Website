@@ -14,7 +14,7 @@ SERVICES = [
  ('Custom architectural features', 'Arches, curved walls, niches, bulkheads and recessed details, built and finished with care.', '/architectural-drywall-finishing-toronto'),
 ]
 WHY = [
- ('Experience since 2009', 'A family-owned company focused on insulation, drywall and finishing for more than fifteen years.'),
+ ('Experience since 2011', 'A family-owned company focused on insulation, drywall and finishing for more than fifteen years.'),
  ('Professional craftsmanship', 'Every wall and ceiling checked under a work light before paint.'),
  ('Clear communication', 'One point of contact from the first visit to the final walkthrough, and straight answers about your options.'),
  ('Detailed written estimates', 'Materials, the finish level for each room, protection and clean-up, itemized so you can compare.'),
@@ -59,9 +59,9 @@ def body():
 <div class="rd-cover-txt">
 <p class="rd-eyebrow">Built Around Your Home</p>
 <h1><span class="rd-display">Your Home. <em>Our Commitment.</em></span></h1>
-<p class="rd-lede">Your home deserves exceptional craftsmanship. Since 2009, Ricarti Drywall has helped homeowners create more comfortable, beautiful, and energy-efficient living spaces through professional insulation, drywall, and architectural finishing solutions.</p>
+<p class="rd-lede">Your home deserves exceptional craftsmanship. Since 2011, Ricarti Drywall has helped homeowners create more comfortable, beautiful, and energy-efficient living spaces through professional insulation, drywall, and architectural finishing solutions.</p>
 <div class="rd-cover-cta"><a class="rd-btn" href="/estimate">Request an Estimate</a><a class="rd-btn-o" href="#services">Explore Our Services</a><a class="rd-link" href="tel:+16474821139">or call (647) 482-1139</a></div>
-<div class="rd-short rd-b-short"><b>IN SHORT</b>Ricarti Drywall helps homeowners across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka with renovations, basements, insulation upgrades, soundproofing, repairs and premium drywall finishing. A visit, a detailed written estimate, a clean and protected home, and a final walkthrough with you. Family-owned, since 2009.</div>
+<div class="rd-short rd-b-short"><b>IN SHORT</b>Ricarti Drywall helps homeowners across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka with renovations, basements, insulation upgrades, soundproofing, repairs and premium drywall finishing. A visit, a detailed written estimate, a clean and protected home, and a final walkthrough with you. Family-owned, since 2011.</div>
 </div>
 <figure>%(hero)s<figcaption class="rd-cap">%(hero_cap)s</figcaption></figure>
 </section>

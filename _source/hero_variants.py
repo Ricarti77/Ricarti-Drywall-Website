@@ -31,7 +31,7 @@ TEXT = '''<div class="rd-hero-txt">
 <p class="rd-eyebrow">Drywall · Insulation · Architectural Finishing</p>
 <h1><span class="rd-display">Perfection <em>Starts Here!</em></span><span class="rd-sub">Premium Drywall, Insulation &amp; Architectural Finishing.</span></h1>
 </div>'''
-FACTS = '<p class="rd-hero-facts"><span><b>Est. 2009</b> · family-owned</span><span><b>Level 4</b> standard · Level 5 on request</span><span>GTA · Hamilton · Waterloo Region · Simcoe County · Muskoka</span></p>'
+FACTS = '<p class="rd-hero-facts"><span><b>Est. 2011</b> · family-owned</span><span><b>Level 4</b> standard · Level 5 on request</span><span>GTA · Hamilton · Waterloo Region · Simcoe County · Muskoka</span></p>'
 CTA = '<p class="rd-hero-cta"><a class="rd-btn rd-btn-l" href="/estimate">Request an Estimate</a><a class="rd-btn-o rd-btn-ol" href="/estimate?type=builder">Builders — Send Your Drawings</a></p>'
 GRID = '<div class="rd-hero-grid" aria-hidden="true">' + '<span></span>' * 12 + '</div>'
 

@@ -223,7 +223,7 @@ def home():
 <h1><span class="rd-display">Perfection <em>Starts Here!</em></span><span class="rd-sub">Premium Drywall, Insulation, Steel Framing &amp; Architectural Finishing.</span></h1>
 </div>
 <div class="rd-hero-bar">
-<p class="rd-hero-facts"><span><b>Est. 2009</b> · family-owned</span><span>Specialists in <b>Level 4 &amp; Level 5</b> Finishing</span><span>GTA · Hamilton · Waterloo Region · Simcoe County · Muskoka</span></p>
+<p class="rd-hero-facts"><span><b>Est. 2011</b> · family-owned</span><span>Specialists in <b>Level 4 &amp; Level 5</b> Finishing</span><span>GTA · Hamilton · Waterloo Region · Simcoe County · Muskoka</span></p>
 <p class="rd-hero-cta"><a class="rd-btn rd-btn-l" href="/estimate">Request an Estimate</a><a class="rd-btn-o rd-btn-ol" href="/estimate?type=builder">Builders — Send Your Drawings</a></p>
 </div>
 </div>
@@ -240,7 +240,7 @@ def home():
 <div class="rd-wrap">
 <p class="rd-kicker">The practice</p>
 <h2 id="practice-h" class="rd-statement rd-rv">We build the surfaces architecture is judged by: the walls, the ceilings, and the way light falls across them.</h2>
-<p class="rd-lede rd-practice-p">Since 2009, Ricarti Drywall has delivered exceptional craftsmanship, precision, and reliability across custom homes, commercial projects, and residential renovations throughout Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka.</p>
+<p class="rd-lede rd-practice-p">Since 2011, Ricarti Drywall has delivered exceptional craftsmanship, precision, and reliability across custom homes, commercial projects, and residential renovations throughout Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka.</p>
 </div>
 </section>
 
@@ -253,7 +253,7 @@ def home():
 <p class="rd-lede">Specialized construction systems and architectural finishes for projects where quality is non-negotiable.</p>
 </header>
 <ol class="rd-dx-grid">%(expertise)s</ol>
-<p class="rd-exp-proof"><span><b>Since 2009</b> · family-owned</span><span><b>One crew</b> from insulation to paint-ready</span><span><b>WSIB</b> · $5M liability insurance</span><span><b>Written scope</b> on every project</span></p>
+<p class="rd-exp-proof"><span><b>Since 2011</b> · family-owned</span><span><b>One crew</b> from insulation to paint-ready</span><span><b>WSIB</b> · $5M liability insurance</span><span><b>Written scope</b> on every project</span></p>
 </div>
 </section>
 
@@ -331,7 +331,7 @@ def home():
     body += closing() + hero_final.js()
     page = '<div>' + chrome.header('/', over=True) + body + chrome.ig_strip() + chrome.footer() + '</div>'
     build.write_page('', 'Ricarti Drywall | Drywall, insulation and finishing in Toronto and the GTA',
-        'Family-owned since 2009. Insulation, steel framing, drywall and Level 4 or Level 5 finishing for homeowners and builders across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka.',
+        'Family-owned since 2011. Insulation, steel framing, drywall and Level 4 or Level 5 finishing for homeowners and builders across Toronto, the GTA, Hamilton, Waterloo Region, Simcoe County and Muskoka.',
         page, css=HOME_CSS + D_HOME_CSS + portfolio.CSS + media.CSS + TEAM_CSS + hero_final.css(), image=hero_final.og('hero-d-1600.jpg'), extra_schema=[portfolio.schema()],
         helmet=hero_final.helmet('<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-m-720.avif 720w, /images/hero-d-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">\n'
                '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-d-1080.avif 1080w, /images/hero-d-1600.avif 1600w, /images/hero-d-2160.avif 2160w" imagesizes="100vw" media="(min-width: 701px)" fetchpriority="high">'))

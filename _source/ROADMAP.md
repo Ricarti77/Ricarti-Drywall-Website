@@ -299,3 +299,7 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - DNS cutover: change ONLY @ A (now 160.153.0.198) and www CNAME (now @) to the values Vercel shows; all other 24 records (Microsoft 365, Resend, SPF, DKIM, DMARC, Google verification, GoDaddy) unchanged; nameservers stay at GoDaddy. Lower TTL to 600 the day before; rollback = restore the two old values. Backup: owner's zone export 2026-12-03.
 - Open: pause the blog auto-publishing before cutover; confirm Search Console domain property access (2 google-site-verification TXT records exist) and export Pages (3 months) to decide which posts to migrate as Journal articles (option B).
 - Observation (not changed): SPF authorises only secureserver.net with -all; Microsoft 365 DKIM + DMARC p=none carry delivery. Optional separate email task.
+
+## Task 014 (in preview, 10 Dec 2026)
+- Founding year corrected by the owner: established 2011 (not 2009). Updated across all 5 languages, metadata, JSON-LD foundingDate, search indexes and build sources.
+- Glen Park Project (architectural staircase, curved drywall) photos: pending owner upload.
