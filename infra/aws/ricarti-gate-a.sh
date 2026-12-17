@@ -76,6 +76,21 @@ q aws dynamodb describe-time-to-live --table-name "$TABLE" --output json >"$BACK
 q aws cloudtrail describe-trails --include-shadow-trails --output json >"$BACKUP/cloudtrail.json"
 q aws cloudformation describe-stacks --stack-name "$STACK" --output json >"$BACKUP/stack.json"
 ok "Current settings saved to $BACKUP"
+ORIG="$WORK/original"
+if [[ ! -f "$ORIG/state.json" && ( "$MODE" == plan || "$MODE" == apply ) ]]; then
+  # One-time record of the account BEFORE Gate A. Rollback returns to exactly this. Never overwritten.
+  mkdir -p "$ORIG"; cp "$BACKUP"/* "$ORIG"/
+  jq -n \
+    --arg stack "$(q aws cloudformation describe-stacks --stack-name "$STACK" --query 'Stacks[0].StackStatus' --output text)" \
+    --arg trail "$(aws cloudtrail get-trail --name "$TRAIL" >/dev/null 2>&1 && echo yes || echo no)" \
+    --arg analyzer "$(aws accessanalyzer get-analyzer --analyzer-name "$ANALYZER" >/dev/null 2>&1 && echo yes || echo no)" \
+    --arg logbucket "$(aws s3api head-bucket --bucket "$LOGBUCKET" >/dev/null 2>&1 && echo yes || echo no)" \
+    --arg gsi1 "$(jq -r '[.Table.GlobalSecondaryIndexes[]?|select(.IndexName=="gsi1")]|length' <<<"$TDESC")" \
+    --arg ttl "$(q aws dynamodb describe-time-to-live --table-name "$TABLE" --query TimeToLiveDescription.TimeToLiveStatus --output text)" \
+    --arg versioning "$(q aws s3api get-bucket-versioning --bucket "$BUCKET" --query Status --output text)" \
+    '{recorded: (now|todate), stack: $stack, trail: $trail, analyzer: $analyzer, logbucket: $logbucket, gsi1: $gsi1, ttl: $ttl, versioning: $versioning}' >"$ORIG/state.json"
+  ok "Pre-Gate A state recorded once in $ORIG (used by rollback)"
+fi
 
 # Shared values -------------------------------------------------------------------------------------
 UPLOAD_ROLE_ARN="arn:aws:iam::${ACCOUNT}:role/ricarti-website-uploads-preview"
@@ -97,45 +112,79 @@ OUR_POLICY=$(jq -n --arg b "$BUCKET" --arg a "$ACCOUNT" '[
 
 # ======================================================================================== ROLLBACK
 if [[ "$MODE" == rollback ]]; then
-  say "ROLLBACK — undo Gate A (data in the bucket and table is never deleted)"
-  echo "First set RD_UPLOADS_ENABLED=false in Vercel (Preview) and redeploy, so no upload is in progress."
+  say "ROLLBACK — return to the exact pre-Gate A state recorded in $WORK/original"
+  [[ -f "$WORK/original/state.json" ]] || die "No pre-Gate A record found; nothing to roll back to"
+  O="$WORK/original"; S=$(cat "$O/state.json"); st() { jq -r ".$1" <<<"$S"; }
+  echo "  Recorded: $(st recorded). Files in the bucket and items in the table are never touched."
+  echo "  First set RD_UPLOADS_ENABLED=false in Vercel (Preview) and redeploy, so no upload is in progress."
   read -r -p "Type ROLLBACK to continue: " A; [[ "$A" == ROLLBACK ]] || die "Cancelled"
-  if aws cloudformation describe-stacks --stack-name "$STACK" >/dev/null 2>&1; then
-    act "Delete stack $STACK (Vercel role, OIDC provider if the stack made it, malware scan plan, budget)" aws cloudformation delete-stack --stack-name "$STACK"
+  # Stack: only if Gate A created it. Its contents were all new (a pre-existing OIDC provider or budget is never in it).
+  if [[ -z "$(st stack)" ]] && aws cloudformation describe-stacks --stack-name "$STACK" >/dev/null 2>&1; then
+    act "Delete stack $STACK (upload role, scan role, malware plan; OIDC provider and budget only if Gate A created them)" aws cloudformation delete-stack --stack-name "$STACK"
     aws cloudformation wait stack-delete-complete --stack-name "$STACK"; ok "stack deleted"
-  else ok "stack not present"; fi
+  fi
+  # Bucket lists: remove only entries Gate A added; anything that existed before (or was added since by someone else) stays.
+  ids() { jq -r "$2" "$O/$1" 2>/dev/null | sort -u; }
+  OLDSIDS=$(ids s3-bucket-policy.json '.Policy|fromjson|.Statement[].Sid // empty')
   POL=$(q aws s3api get-bucket-policy --bucket "$BUCKET" --query Policy --output text)
   if [[ -n "$POL" ]]; then
-    REST=$(jq '.Statement |= map(select((.Sid // "") | startswith("Ricarti") | not))' <<<"$POL")
-    if [[ "$(jq '.Statement|length' <<<"$REST")" == 0 ]]; then act "Remove bucket policy (only Ricarti statements were in it)" aws s3api delete-bucket-policy --bucket "$BUCKET"
-    else act "Remove Ricarti statements from bucket policy, keep the others" aws s3api put-bucket-policy --bucket "$BUCKET" --policy "$REST"; fi
+    REST=$(jq --arg keep "$OLDSIDS" '.Statement |= map(select(((.Sid // "") | startswith("Ricarti") | not) or ((.Sid // "") as $s | ($keep|split("\n")|index($s)))))' <<<"$POL")
+    if [[ "$(jq -S . <<<"$REST")" != "$(jq -S . <<<"$POL")" ]]; then
+      if [[ "$(jq '.Statement|length' <<<"$REST")" == 0 ]]; then act "Remove bucket policy (it held only Gate A statements)" aws s3api delete-bucket-policy --bucket "$BUCKET"
+      else act "Remove Gate A statements from bucket policy" aws s3api put-bucket-policy --bucket "$BUCKET" --policy "$REST"; fi
+    fi
   fi
+  OLDCORS=$(ids s3-bucket-cors.json '.CORSRules[].ID // empty')
   CORS=$(q aws s3api get-bucket-cors --bucket "$BUCKET" --output json)
   if [[ -n "$CORS" ]]; then
-    REST=$(jq '.CORSRules | map(select((.ID // "") != "ricarti-website-uploads"))' <<<"$CORS")
-    if [[ "$REST" == "[]" ]]; then act "Remove CORS" aws s3api delete-bucket-cors --bucket "$BUCKET"
-    else act "Remove Ricarti CORS rule" aws s3api put-bucket-cors --bucket "$BUCKET" --cors-configuration "{\"CORSRules\":$REST}"; fi
+    REST=$(jq --arg keep "$OLDCORS" '.CORSRules | map(select((.ID // "") != "ricarti-website-uploads" or ($keep|split("\n")|index("ricarti-website-uploads"))))' <<<"$CORS")
+    if [[ "$(jq -S . <<<"$REST")" != "$(jq -S .CORSRules <<<"$CORS")" ]]; then
+      if [[ "$REST" == "[]" ]]; then act "Remove CORS (it held only the Gate A rule)" aws s3api delete-bucket-cors --bucket "$BUCKET"
+      else act "Remove Gate A CORS rule" aws s3api put-bucket-cors --bucket "$BUCKET" --cors-configuration "{\"CORSRules\":$REST}"; fi
+    fi
   fi
+  OLDLC=$(ids s3-bucket-lifecycle-configuration.json '.Rules[].ID // empty')
   LC=$(q aws s3api get-bucket-lifecycle-configuration --bucket "$BUCKET" --output json)
   if [[ -n "$LC" ]]; then
-    REST=$(jq '.Rules | map(select((.ID // "") | startswith("ricarti-") | not))' <<<"$LC")
-    if [[ "$REST" == "[]" ]]; then act "Remove lifecycle rules" aws s3api delete-bucket-lifecycle --bucket "$BUCKET"
-    else act "Remove Ricarti lifecycle rules, keep the others" aws s3api put-bucket-lifecycle-configuration --bucket "$BUCKET" --lifecycle-configuration "{\"Rules\":$REST}"; fi
+    REST=$(jq --arg keep "$OLDLC" '.Rules | map(select(((.ID // "") | startswith("ricarti-") | not) or ((.ID // "") as $s | ($keep|split("\n")|index($s)))))' <<<"$LC")
+    if [[ "$(jq -S . <<<"$REST")" != "$(jq -S .Rules <<<"$LC")" ]]; then
+      if [[ "$REST" == "[]" ]]; then act "Remove lifecycle (it held only Gate A rules)" aws s3api delete-bucket-lifecycle --bucket "$BUCKET"
+      else act "Remove Gate A lifecycle rules" aws s3api put-bucket-lifecycle-configuration --bucket "$BUCKET" --lifecycle-configuration "{\"Rules\":$REST}"; fi
+    fi
   fi
-  echo "  Versioning, public-access block, ownership and encryption are left ON on purpose (they only protect data)."
-  if [[ "$(q aws dynamodb describe-time-to-live --table-name "$TABLE" --query TimeToLiveDescription.TimeToLiveStatus --output text)" == ENABLED ]]; then
-    act "Disable TTL" aws dynamodb update-time-to-live --table-name "$TABLE" --time-to-live-specification Enabled=false,AttributeName=expiresAt
+  # Bucket settings: back to their recorded values.
+  ORIGN=$(jq -c 'del(.ResponseMetadata)' "$O/s3-bucket-notification-configuration.json" 2>/dev/null || echo '{}'); ORIGN=${ORIGN:-'{}'}
+  CURN=$(q aws s3api get-bucket-notification-configuration --bucket "$BUCKET" --output json); CURN=${CURN:-'{}'}
+  [[ "$(jq -S . <<<"$CURN")" == "$(jq -S . <<<"$ORIGN")" ]] || act "Restore bucket event notifications (set by the malware plan)" aws s3api put-bucket-notification-configuration --bucket "$BUCKET" --notification-configuration "$ORIGN"
+  if [[ "$(st versioning)" != Enabled && "$(q aws s3api get-bucket-versioning --bucket "$BUCKET" --query Status --output text)" == Enabled ]]; then
+    act "Suspend versioning (it was off before; versions already kept stay until deleted by you)" aws s3api put-bucket-versioning --bucket "$BUCKET" --versioning-configuration Status=Suspended
   fi
-  if aws dynamodb describe-table --table-name "$TABLE" --query 'Table.GlobalSecondaryIndexes[?IndexName==`gsi1`]' --output text | grep -q gsi1; then
-    act "Delete index gsi1 (items are not affected)" aws dynamodb update-table --table-name "$TABLE" --global-secondary-index-updates '[{"Delete":{"IndexName":"gsi1"}}]'
+  restore_cfg() {   # name  get-json-path  put-command-flag  delete-command
+    local f="$O/s3-$1.json" cur want; want=$(jq -c "$2" "$f" 2>/dev/null || true)
+    cur=$(q aws s3api "get-$1" --bucket "$BUCKET" --output json | jq -c "$2" 2>/dev/null || true)
+    [[ "$cur" == "$want" ]] && return 0
+    if [[ -z "$want" || "$want" == null ]]; then act "Restore $1: remove (it was not set before)" aws s3api "$4" --bucket "$BUCKET"
+    else act "Restore $1 to its recorded value" aws s3api "put-$1" --bucket "$BUCKET" "$3" "$want"; fi
+  }
+  restore_cfg public-access-block .PublicAccessBlockConfiguration --public-access-block-configuration delete-public-access-block
+  restore_cfg bucket-ownership-controls .OwnershipControls --ownership-controls delete-bucket-ownership-controls
+  restore_cfg bucket-encryption .ServerSideEncryptionConfiguration --server-side-encryption-configuration delete-bucket-encryption
+  # Table: only what Gate A added. Items are not touched.
+  if [[ "$(st ttl)" != ENABLED && "$(q aws dynamodb describe-time-to-live --table-name "$TABLE" --query TimeToLiveDescription.TimeToLiveStatus --output text)" == ENABLED ]]; then
+    act "Disable TTL (it was off before)" aws dynamodb update-time-to-live --table-name "$TABLE" --time-to-live-specification Enabled=false,AttributeName=expiresAt
   fi
-  if aws cloudtrail get-trail --name "$TRAIL" >/dev/null 2>&1; then
-    act "Stop and delete trail $TRAIL (log files already written are kept in $LOGBUCKET)" aws cloudtrail delete-trail --name "$TRAIL"
+  if [[ "$(st gsi1)" == 0 ]] && aws dynamodb describe-table --table-name "$TABLE" --query 'Table.GlobalSecondaryIndexes[?IndexName==`gsi1`].IndexName' --output text | grep -q gsi1; then
+    act "Delete index gsi1 (it did not exist before)" aws dynamodb update-table --table-name "$TABLE" --global-secondary-index-updates '[{"Delete":{"IndexName":"gsi1"}}]'
   fi
-  if aws accessanalyzer get-analyzer --analyzer-name "$ANALYZER" >/dev/null 2>&1; then
+  if [[ "$(st trail)" == no ]] && aws cloudtrail get-trail --name "$TRAIL" >/dev/null 2>&1; then
+    act "Delete trail $TRAIL (log files already written stay in $LOGBUCKET)" aws cloudtrail delete-trail --name "$TRAIL"
+  fi
+  if [[ "$(st analyzer)" == no ]] && aws accessanalyzer get-analyzer --analyzer-name "$ANALYZER" >/dev/null 2>&1; then
     act "Delete analyzer $ANALYZER" aws accessanalyzer delete-analyzer --analyzer-name "$ANALYZER"
   fi
-  say "Rollback complete. Log bucket $LOGBUCKET kept as evidence; delete it manually later if wanted."
+  [[ "$(st logbucket)" == no ]] && echo "  Kept on purpose: log bucket $LOGBUCKET (audit evidence). Delete it in the S3 console when no longer needed."
+  echo "  Kept on purpose: GuardDuty's validation file 'malware-protection-resource-validation-object' at the bucket root, if present (harmless; delete if wanted)."
+  say "Rollback complete — account returned to its recorded pre-Gate A state"
   exit 0
 fi
 

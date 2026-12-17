@@ -19,7 +19,7 @@
         "s3:GetBucketLogging",
         "s3:GetBucketTagging"
       ],
-      "Resource": "arn:aws:s3:::*"
+      "Resource": "arn:aws:s3:::ricarti-private-documents-137806983223-ca-central-1-an"
     },
     {
       "Sid": "AccountSecurityStatus",
@@ -70,7 +70,17 @@
         "secretsmanager:GetSecretValue",
         "ssm:GetParameter*",
         "kms:Decrypt",
-        "kms:GenerateDataKey*"
+        "kms:GenerateDataKey*",
+        "aws-external-anthropic:CallWithBearerToken",
+        "aws-external-anthropic:GetKey",
+        "aws-external-anthropic:ListFiles",
+        "bedrock-mantle:CallWithBearerToken",
+        "bedrock-mantle:ListFiles",
+        "bedrock:GetKnowledgeBaseDocuments",
+        "bedrock:ListKnowledgeBaseDocuments",
+        "lex:GetUtterancesView",
+        "redshift:ViewQueriesInConsole",
+        "s3vectors:GetIndex"
       ],
       "Resource": "*"
     }
