@@ -8,8 +8,8 @@ export const PROJECT_TYPES = ['', 'custom-home', 'detached-homes', 'semi-detache
 export const TIMELINES = ['', 'asap', '1-3-months', '3-6-months', 'flexible', 'not-sure', 'under-1-month', '6-12-months', 'tender', 'not-scheduled'];
 export const REF = /^RD-\d{6}-[A-Z2-9]{5}$/;
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
-const BLOB_REF = /^enquiries\/\d{4}-\d{2}\/RD-\d{6}-[A-Z2-9]{5}\/\d{2}-[A-Za-z0-9._-]{1,80}$/;
-const FILE_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
+import { KEY as FILE_KEY, STORED_TYPE, MAX_FILES } from '../uploads/_rules.js';
+const FILE_TYPES = [...new Set([...Object.values(STORED_TYPE), 'image/webp', 'image/heif'])];
 
 const str = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max) : '');
 
@@ -28,10 +28,10 @@ export function validate(b) {
     timeline: TIMELINES.includes(p.timeline) ? p.timeline : '', description: str(p.description, 4000) };
   const services = Array.isArray(b.services) ? [...new Set(b.services.filter((s) => SERVICES.includes(s)))] : [];
   const language = LANGS.includes(b.preferred_language) ? b.preferred_language : 'en-CA';
-  const files = (arr, needRef) => (Array.isArray(arr) ? arr.slice(0, 20) : []).map((a) => ({
-    ref: needRef ? str(a && a.ref, 140) : undefined, name: str(a && a.name, 200), size: Math.max(0, Math.min(Number(a && a.size) || 0, 52428800)),
+  const files = (arr, needRef) => (Array.isArray(arr) ? arr.slice(0, MAX_FILES) : []).map((a) => ({
+    ref: needRef ? str(a && a.ref, 140) : undefined, name: str(a && a.name, 200), size: Math.max(0, Math.min(Number(a && a.size) || 0, 524288000)),
     type: FILE_TYPES.includes(a && a.type) ? a.type : 'application/octet-stream', reason: needRef ? undefined : str(a && a.reason, 40),
-  })).filter((a) => a.name && (!needRef || BLOB_REF.test(a.ref)));
+  })).filter((a) => a.name && (!needRef || FILE_KEY.test(a.ref)));
   const ls = b.lead_source || {};
   const touch = (t) => (t && typeof t === 'object' ? { type: str(t.type, 40), from: str(t.from, 60), page: str(t.page, 200), t: Number(t.t) || 0 } : null);
   const utm = {};

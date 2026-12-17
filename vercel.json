@@ -884,5 +884,11 @@
       "destination": "/sitemap.xml",
       "statusCode": 301
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/notify-retry",
+      "schedule": "*/10 * * * *"
+    }
   ]
 }

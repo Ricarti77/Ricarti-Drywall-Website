@@ -1,0 +1,11 @@
+{
+  "Rules": [
+    { "ID": "abort-incomplete-uploads-1-day", "Status": "Enabled", "Filter": { "Prefix": "pending/" },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 } },
+    { "ID": "delete-files-with-threats-7-days", "Status": "Enabled",
+      "Filter": { "Tag": { "Key": "GuardDutyMalwareScanStatus", "Value": "THREATS_FOUND" } },
+      "Expiration": { "Days": 7 } },
+    { "ID": "old-versions-30-days", "Status": "Enabled", "Filter": { "Prefix": "" },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 30 } }
+  ]
+}

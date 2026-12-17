@@ -329,3 +329,17 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
 - Founding year corrected by the owner: established 2011 (not 2009). Updated across all 5 languages, metadata, JSON-LD foundingDate, search indexes and build sources.
 - Glen Park added (title "Glen Park" per owner): Selected Projects #02 (4-photo gallery, cover IMG_0403), featured section on Architectural Finishing (IMG_0404, IMG_0405), one photo on Builders (IMG_0406, replaces the duplicate acoustic photo). Source: _source/add_glen.py; re-run it after any make_portfolio.py run.
 - Rollback point before release: backup/production-71e84b2 (deployment dpl_E9QoYnfFHVcLPpNdpMrDqUPrtDyz).
+
+## Tasks 010-A / 010-B — implementation resumed (17 Dec 2026, branch preview/task-010-storage-uploads)
+- Scope approved by the CEO (17 Dec): durable enquiries, email retry, S3 uploads, malware scanning, owner portal, 5 languages.
+- Server code (dormant until AWS variables are set): api/uploads/_rules.js (25 files, 1 GB, PDF 250 MB, DWG/DXF 100 MB,
+  photos 30 MB, video 500 MB max 3, Office/CSV 30 MB, 2 GB and 60 files per visitor per day), api/uploads/sign.js
+  (Turnstile-checked session, S3 multipart with per-part signed links bound to Content-Length, resume, content check, remove),
+  api/_lib/filecheck.js (magic bytes, macro-free Office), api/_lib/store.js (DynamoDB record-before-email; works with the
+  existing single-key table via RD_DDB_KEY=enquiryId), api/cron/notify-retry.js (Vercel Cron every 10 min, CRON_SECRET).
+- Store off = production behaviour unchanged. Store failure = automatic fallback to email-only.
+- Tests: node --test tests/*.test.js (no AWS needed). Infrastructure: infra/aws/website-uploads.yaml (OIDC role, GuardDuty
+  plan on pending/, budget USD 5/10/20) and infra/aws/bucket-lifecycle.json; deployed only after Gate A approval.
+- Env (per Vercel environment): RD_UPLOADS_ENABLED, RD_S3_BUCKET, RD_DDB_TABLE, RD_DDB_KEY, AWS_ROLE_ARN, AWS_REGION,
+  RD_UPLOAD_SESSION_SECRET (>= 32 chars, Sensitive), CRON_SECRET.
+- Still to build: estimate-page upload client for multipart/resume, owner portal (Microsoft 365), privacy texts.

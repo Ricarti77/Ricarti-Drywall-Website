@@ -1,0 +1,151 @@
+# Ricarti Drywall — website uploads infrastructure (Task 010-A / 010-B), ca-central-1.
+# REUSES the existing private S3 bucket and DynamoDB table (passed as parameters); it creates only what is missing:
+#   - Vercel OIDC identity provider (optional, if not already present) and one least-privilege role per environment
+#   - GuardDuty Malware Protection plan for the bucket's pending/ prefix (+ its service role)
+#   - AWS Budget with e-mail notifications at USD 5, 10 and 20
+# No access keys are created. Deploy only after CEO approval (Gate A), first for Preview.
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Ricarti website uploads - OIDC role, malware scanning, budget alerts (reuses existing bucket and table)
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Existing private bucket
+  TableName:
+    Type: String
+    Description: Existing DynamoDB table
+  VercelTeamSlug:
+    Type: String
+    Default: ricarti
+    AllowedValues: [ricarti]
+    Description: Vercel team slug used in the OIDC issuer (https://oidc.vercel.com/<slug>); also written in the trust policy
+  VercelProjectName:
+    Type: String
+    Default: ricarti-drywall-website
+  VercelEnvironment:
+    Type: String
+    AllowedValues: [preview, production]
+    Default: preview
+  CreateOidcProvider:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+  ExistingOidcProviderArn:
+    Type: String
+    Default: ''
+    Description: Used when CreateOidcProvider is false
+  BudgetEmail:
+    Type: String
+    Default: cris@ricartidrywall.ca
+
+Conditions:
+  MakeOidc: !Equals [!Ref CreateOidcProvider, 'true']
+
+Resources:
+  VercelOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: MakeOidc
+    Properties:
+      Url: !Sub https://oidc.vercel.com/${VercelTeamSlug}
+      ClientIdList: [!Sub 'https://vercel.com/${VercelTeamSlug}']
+
+  WebsiteUploadsRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub ricarti-website-uploads-${VercelEnvironment}
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If [MakeOidc, !Ref VercelOidcProvider, !Ref ExistingOidcProviderArn]
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              # Condition keys cannot be built with !Sub, so the team slug is written here. Confirm "ricarti" at the audit
+              # (preview hosts end in -ricarti.vercel.app) and keep VercelTeamSlug equal to it.
+              StringEquals:
+                'oidc.vercel.com/ricarti:aud': 'https://vercel.com/ricarti'
+              StringLike:
+                'oidc.vercel.com/ricarti:sub': !Sub 'owner:ricarti:project:${VercelProjectName}:environment:${VercelEnvironment}'
+      Policies:
+        - PolicyName: uploads-least-privilege
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: UploadAndCheckPendingFiles
+                Effect: Allow
+                Action: [s3:PutObject, s3:GetObject, s3:DeleteObject, s3:PutObjectTagging, s3:AbortMultipartUpload, s3:ListMultipartUploadParts]
+                Resource: !Sub arn:aws:s3:::${BucketName}/pending/*
+              - Sid: EnquiryRecords
+                Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:Query, dynamodb:BatchGetItem]
+                Resource:
+                  - !Sub arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${TableName}
+                  - !Sub arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${TableName}/index/gsi1
+
+  MalwareScanRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: ricarti-guardduty-s3-malware-scan
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: malware-protection-plan.guardduty.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: scan-pending-prefix
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [events:PutRule, events:DeleteRule, events:PutTargets, events:RemoveTargets]
+                Resource: !Sub arn:aws:events:${AWS::Region}:${AWS::AccountId}:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*
+                Condition: { StringLike: { 'events:ManagedBy': malware-protection-plan.guardduty.amazonaws.com } }
+              - Effect: Allow
+                Action: [events:DescribeRule, events:ListTargetsByRule]
+                Resource: !Sub arn:aws:events:${AWS::Region}:${AWS::AccountId}:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*
+              - Effect: Allow
+                Action: [s3:PutBucketNotification, s3:GetBucketNotification, s3:GetBucketLocation, s3:ListBucket]
+                Resource: !Sub arn:aws:s3:::${BucketName}
+              - Effect: Allow
+                Action: [s3:GetObject, s3:GetObjectVersion, s3:GetObjectTagging, s3:GetObjectVersionTagging, s3:PutObjectTagging, s3:PutObjectVersionTagging]
+                Resource: !Sub arn:aws:s3:::${BucketName}/pending/*
+              - Effect: Allow
+                Action: [s3:PutObject]
+                Resource: !Sub arn:aws:s3:::${BucketName}/malware-protection-resource-validation-object
+
+  MalwareProtectionPlan:
+    Type: AWS::GuardDuty::MalwareProtectionPlan
+    Properties:
+      Role: !GetAtt MalwareScanRole.Arn
+      ProtectedResource:
+        S3Bucket:
+          BucketName: !Ref BucketName
+          ObjectPrefixes: [pending/]
+      Actions:
+        Tagging: { Status: ENABLED }    # adds GuardDutyMalwareScanStatus to every scanned object
+
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: ricarti-aws-monthly
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: 20, Unit: USD }
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 5, ThresholdType: ABSOLUTE_VALUE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 10, ThresholdType: ABSOLUTE_VALUE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 20, ThresholdType: ABSOLUTE_VALUE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+        - Notification: { NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 20, ThresholdType: ABSOLUTE_VALUE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+
+Outputs:
+  UploadsRoleArn:
+    Description: Value for the Vercel environment variable AWS_ROLE_ARN
+    Value: !GetAtt WebsiteUploadsRole.Arn
