@@ -135,6 +135,7 @@ Resources:
         BudgetType: COST
         TimeUnit: MONTHLY
         BudgetLimit: { Amount: 20, Unit: USD }
+        CostTypes: { IncludeCredit: false, IncludeRefund: false }   # alert on real usage even while free-plan credits pay the bill
       NotificationsWithSubscribers:
         - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 5, ThresholdType: ABSOLUTE_VALUE }
           Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
