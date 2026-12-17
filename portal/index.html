@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Owner portal · Ricarti Drywall</title>
+<style>
+:root{--ink:#1E1D1B;--bronze:#A8865A;--paper:#F7F5F1;--line:#E3DED5;--ok:#2F6B3F;--warn:#8A5A12;--bad:#9B2C2C}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+header b{letter-spacing:.04em}header span{color:var(--bronze);font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:20px}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+.banner{grid-column:1/-1;background:#FFF7E6;border:1px solid #F0D9A8;padding:10px 14px;border-radius:6px;font-size:14px}
+ul{list-style:none;margin:0;padding:0}li button{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+li button[aria-current=true]{border-color:var(--bronze);box-shadow:0 0 0 2px rgba(168,134,90,.25)}
+.ref{font-weight:600}.muted{color:#6B675F;font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid currentColor;margin-left:6px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+section{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;min-height:200px;min-width:0;overflow-x:auto}
+main>div{min-width:0}td{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+a.dl{color:var(--ink);font-weight:600}h2{margin:0 0 4px;font-size:20px}
+</style>
+</head>
+<body>
+<header><b>RICARTI DRYWALL · Owner portal</b><span id="mode"></span></header>
+<main>
+<p class="banner" id="banner" hidden></p>
+<div><ul id="list" aria-label="Enquiries"></ul></div>
+<section id="detail" aria-live="polite"><p class="muted">Select an enquiry.</p></section>
+</main>
+<script>
+(function () {
+  var list = document.getElementById('list'), detail = document.getElementById('detail'), banner = document.getElementById('banner');
+  var STATUS = { notified: ['Emailed to office', 'ok'], notify_pending: ['Saved — email retrying', 'warn'], received: ['Saved', 'warn'] };
+  var SCAN = { clean: ['Clean', 'ok'], pending: ['Scanning', 'warn'], 'threats-found': ['Malware — blocked', 'bad'], unsupported: ['Could not scan — blocked', 'bad'],
+               'scan-timeout': ['Scan timed out — blocked', 'bad'], failed: ['Scan failed — blocked', 'bad'], 'access_denied': ['Scan failed — blocked', 'bad'] };
+  function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function size(b) { return b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; }
+  function badge(map, k) { var v = map[k] || [k, 'warn']; return el('span', 'badge ' + v[1], v[0]); }
+  function get(u) { return fetch(u, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
+  function show(ref, btn) {
+    [].forEach.call(list.querySelectorAll('button'), function (b) { b.setAttribute('aria-current', b === btn ? 'true' : 'false'); });
+    get('/api/portal/enquiries?ref=' + encodeURIComponent(ref)).then(function (j) {
+      var e = j.enquiry; detail.textContent = '';
+      var h = el('h2', null, e.ref); h.appendChild(badge(STATUS, e.status)); detail.appendChild(h);
+      detail.appendChild(el('p', 'muted', new Date(e.receivedAt).toLocaleString('en-CA') + ' · ' + e.customer_type + ' · ' + e.lang));
+      detail.appendChild(el('p', null, e.contact.name + (e.contact.company ? ' (' + e.contact.company + ')' : '') + ' · ' + e.contact.email + ' · ' + e.contact.phone));
+      detail.appendChild(el('p', null, e.project.location + ' · timeline: ' + e.project.timeline + ' · services: ' + e.services.join(', ')));
+      var t = el('table'), hr = el('tr'); ['#', 'File', 'Size', 'Status', ''].forEach(function (x) { hr.appendChild(el('th', null, x)); }); t.appendChild(hr);
+      e.files.forEach(function (f) {
+        var r = el('tr'); r.appendChild(el('td', null, String(f.index))); r.appendChild(el('td', null, f.name)); r.appendChild(el('td', null, size(f.size)));
+        var st = el('td'); st.appendChild(f.status === 'rejected' ? badge({ r: ['Wrong file type — deleted', 'bad'] }, 'r') : badge(SCAN, f.scan)); r.appendChild(st);
+        var d = el('td'); if (f.downloadable) { var a = el('a', 'dl', 'Download'); a.href = '#'; a.title = 'Synthetic data: no real file'; a.addEventListener('click', function (ev) { ev.preventDefault(); alertBox('Synthetic file — downloads use a 5-minute private link once Microsoft 365 sign-in is live.'); }); d.appendChild(a); } else d.appendChild(el('span', 'muted', 'Not available'));
+        r.appendChild(d); t.appendChild(r);
+      });
+      detail.appendChild(t);
+    }).catch(function () { detail.textContent = 'Could not load this enquiry.'; });
+  }
+  function alertBox(msg) { banner.textContent = msg; banner.hidden = false; }
+  get('/api/portal/enquiries').then(function (j) {
+    document.getElementById('mode').textContent = j.mode === 'synthetic' ? 'PREVIEW · synthetic data' : '';
+    alertBox('Preview with invented sample enquiries. No customer data is shown. Microsoft 365 sign-in will protect the real portal.');
+    j.enquiries.forEach(function (e) {
+      var li = el('li'), b = el('button'); b.type = 'button';
+      b.appendChild(el('div', 'ref', e.ref)); b.firstChild.appendChild(badge(STATUS, e.status));
+      b.appendChild(el('div', null, e.name)); b.appendChild(el('div', 'muted', e.location + ' · ' + e.files + ' file(s)' + (e.attention ? ' · needs attention' : '')));
+      b.addEventListener('click', function () { show(e.ref, b); }); li.appendChild(b); list.appendChild(li);
+    });
+  }).catch(function () { alertBox('The owner portal is not available here.'); });
+})();
+</script>
+</body>
+</html>
