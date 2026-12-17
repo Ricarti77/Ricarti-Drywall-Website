@@ -37,9 +37,15 @@ Parameters:
   BudgetEmail:
     Type: String
     Default: cris@ricartidrywall.ca
+  CreateBudget:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+    Description: false when the account budget already exists (one budget per account, not per environment)
 
 Conditions:
   MakeOidc: !Equals [!Ref CreateOidcProvider, 'true']
+  MakeBudget: !Equals [!Ref CreateBudget, 'true']
 
 Resources:
   VercelOidcProvider:
@@ -129,6 +135,7 @@ Resources:
 
   MonthlyBudget:
     Type: AWS::Budgets::Budget
+    Condition: MakeBudget
     Properties:
       Budget:
         BudgetName: ricarti-aws-monthly
@@ -150,3 +157,8 @@ Outputs:
   UploadsRoleArn:
     Description: Value for the Vercel environment variable AWS_ROLE_ARN
     Value: !GetAtt WebsiteUploadsRole.Arn
+  MalwareScanRoleArn:
+    Description: Role GuardDuty uses to scan pending/ (exempt from the download-only-when-clean rule)
+    Value: !GetAtt MalwareScanRole.Arn
+  MalwareProtectionPlanId:
+    Value: !Ref MalwareProtectionPlan

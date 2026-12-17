@@ -46,7 +46,7 @@ export const KEY = /^pending\/RD-\d{6}-[A-Z2-9]{5}\/\d{2}-[A-Za-z0-9._-]{1,80}$/
 const env = (k) => String(process.env[k] || '').trim();
 export const config = () => ({
   bucket: env('RD_S3_BUCKET'), table: env('RD_DDB_TABLE'), roleArn: env('AWS_ROLE_ARN'),
-  region: env('AWS_REGION') || 'ca-central-1', sessionSecret: env('RD_UPLOAD_SESSION_SECRET'),
+  region: env('RD_AWS_REGION') || 'ca-central-1', /* AWS_REGION is reserved on Vercel */ sessionSecret: env('RD_UPLOAD_SESSION_SECRET'),
 });
 
 // Uploads stay OFF unless the owner has set every variable below on the Vercel environment in question.
