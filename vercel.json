@@ -889,6 +889,10 @@
     {
       "path": "/api/cron/notify-retry",
       "schedule": "*/10 * * * *"
+    },
+    {
+      "path": "/api/cron/scan-check",
+      "schedule": "*/5 * * * *"
     }
   ]
 }

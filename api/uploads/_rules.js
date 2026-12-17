@@ -41,7 +41,9 @@ export const STORED_TYPE = {
 };
 
 export const ENQUIRY_ID = /^RD-\d{6}-[A-Z2-9]{5}$/;
-export const KEY = /^pending\/RD-\d{6}-[A-Z2-9]{5}\/\d{2}-[A-Za-z0-9._-]{1,80}$/;
+export const KEY = /^(pending|preview)\/RD-\d{6}-[A-Z2-9]{5}\/\d{2}-[A-Za-z0-9._-]{1,80}$/;
+// Folder per environment: Preview writes only under preview/, production only under pending/ (separate IAM roles).
+export const keyPrefix = () => (String(process.env.RD_S3_PREFIX || '').trim() === 'preview' ? 'preview' : 'pending');
 
 const env = (k) => String(process.env[k] || '').trim();
 export const config = () => ({
@@ -96,7 +98,7 @@ export function checkSet(files) {
 }
 
 export function objectKey(enquiry, index, name) {
-  return `pending/${enquiry}/${String(index).padStart(2, '0')}-${safeName(name).file}`;
+  return `${keyPrefix()}/${enquiry}/${String(index).padStart(2, '0')}-${safeName(name).file}`;
 }
 
 // Parts needed for a file of `size` bytes.

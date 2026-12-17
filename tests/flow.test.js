@@ -39,13 +39,23 @@ test('upload links are signed per part with their exact length', async () => {
   assert.match(r.body.urls[0].url, /X-Amz-SignedHeaders=content-length%3Bhost/); assert.match(r.body.urls[0].url, /X-Amz-Expires=600/);
   assert.match(r.body.key, /^pending\/RD-261217-ABCDE\/01-set\.pdf$/);
 });
-test('a valid PDF is accepted; a disguised executable is rejected and deleted', async () => {
+test('content is checked only after the scan: clean PDF kept, disguised executable deleted, infected file deleted', async () => {
   const { call, s3, objects, store } = setup(); const sess = await session(call);
   assert.equal((await upload(call, s3, sess, 1, 'plans.pdf', Buffer.from('%PDF-1.7\n...'), 'application/pdf')).body.status, 'uploaded');
-  const bad = await upload(call, s3, sess, 2, 'plans2.pdf', Buffer.from('MZ\x90 not a pdf'), 'application/pdf');
-  assert.equal(bad.code, 422); assert.equal(bad.body.reason, 'executable');
-  assert.ok(!objects.has('pending/RD-261217-ABCDE/02-plans2.pdf'));
-  assert.equal((await store.get('ENQ#' + REF, 'FILE#02')).status, 'rejected');
+  assert.equal((await upload(call, s3, sess, 2, 'plans2.pdf', Buffer.from('MZ\x90 not a pdf'), 'application/pdf')).body.status, 'uploaded');
+  assert.equal((await upload(call, s3, sess, 3, 'site.jpg', Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2]), 'image/jpeg')).body.status, 'uploaded');
+  assert.equal((await store.get('ENQ#' + REF, 'FILE#01')).gsi1pk, 'SCAN#pending');
+  assert.deepEqual(objects.get('pending/RD-261217-ABCDE/01-plans.pdf').tags, []);           // upload sets no tags
+  const scan = (await import('../api/cron/scan-check.js')).default;
+  const run = async () => { const r = res(); await scan(req({}), r, { skipAuth: true, store, aws: { s3, bucket: 'test-bucket' } }); return r.body; };
+  assert.equal((await run()).checked, 0);                                                   // not scanned yet: nothing read
+  const tag = (k, v) => { objects.get('pending/RD-261217-ABCDE/' + k).tags = [{ Key: 'GuardDutyMalwareScanStatus', Value: v }]; };
+  tag('01-plans.pdf', 'NO_THREATS_FOUND'); tag('02-plans2.pdf', 'NO_THREATS_FOUND'); tag('03-site.jpg', 'THREATS_FOUND');
+  assert.equal((await run()).checked, 3);
+  const f1 = await store.get('ENQ#' + REF, 'FILE#01'), f2 = await store.get('ENQ#' + REF, 'FILE#02'), f3 = await store.get('ENQ#' + REF, 'FILE#03');
+  assert.equal(f1.scan, 'clean'); assert.equal(f1.status, 'uploaded'); assert.equal(f1.gsi1pk, undefined);
+  assert.equal(f2.status, 'rejected'); assert.equal(f2.reason, 'executable'); assert.ok(!objects.has('pending/RD-261217-ABCDE/02-plans2.pdf'));
+  assert.equal(f3.status, 'infected'); assert.ok(!objects.has('pending/RD-261217-ABCDE/03-site.jpg'));
 });
 test('no links without a valid session; wrong origin refused', async () => {
   const { call } = setup();
@@ -85,6 +95,8 @@ test('enquiry is stored before email; failed email -> accepted, notify_pending, 
   assert.equal(r.code, 200); assert.equal(r.body.status, 'accepted'); assert.equal(r.body.code, 'stored-notify-pending');
   const meta = await store.get('ENQ#' + REF, 'META');
   assert.equal(meta.status, 'notify_pending'); assert.equal(meta.record.attachments.length, 1); assert.equal(meta.record.attachments[0].name, 'plans.pdf');
+  // Submitted files lose the draft expiry, so DynamoDB TTL can never remove them; the enquiry record never had one.
+  assert.equal((await store.get('ENQ#' + REF, 'FILE#01')).expiresAt, undefined); assert.equal(meta.expiresAt, undefined);
   // Retry job, 10 minutes later, with email working again.
   let ok = 0; const working = async () => { ok++; return { outcome: 'accepted', code: 'sent' }; };
   const rr = res();
@@ -113,4 +125,18 @@ test('store failure falls back to email-only, never blocks the enquiry', async (
   const r = res();
   await enquiry(req(form({ id: 'RD-261217-HJKLM' })), r, { store: broken, verifyTurnstile: pass, resendSend: async () => ({ outcome: 'accepted', code: 'sent' }) });
   assert.equal(r.code, 200); assert.equal(r.body.status, 'accepted');
+});
+test('Preview writes only under preview/; production only under pending/', async () => {
+  const { objectKey, KEY } = await import('../api/uploads/_rules.js');
+  process.env.RD_S3_PREFIX = 'preview'; const k = objectKey(REF, 1, 'a.pdf');
+  delete process.env.RD_S3_PREFIX; const p = objectKey(REF, 1, 'a.pdf');
+  assert.equal(k, 'preview/' + REF + '/01-a.pdf'); assert.equal(p, 'pending/' + REF + '/01-a.pdf');
+  assert.ok(KEY.test(k) && KEY.test(p)); assert.ok(!KEY.test('other/' + REF + '/01-a.pdf'));
+});
+test('OIDC claims route: 404 outside Preview; never returns the token', async () => {
+  const h = (await import('../api/oidc-claims.js')).default;
+  const tok = 'x.' + Buffer.from(JSON.stringify({ iss: 'https://oidc.vercel.com/ricarti', aud: 'https://vercel.com/ricarti', sub: 'owner:ricarti:project:ricarti-drywall-website:environment:preview' })).toString('base64url') + '.sig';
+  const a = res(); await h(req({}), a, { env: 'production', token: tok }); assert.equal(a.code, 404);
+  const b = res(); await h(req({}), b, { env: 'preview', token: tok });
+  assert.equal(b.body.claims.sub, 'owner:ricarti:project:ricarti-drywall-website:environment:preview'); assert.ok(!JSON.stringify(b.body).includes('.sig'));
 });

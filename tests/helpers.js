@@ -35,6 +35,7 @@ export function fakeS3() {
         return { Body: { transformToByteArray: async () => new Uint8Array(out) } };
       }
       case 'PutObjectTaggingCommand': objects.get(i.Key).tags = i.Tagging.TagSet; return {};
+      case 'GetObjectTaggingCommand': return { TagSet: objects.get(i.Key).tags || [] };
       case 'DeleteObjectCommand': objects.delete(i.Key); return {};
       default: throw new Error('fake s3: ' + name);
     }

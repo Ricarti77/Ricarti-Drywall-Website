@@ -5,10 +5,11 @@
 //   session   { enquiry, turnstile }                         -> { session }   Turnstile checked once per enquiry
 //   start     { session, enquiry, index, name, size, type }  -> { uploadId, key, partSize, urls[] }
 //   resume    { session, enquiry, index }                    -> { done[], urls[] }   re-signs only the missing parts
-//   complete  { session, enquiry, index, parts[{n, etag}] }  -> { status: 'uploaded' | 'rejected', reason? }
+//   complete  { session, enquiry, index }                    -> { status: 'uploaded' | 'rejected', reason? }  (parts read from S3)
 //   remove    { session, enquiry, index }                    -> { status: 'removed' }
 //
-// Limits are enforced three times: in the browser, here before any link is issued, and after upload (size and content).
+// Limits are enforced three times: in the browser, here before any link is issued, and after upload (size now;
+// content after the malware scan, in api/cron/scan-check.js, because nothing may read an unscanned file).
 // Every signed link is bound to one part, its exact length and 10 minutes.
 import crypto from 'node:crypto';
 import { enabled, allowedOrigin, config, checkFile, checkSet, objectKey, partCount, safeName, STORED_TYPE,
@@ -16,7 +17,6 @@ import { enabled, allowedOrigin, config, checkFile, checkSet, objectKey, partCou
 import { clientKey, rateLimited } from '../_lib/guard.js';
 import { verifyTurnstile } from '../_lib/turnstile.js';
 import { getStore, ensureDraft, files as listFiles, fileKey, Conflict } from '../_lib/store.js';
-import { checkContent } from '../_lib/filecheck.js';
 
 const send = (res, http, body) => { res.status(http).json(body); };
 
@@ -43,11 +43,6 @@ async function signParts(s3, bucket, key, uploadId, size, numbers) {
   }));
 }
 
-async function readRange(s3, bucket, key, range) {
-  const { GetObjectCommand } = await import('@aws-sdk/client-s3');
-  const r = await s3.send(new GetObjectCommand({ Bucket: bucket, Key: key, Range: range }));
-  return Buffer.from(await r.Body.transformToByteArray());
-}
 
 export default async function handler(req, res, deps = {}) {
   res.setHeader('Cache-Control', 'no-store');
@@ -97,8 +92,9 @@ export default async function handler(req, res, deps = {}) {
     const { ext } = safeName(b.name);
     const key = objectKey(enquiry, index, b.name);
     const { CreateMultipartUploadCommand } = await import('@aws-sdk/client-s3');
+    // No tags: only GuardDuty may tag uploads (bucket policy), so the scan result cannot be forged.
     const mp = await s3.send(new CreateMultipartUploadCommand({ Bucket: bucket, Key: key, ContentType: STORED_TYPE[ext],
-      Metadata: { enquiry, index: String(index) }, Tagging: 'state=pending' }));
+      Metadata: { enquiry, index: String(index) } }));
     const prior = await store.get(fk.pk, fk.sk);
     if (prior && !['removed', 'rejected'].includes(prior.status)) return send(res, 409, { error: 'index-used' });
     try {
@@ -124,26 +120,22 @@ export default async function handler(req, res, deps = {}) {
 
   if (b.action === 'complete') {
     if (f.status !== 'uploading') return send(res, 200, { status: f.status });
-    const parts = Array.isArray(b.parts) ? b.parts.map((p) => ({ PartNumber: Number(p.n), ETag: String(p.etag || '') })) : [];
+    // The upload role cannot read an unscanned file (bucket policy), so size is proven from S3's own part list,
+    // and the content check runs after GuardDuty marks the file clean (api/cron/scan-check.js).
+    const { ListPartsCommand, CompleteMultipartUploadCommand, AbortMultipartUploadCommand } = await import('@aws-sdk/client-s3');
+    const lp = await s3.send(new ListPartsCommand({ Bucket: bucket, Key: f.key, UploadId: f.uploadId }));
+    const parts = (lp.Parts || []).map((p) => ({ PartNumber: p.PartNumber, ETag: p.ETag, Size: Number(p.Size) })).sort((x, z) => x.PartNumber - z.PartNumber);
+    const total = parts.reduce((n, p) => n + p.Size, 0);
     if (parts.length !== partCount(f.size)) return send(res, 400, { error: 'parts' });
-    const { CompleteMultipartUploadCommand, HeadObjectCommand, DeleteObjectCommand } = await import('@aws-sdk/client-s3');
+    if (total !== f.size) {
+      await s3.send(new AbortMultipartUploadCommand({ Bucket: bucket, Key: f.key, UploadId: f.uploadId }));
+      await store.update(fk.pk, fk.sk, { status: 'rejected', reason: 'size-mismatch', uploadId: undefined });
+      return send(res, 422, { status: 'rejected', reason: 'size-mismatch' });
+    }
     await s3.send(new CompleteMultipartUploadCommand({ Bucket: bucket, Key: f.key, UploadId: f.uploadId,
-      MultipartUpload: { Parts: parts.sort((a, z) => a.PartNumber - z.PartNumber) } }));
-    const head = await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: f.key }));
-    let verdict = Number(head.ContentLength) === f.size ? null : 'size-mismatch';
-    if (!verdict) {
-      const first = await readRange(s3, bucket, f.key, 'bytes=0-4095');
-      const tail = (f.ext === 'docx' || f.ext === 'xlsx') ? await readRange(s3, bucket, f.key, `bytes=-${Math.min(65536, f.size)}`) : null;
-      const c = checkContent(f.ext, first, tail);
-      if (!c.ok) verdict = c.reason;
-    }
-    if (verdict) {
-      await s3.send(new DeleteObjectCommand({ Bucket: bucket, Key: f.key }));
-      await store.update(fk.pk, fk.sk, { status: 'rejected', reason: verdict, uploadId: undefined });
-      return send(res, 422, { status: 'rejected', reason: verdict });
-    }
-    // No re-tagging here: PutObjectTagging replaces the whole tag set and could erase GuardDuty's scan result.
-    await store.update(fk.pk, fk.sk, { status: 'uploaded', uploadedAt: new Date().toISOString(), uploadId: undefined, scan: 'pending' });
+      MultipartUpload: { Parts: parts.map(({ PartNumber, ETag }) => ({ PartNumber, ETag })) } }));
+    const at = new Date().toISOString();
+    await store.update(fk.pk, fk.sk, { status: 'uploaded', uploadedAt: at, uploadId: undefined, scan: 'pending', gsi1pk: 'SCAN#pending', gsi1sk: at });
     return send(res, 200, { status: 'uploaded' });
   }
 

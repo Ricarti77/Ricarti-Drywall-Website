@@ -84,6 +84,8 @@ export default async function handler(req, res, deps = {}) {
     try {
       const r = await recordEnquiry(store, data.id, rec);
       if (!r.fresh) { log({ ref: data.id, event: 'duplicate', stored: r.existing && r.existing.status }); return reply(res, 200, 'accepted', data.id, 'duplicate'); }
+      // Submitted: remove the 24-hour draft expiry from every attached file row, so TTL can never delete them.
+      for (const f of await storedFiles(store, data.id)) if (f.expiresAt !== undefined && f.status !== 'removed') await store.update(f.pk, f.sk, { expiresAt: undefined, submittedAt: new Date().toISOString() });
     } catch (e) { log({ ref: data.id, event: 'store-error', step: 'record', code: e && e.name }); store = null; }
   }
 

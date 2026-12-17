@@ -648,7 +648,32 @@
     });
     return chain;
   }
+  // Quick local look at the first bytes, so an obviously wrong file is refused before upload. The server repeats
+  // this check after the malware scan; this one only saves the customer a long upload.
+  function sniff(f) {
+    if (!f.file.slice || !window.Uint8Array) return Promise.resolve(true);
+    var x = ext(f.file.name), blob = f.file.slice(0, 4096);
+    var read = blob.arrayBuffer ? blob.arrayBuffer() : new Promise(function (r) { var fr = new FileReader(); fr.onload = function () { r(fr.result); }; fr.onerror = function () { r(new ArrayBuffer(0)); }; fr.readAsArrayBuffer(blob); });
+    return read.then(function (ab) {
+      var b = new Uint8Array(ab), s = ''; for (var i = 0; i < Math.min(b.length, 1024); i++) s += String.fromCharCode(b[i]);
+      var at = function (o, t) { return s.substr(o, t.length) === t; };
+      if (at(0, 'MZ') || at(0, '\x7fELF') || at(0, '#!')) return false;
+      if (x === 'pdf') return s.indexOf('%PDF-') >= 0;
+      if (x === 'png') return at(0, '\x89PNG');
+      if (x === 'jpg' || x === 'jpeg') return at(0, '\xff\xd8\xff');
+      if (x === 'heic' || x === 'heif' || x === 'mp4' || x === 'mov') return at(4, 'ftyp') || at(4, 'moov') || at(4, 'mdat') || at(4, 'wide') || at(4, 'free');
+      if (x === 'docx' || x === 'xlsx') return at(0, 'PK\x03\x04');
+      if (x === 'dwg') return at(0, 'AC10');
+      if (x === 'csv' || x === 'dxf') { if (at(0, 'AutoCAD Binary DXF')) return true; for (var j = 0; j < b.length; j++) if (b[j] === 0) return false; return true; }
+      return true;
+    }).catch(function () { return true; });
+  }
   function uploadOne(f, i, n, tries) {
+    if (!f.up && !f.sniffed) return sniff(f).then(function (ok) {
+      f.sniffed = true;
+      if (!ok) { f.err = fmt(L.rejected, { f: f.file.name }); f.state = 'bad'; paint(); return; }
+      return uploadOne(f, i, n, tries);
+    });
     tries = tries || 0; say(fmt(L.upmsg, { i: i, n: n }));
     f.state = 'uploading'; paint();
     var step = f.up

@@ -37,7 +37,8 @@ export function memoryStore() {
       cur.expiresAt = now() + 2 * DAY; items.set(key, cur); return structuredClone(cur);
     },
     async query(pk, prefix) { return [...items.values()].filter((v) => v.pk === pk && v.sk.startsWith(prefix)).map((v) => structuredClone(v)).sort((a, b) => (a.sk < b.sk ? -1 : 1)); },
-    async pendingNotify(limit = 25) { return [...items.values()].filter((v) => v.gsi1pk === 'NOTIFY#pending').slice(0, limit).map((v) => structuredClone(v)); },
+    async pendingNotify(limit = 25) { return this.listIndex('NOTIFY#pending', limit); },
+    async listIndex(key, limit = 25) { return [...items.values()].filter((v) => v.gsi1pk === key).slice(0, limit).map((v) => structuredClone(v)); },
   };
 }
 
@@ -93,9 +94,10 @@ export async function dynamoStore(opts = {}) {
         ExpressionAttributeValues: { ':p': pk, ':s': prefix }, ConsistentRead: true }));
       return r.Items || [];
     },
-    async pendingNotify(limit = 25) {
+    async pendingNotify(limit = 25) { return this.listIndex('NOTIFY#pending', limit); },
+    async listIndex(key, limit = 25) {      // gsi1 work lists: NOTIFY#pending (office email to retry), SCAN#pending (scan result to read)
       const r = await ddb.send(new lib.QueryCommand({ TableName: table, IndexName: 'gsi1', KeyConditionExpression: 'gsi1pk = :p',
-        ExpressionAttributeValues: { ':p': 'NOTIFY#pending' }, Limit: limit }));
+        ExpressionAttributeValues: { ':p': key }, Limit: limit }));
       return r.Items || [];
     },
   };

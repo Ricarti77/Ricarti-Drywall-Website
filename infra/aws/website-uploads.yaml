@@ -1,7 +1,7 @@
 # Ricarti Drywall — website uploads infrastructure (Task 010-A / 010-B), ca-central-1.
 # REUSES the existing private S3 bucket and DynamoDB table (passed as parameters); it creates only what is missing:
 #   - Vercel OIDC identity provider (optional, if not already present) and one least-privilege role per environment
-#   - GuardDuty Malware Protection plan for the bucket's pending/ prefix (+ its service role)
+#   - GuardDuty Malware Protection plan for this environment's folder (+ its service role)
 #   - AWS Budget with e-mail notifications at USD 5, 10 and 20
 # No access keys are created. Deploy only after CEO approval (Gate A), first for Preview.
 AWSTemplateFormatVersion: '2010-09-09'
@@ -26,6 +26,11 @@ Parameters:
     Type: String
     AllowedValues: [preview, production]
     Default: preview
+  KeyPrefix:
+    Type: String
+    AllowedValues: [preview, pending]
+    Default: preview
+    Description: Folder this environment may use (preview/ for Preview, pending/ for production) - keeps them isolated
   CreateOidcProvider:
     Type: String
     AllowedValues: ['true', 'false']
@@ -72,17 +77,18 @@ Resources:
               # (preview hosts end in -ricarti.vercel.app) and keep VercelTeamSlug equal to it.
               StringEquals:
                 'oidc.vercel.com/ricarti:aud': 'https://vercel.com/ricarti'
-              StringLike:
                 'oidc.vercel.com/ricarti:sub': !Sub 'owner:ricarti:project:${VercelProjectName}:environment:${VercelEnvironment}'
       Policies:
         - PolicyName: uploads-least-privilege
           PolicyDocument:
             Version: '2012-10-17'
             Statement:
-              - Sid: UploadAndCheckPendingFiles
+              # No tagging permission: only GuardDuty may set the scan tag. GetObject works only on files GuardDuty
+              # tagged NO_THREATS_FOUND (enforced by the bucket policy for every principal except the scan role).
+              - Sid: UploadOwnFolderOnly
                 Effect: Allow
-                Action: [s3:PutObject, s3:GetObject, s3:DeleteObject, s3:PutObjectTagging, s3:AbortMultipartUpload, s3:ListMultipartUploadParts]
-                Resource: !Sub arn:aws:s3:::${BucketName}/pending/*
+                Action: [s3:PutObject, s3:AbortMultipartUpload, s3:ListMultipartUploadParts, s3:DeleteObject, s3:GetObject, s3:GetObjectTagging]
+                Resource: !Sub arn:aws:s3:::${BucketName}/${KeyPrefix}/*
               - Sid: EnquiryRecords
                 Effect: Allow
                 Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:Query, dynamodb:BatchGetItem]
@@ -101,7 +107,7 @@ Resources:
             Principal: { Service: malware-protection-plan.guardduty.amazonaws.com }
             Action: sts:AssumeRole
       Policies:
-        - PolicyName: scan-pending-prefix
+        - PolicyName: scan-upload-folder
           PolicyDocument:
             Version: '2012-10-17'
             Statement:
@@ -117,7 +123,7 @@ Resources:
                 Resource: !Sub arn:aws:s3:::${BucketName}
               - Effect: Allow
                 Action: [s3:GetObject, s3:GetObjectVersion, s3:GetObjectTagging, s3:GetObjectVersionTagging, s3:PutObjectTagging, s3:PutObjectVersionTagging]
-                Resource: !Sub arn:aws:s3:::${BucketName}/pending/*
+                Resource: !Sub arn:aws:s3:::${BucketName}/${KeyPrefix}/*
               - Effect: Allow
                 Action: [s3:PutObject]
                 Resource: !Sub arn:aws:s3:::${BucketName}/malware-protection-resource-validation-object
@@ -129,7 +135,7 @@ Resources:
       ProtectedResource:
         S3Bucket:
           BucketName: !Ref BucketName
-          ObjectPrefixes: [pending/]
+          ObjectPrefixes: [!Sub '${KeyPrefix}/']
       Actions:
         Tagging: { Status: ENABLED }    # adds GuardDutyMalwareScanStatus to every scanned object
 
@@ -158,7 +164,9 @@ Outputs:
     Description: Value for the Vercel environment variable AWS_ROLE_ARN
     Value: !GetAtt WebsiteUploadsRole.Arn
   MalwareScanRoleArn:
-    Description: Role GuardDuty uses to scan pending/ (exempt from the download-only-when-clean rule)
+    Description: Role GuardDuty uses to scan uploads (the only principal allowed to tag them or read unscanned files)
     Value: !GetAtt MalwareScanRole.Arn
   MalwareProtectionPlanId:
     Value: !Ref MalwareProtectionPlan
+  KeyPrefix:
+    Value: !Ref KeyPrefix
