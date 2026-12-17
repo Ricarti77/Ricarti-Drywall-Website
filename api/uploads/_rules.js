@@ -18,12 +18,12 @@ export const SESSION_SECONDS = 2 * 60 * 60;  // an upload session lasts at most 
 // mime: values browsers send for the type; '' and application/octet-stream are accepted where browsers often send them,
 // because every file is checked again by its first bytes after upload (api/_lib/filecheck.js).
 export const TYPES = {
-  pdf:  { group: 'drawing',  max: 250 * MB, mime: ['application/pdf'] },
+  pdf:  { group: 'drawing',  max: 250 * MB, mime: ['application/pdf', '', 'application/octet-stream'] },
   dwg:  { group: 'drawing',  max: 100 * MB, mime: ['image/vnd.dwg', 'image/x-dwg', 'application/acad', 'application/dwg', 'application/x-dwg', '', 'application/octet-stream'] },
   dxf:  { group: 'drawing',  max: 100 * MB, mime: ['image/vnd.dxf', 'application/dxf', 'application/x-dxf', 'text/plain', '', 'application/octet-stream'] },
-  jpg:  { group: 'photo',    max: 30 * MB,  mime: ['image/jpeg'] },
-  jpeg: { group: 'photo',    max: 30 * MB,  mime: ['image/jpeg'] },
-  png:  { group: 'photo',    max: 30 * MB,  mime: ['image/png'] },
+  jpg:  { group: 'photo',    max: 30 * MB,  mime: ['image/jpeg', 'image/jpg', ''] },
+  jpeg: { group: 'photo',    max: 30 * MB,  mime: ['image/jpeg', 'image/jpg', ''] },
+  png:  { group: 'photo',    max: 30 * MB,  mime: ['image/png', ''] },
   heic: { group: 'photo',    max: 30 * MB,  mime: ['image/heic', 'image/heif', ''] },
   heif: { group: 'photo',    max: 30 * MB,  mime: ['image/heic', 'image/heif', ''] },
   mp4:  { group: 'video',    max: 500 * MB, mime: ['video/mp4', ''] },

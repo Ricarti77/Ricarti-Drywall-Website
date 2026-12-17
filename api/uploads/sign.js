@@ -126,7 +126,7 @@ export default async function handler(req, res, deps = {}) {
     if (f.status !== 'uploading') return send(res, 200, { status: f.status });
     const parts = Array.isArray(b.parts) ? b.parts.map((p) => ({ PartNumber: Number(p.n), ETag: String(p.etag || '') })) : [];
     if (parts.length !== partCount(f.size)) return send(res, 400, { error: 'parts' });
-    const { CompleteMultipartUploadCommand, HeadObjectCommand, DeleteObjectCommand, PutObjectTaggingCommand } = await import('@aws-sdk/client-s3');
+    const { CompleteMultipartUploadCommand, HeadObjectCommand, DeleteObjectCommand } = await import('@aws-sdk/client-s3');
     await s3.send(new CompleteMultipartUploadCommand({ Bucket: bucket, Key: f.key, UploadId: f.uploadId,
       MultipartUpload: { Parts: parts.sort((a, z) => a.PartNumber - z.PartNumber) } }));
     const head = await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: f.key }));
@@ -142,7 +142,7 @@ export default async function handler(req, res, deps = {}) {
       await store.update(fk.pk, fk.sk, { status: 'rejected', reason: verdict, uploadId: undefined });
       return send(res, 422, { status: 'rejected', reason: verdict });
     }
-    await s3.send(new PutObjectTaggingCommand({ Bucket: bucket, Key: f.key, Tagging: { TagSet: [{ Key: 'state', Value: 'uploaded' }] } }));
+    // No re-tagging here: PutObjectTagging replaces the whole tag set and could erase GuardDuty's scan result.
     await store.update(fk.pk, fk.sk, { status: 'uploaded', uploadedAt: new Date().toISOString(), uploadId: undefined, scan: 'pending' });
     return send(res, 200, { status: 'uploaded' });
   }

@@ -95,9 +95,9 @@ BODY = '''
 <div class="rd-f rd-f-wide rd-up">
 <p class="rd-up-l" id="up-l"><span data-path="home">Photos <span class="rd-opt">optional</span></span><span data-path="builder">Architectural drawings <span class="rd-opt">optional</span></span></p>
 <div class="rd-drop" id="rd-drop" hidden>
-<input id="f-files" class="rd-drop-in" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif" aria-labelledby="up-l" aria-describedby="up-h up-off">
+<input id="f-files" class="rd-drop-in" type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.heic,.heif,.mp4,.mov,.docx,.xlsx,.csv,application/pdf,image/jpeg,image/png,image/heic,image/heif,video/mp4,video/quicktime" aria-labelledby="up-l" aria-describedby="up-h up-off">
 <label for="f-files" class="rd-drop-t"><span class="rd-drop-ico" aria-hidden="true"></span><span><b>Drag and drop files here</b> or <u>choose files</u></span></label>
-<p class="rd-hint" id="up-h" hidden>PDF drawings, JPG, PNG, WebP or HEIC photos. Up to 20 files, 50 MB each.</p>
+<p class="rd-hint" id="up-h" hidden>Drawings (PDF, DWG, DXF), photos (JPG, PNG, HEIC), videos (MP4, MOV) and documents (DOCX, XLSX, CSV). Up to 25 files, 1 GB in total.</p>
 </div>
 <p class="rd-up-off" id="up-off">Have photos or drawings? After you send this form, simply reply to your confirmation email with them, or email <a href="mailto:cris@ricartidrywall.ca">cris@ricartidrywall.ca</a> and mention your reference.</p>
 <ul class="rd-files" id="rd-files" aria-live="polite"></ul>
