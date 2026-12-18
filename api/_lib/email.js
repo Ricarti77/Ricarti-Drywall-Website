@@ -63,6 +63,9 @@ export function build(rec, flags) {
   const loc = rec.project.location, st = locationStatus(loc, rec.project.routing);
   const services = rec.services.map((s) => LABEL.services[s]).filter(Boolean);
   const notRec = rec.attachments_not_received || [], got = rec.attachments || [];
+  const keepNote = rec.delivery && rec.delivery.stored
+    ? 'This enquiry and its files are also kept in Ricarti Drywall\'s private storage in Canada.'
+    : 'Keep this email: it is currently the only copy of this enquiry.';
   const ph = phone(rec.contact.phone);
 
   const replySubject = 'Your estimate request — ' + rec.id;
@@ -106,16 +109,21 @@ export function build(rec, flags) {
   }
 
   h += sectionTitle('Drawings & attachments');
-  if (got.length) h += paragraph(esc(got.length + ' file(s) received in private storage.'));
+  if (got.length) {
+    h += paragraph(esc(got.length + ' file(s) received in private storage. Each file is checked for malware before it can be opened.'));
+    h += '<tr><td style="padding:8px 32px 0 32px">' + got.map((a) => '<p style="margin:0 0 4px 0;font-family:' + SANS + ';font-size:13px;line-height:19px;color:' + C.stone + '">' + esc(a.name) + ' &middot; ' + esc(size(a.size)) + '</p>').join('') + '</td></tr>';
+  }
   if (notRec.length) {
-    h += paragraph('The customer selected ' + notRec.length + ' file(s), but online drawing upload is not enabled yet, so <strong>no files were received</strong>. Ask the customer to email them if needed:');
+    h += paragraph(rec.delivery && rec.delivery.stored
+      ? 'The customer selected ' + notRec.length + ' more file(s) that <strong>could not be uploaded</strong>. Ask the customer to email them if needed:'
+      : 'The customer selected ' + notRec.length + ' file(s), but online drawing upload is not enabled yet, so <strong>no files were received</strong>. Ask the customer to email them if needed:');
     h += '<tr><td style="padding:8px 32px 0 32px">' + notRec.map((a) => '<p style="margin:0 0 4px 0;font-family:' + SANS + ';font-size:13px;line-height:19px;color:' + C.stone + '">' + esc(a.name) + ' &middot; ' + esc(size(a.size)) + '</p>').join('') + '</td></tr>';
   }
   if (!got.length && !notRec.length) h += paragraph('No drawings or files were attached.', { color: C.stone });
 
   h += button(replyHref, 'REPLY TO CUSTOMER');
   h += paragraph('Or simply press <strong>Reply</strong> — your answer goes to ' + esc(rec.contact.email) + '.', { size: 13, lh: 19, color: C.stone, pad: '12px 32px 0 32px' });
-  h += paragraph('Keep this email: it is currently the only copy of this enquiry. Permanent enquiry storage has not been set up yet.', { size: 12, lh: 18, color: C.soft, pad: '22px 32px 0 32px' });
+  h += paragraph(keepNote, { size: 12, lh: 18, color: C.soft, pad: '22px 32px 0 32px' });
 
   const html = layout({ lang: 'en', title: subject, preheader: kind + ' from ' + rec.contact.name + ' · ' + (loc.raw || 'location not given') + ' · ' + rec.id, body: h,
     footerNote: 'Sent by the estimate form on ricartidrywall.ca' });
@@ -132,11 +140,11 @@ export function build(rec, flags) {
     'REQUESTED SERVICES', ...(services.length ? services.map((s) => '- ' + s) : ['No specific service selected.']), '',
     ...(rec.project.description ? ['PROJECT DESCRIPTION', rec.project.description, ''] : []),
     'DRAWINGS & ATTACHMENTS',
-    ...(got.length ? [got.length + ' file(s) received in private storage.'] : []),
-    ...(notRec.length ? ['The customer selected ' + notRec.length + ' file(s), but online drawing upload is not enabled yet, so no files were received:', ...notRec.map((a) => '- ' + a.name + ' (' + size(a.size) + ')')] : []),
+    ...(got.length ? [got.length + ' file(s) received in private storage. Each file is checked for malware before it can be opened.', ...got.map((a) => '- ' + a.name + ' (' + size(a.size) + ')')] : []),
+    ...(notRec.length ? [(rec.delivery && rec.delivery.stored ? 'The customer selected ' + notRec.length + ' more file(s) that could not be uploaded:' : 'The customer selected ' + notRec.length + ' file(s), but online drawing upload is not enabled yet, so no files were received:'), ...notRec.map((a) => '- ' + a.name + ' (' + size(a.size) + ')')] : []),
     ...(!got.length && !notRec.length ? ['No drawings or files were attached.'] : []), '',
     'Reply to this email to answer the customer (' + rec.contact.email + ').',
-    'Keep this email: it is currently the only copy of this enquiry.', '',
+    keepNote, '',
     'RICARTI DRYWALL — Perfection Starts Here!',
   ].filter((x) => x !== null).join('\n');
 
