@@ -81,6 +81,12 @@ if svc=='s3api':
         k,o,f=puts[op]; v=opt(o)
         try: v=json.loads(v)
         except Exception: v={"raw":v}
+        if k=='pol' and os.environ.get('MOCK_NORMALIZE','1')=='1':
+            def nj(x):
+                if isinstance(x,list): return nj(x[0]) if len(x)==1 else [nj(i) for i in x]
+                if isinstance(x,dict): return {kk:nj(vv) for kk,vv in x.items()}
+                return x
+            v=nj(v)   # like AWS: one-item lists come back as single values
         if k=='lc' and b=='ricarti-private-documents-137806983223-ca-central-1-an': S['lc_writes']=S.get('lc_writes',0)+1
         B[k]= v[f] if f else v; save(); out({})
     if op=='put-bucket-versioning': B['ver']=opt('--versioning-configuration').split('=')[1]; save(); out({})

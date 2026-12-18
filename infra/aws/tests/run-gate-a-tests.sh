@@ -74,7 +74,7 @@ t "apply succeeds" rc 0
 t "approval recorded with fingerprint" has "Approval recorded (fingerprint"
 t "lifecycle configuration byte-for-byte unchanged" eq "$(st '.buckets["ricarti-private-documents-137806983223-ca-central-1-an"].lc')" "$LC0"
 t "lifecycle never written (0 writes)" eq "$(st '.lc_writes // 0')" 0
-t "pre-existing policy statement kept" eq "$(st '[.buckets["ricarti-private-documents-137806983223-ca-central-1-an"].pol.Statement[].Sid] | index("CrisExisting") != null')" true
+t "pre-existing policy statement kept" eq "$(st '[.buckets["ricarti-private-documents-137806983223-ca-central-1-an"].pol | (.Statement | if type=="array" then .[] else . end) | .Sid] | index("CrisExisting") != null')" true
 t "4 Gate A policy statements added" eq "$(st '[.buckets["ricarti-private-documents-137806983223-ca-central-1-an"].pol.Statement[].Sid | select(startswith("RicartiGateA"))] | length')" 4
 t "TTL stays disabled" eq "$(st '.ttl.TimeToLiveStatus // "DISABLED"')" '"DISABLED"'
 t "every change journaled intent->done->confirmed" eq "$(jq -s '[group_by(.id)[] | select(map(.phase)|index("intent")) | select((map(.phase)|index("confirmed"))|not)] | length' "$HOME/ricarti-gate-a/journal.jsonl")" 0
@@ -90,6 +90,28 @@ run verify
 t "verify FAILS if the approved old-version rule is changed later (30 -> 1 day)" has "not approved, or changed since approval"
 t "  ... exit non-zero" rc 1
 
+if [[ "${MOCK_NORMALIZE:-1}" == 1 ]]; then
+echo "== recovery from the v3.1 stop on 2026-12-18 (AWS returned the policy normalized)"
+V31="$(mktemp)"; git -C "$HERE" show 68259c4:infra/aws/ricarti-gate-a.sh >"$V31"
+fresh; OUT=$(printf 'APPLY\nKEEP\n' | bash "$V31" apply 2>&1); RC=$?
+t "v3.1 reproduces the live stop" has "policy: AWS does not show the expected value after the change"
+POL1=$(st '.buckets["'"$BKT"'"].pol')
+run plan
+t "v3.2 reconciles the interrupted policy change as completed (no rewrite)" has "policy: change had completed; recorded as done"
+t "  ... plan then sees the statements in place" has "Bucket policy statements in place"
+t "  ... policy unchanged by plan" eq "$(st '.buckets["'"$BKT"'"].pol')" "$POL1"
+run apply 'APPLY\n'
+t "v3.2 apply completes the remaining steps" has "APPLY finished"
+t "  ... v3.1 retention approval still valid (no second prompt)" eq "$(grep -c 'Approval recorded' <<<"$OUT")" 0
+t "  ... policy not rewritten" eq "$(st '.buckets["'"$BKT"'"].pol')" "$POL1"
+t "  ... stack and index created" eq "$(st '[.stack, (.table.Table.GlobalSecondaryIndexes|length)]')" '[true,1]'
+run verify
+t "  ... verify passes" has "Gate A verified."
+run rollback 'ROLLBACK\n'
+t "  ... rollback removes only Gate A statements from the normalized policy" eq "$(st '[.buckets["'"$BKT"'"].pol | (.Statement | if type=="array" then .[] else . end) | .Sid]')" '["CrisExisting"]'
+rm -f "$V31"
+fi
+
 echo "== drift detection immediately before writes"
 fresh; export MOCK_TAMPER=get-bucket-cors:2:cors; run apply 'APPLY\nKEEP\n'; unset MOCK_TAMPER
 t "console change between read and write: stops" has "cors changed in AWS after this run read it"
@@ -97,7 +119,7 @@ t "  ... the console rule is not overwritten" eq "$(st '[.buckets["ricarti-priva
 t "  ... drift journaled, no intent written for cors" eq "$(jq -s '[.[] | select(.target=="cors") | .phase]' "$HOME/ricarti-gate-a/journal.jsonl" | jq -c .)" '["drift"]'
 fresh; export MOCK_TAMPER=get-bucket-policy:3:policy; run apply 'APPLY\nKEEP\n'; unset MOCK_TAMPER
 t "bucket policy changed mid-run: stops, nothing overwritten" has "policy changed in AWS after this run read it"
-t "  ... console statement still present, no Gate A statement" eq "$(st '[.buckets["ricarti-private-documents-137806983223-ca-central-1-an"].pol.Statement[].Sid]')" '["CrisExisting","ConsoleAdded"]'
+t "  ... console statement still present, no Gate A statement" eq "$(st '[.buckets["ricarti-private-documents-137806983223-ca-central-1-an"].pol | (.Statement | if type=="array" then .[] else . end) | .Sid]')" '["CrisExisting","ConsoleAdded"]'
 
 echo "== fail closed"
 fresh; export MOCK_DENY=get-bucket-cors; run plan; unset MOCK_DENY
@@ -141,7 +163,7 @@ t "versioning, encryption, ownership, public-access block kept" eq "$(st '.bucke
 jq '.previewfiles=false | .drift="IN_SYNC"' "$MOCKSTATE" >"$MOCKSTATE.n" && mv "$MOCKSTATE.n" "$MOCKSTATE"
 run rollback 'ROLLBACK\n'
 t "in sync and empty: stack deleted" eq "$(st '.stack // false')" false
-t "  ... only Gate A statements removed, pre-existing kept" eq "$(st '[.buckets["ricarti-private-documents-137806983223-ca-central-1-an"].pol.Statement[].Sid]')" '["CrisExisting"]'
+t "  ... only Gate A statements removed, pre-existing kept" eq "$(st '[.buckets["ricarti-private-documents-137806983223-ca-central-1-an"].pol | (.Statement | if type=="array" then .[] else . end) | .Sid]')" '["CrisExisting"]'
 t "  ... lifecycle still untouched" eq "$(st '.lc_writes // 0')" 0
 t "  ... table index removed, table kept" eq "$(st '.table.Table.GlobalSecondaryIndexes // "none"')" '"none"'
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =====================================================================================================
-#  RICARTI DRYWALL — GATE A v3.1: isolated Preview for website document uploads
+#  RICARTI DRYWALL — GATE A v3.2: isolated Preview for website document uploads
 #  AWS CloudShell, Canada (Central) ca-central-1, signed in with AdministratorAccess.
 #
 #    bash ricarti-gate-a.sh d1-check    read-only: proves what ClaudeReadOnlyAudit can and cannot do (IAM simulator)
@@ -93,8 +93,10 @@ wr() {
   printf '\n%s[STOPPED]%s AWS change failed: aws %s\n  %s\n' "$R" "$N" "$*" "$(head -c 400 "$ERRF")" >&2
   exit 3
 }
-canon() { jq -cS . 2>/dev/null <<<"${1:-null}" || echo "\"unparseable-$RANDOM$RANDOM\""; }   # never equal to anything
-has()   { jq -e --argjson n "${2:-null}" 'contains($n)' <<<"${1:-null}" >/dev/null 2>&1; }   # $1 contains $2 (recursive subset)
+# AWS returns IAM/S3 policy JSON normalized: a one-item list such as ["x"] may come back as "x". All comparisons use NJ.
+NJ='def nj: walk(if type=="array" and length==1 then .[0] else . end); nj'
+canon() { jq -cS "$NJ" 2>/dev/null <<<"${1:-null}" || echo "\"unparseable-$RANDOM$RANDOM\""; }   # never equal to anything
+has()   { jq -e --argjson n "${2:-null}" "($NJ) as \$c | (\$n | $NJ) as \$w | \$c | contains(\$w)" <<<"${1:-null}" >/dev/null 2>&1; }   # $1 contains $2 (recursive subset)
 SEQ=$( [[ -f "$JOURNAL" ]] && wc -l <"$JOURNAL" | tr -d ' ' || echo 0 )
 jw() {  # jw PHASE ID TARGET BEFORE AFTER [IDENT] [MODE]   append one journal line (fsync'd)
   SEQ=$((SEQ+1))
@@ -113,7 +115,7 @@ cur() {
     versioning) d=$(rd '' s3api get-bucket-versioning --bucket "$BUCKET"); jq -c '{Status: (.Status // "")}' <<<"${d:-null}";;
     lifecycle)  d=$(rd 'NoSuchLifecycleConfiguration' s3api get-bucket-lifecycle-configuration --bucket "$BUCKET"); jq -c '{Rules: (.Rules // [])}' <<<"${d:-null}";;
     cors)       d=$(rd 'NoSuchCORSConfiguration' s3api get-bucket-cors --bucket "$BUCKET"); jq -c '{CORSRules: (.CORSRules // [])}' <<<"${d:-null}";;
-    policy)     d=$(rd 'NoSuchBucketPolicy' s3api get-bucket-policy --bucket "$BUCKET"); if [[ -n "$d" ]]; then jq -r .Policy <<<"$d" | jq -c .; else echo '{"Version":"2012-10-17","Statement":[]}'; fi;;
+    policy)     d=$(rd 'NoSuchBucketPolicy' s3api get-bucket-policy --bucket "$BUCKET"); if [[ -n "$d" ]]; then jq -r .Policy <<<"$d" | jq -c "$NJ | .Statement |= (if type==\"array\" then . else [.] end)"; else echo '{"Version":"2012-10-17","Statement":[]}'; fi;;
     notification) d=$(rd '' s3api get-bucket-notification-configuration --bucket "$BUCKET"); jq -c '. // {}' <<<"${d:-null}";;
     gsi1)       d=$(rd '' dynamodb describe-table --table-name "$TABLE"); jq -c '[.Table.GlobalSecondaryIndexes[]? | select(.IndexName=="gsi1") | {IndexName, IndexStatus}][0] // null' <<<"$d";;
     stack)      d=$(rd 'ValidationError~does not exist' cloudformation describe-stacks --stack-name "$STACK"); if [[ -n "$d" ]]; then jq -c '.Stacks[0] | {StackId, StackStatus}' <<<"$d"; else echo null; fi;;
@@ -298,7 +300,7 @@ LC_PREVIEW=$(jq -c --arg p "$PREFIX/" '[.Rules[] | (.Filter.Prefix // .Filter.An
                  else "deletes no file data" end)}]' <<<"$L_NOW")
 LC_DESTRUCTIVE=$(jq -c '[.[] | select(._cls=="DELETES CURRENT FILES") | (.ID // "no-id")]' <<<"$LC_PREVIEW")
 LC_OLDVER=$(jq -c '[.[] | select(._cls=="deletes old versions only") | del(._scope, ._filtered, ._cls)] | sort_by(.ID // "")' <<<"$LC_PREVIEW")
-LC_FPRINT=$(canon "$LC_OLDVER" | sha256sum | cut -c1-16)
+LC_FPRINT=$(jq -cS . <<<"$LC_OLDVER" | sha256sum | cut -c1-16)   # exact form, unchanged since v3.1 (approvals stay valid)
 LC_ABORT=$(jq -c '[.[] | select(.Status=="Enabled" and (._filtered|not) and ((.AbortIncompleteMultipartUpload.DaysAfterInitiation // 999) <= 7)) | (.ID // "no-id")]' <<<"$LC_PREVIEW")
 NEED_ACK=0
 ACKED() { [[ -f "$JOURNAL" ]] && jq -se --arg f "$LC_FPRINT" '[.[] | select(.target=="lifecycle-approval" and .phase=="approved" and .mode=="apply" and .ident==$f)] | length > 0' "$JOURNAL" >/dev/null 2>&1; }
@@ -313,6 +315,7 @@ OUR_STMTS=$(jq -nc --arg b "$BUCKET" --arg p "$PREFIX" --arg s "$SCAN_ROLE_ARN" 
   Resource:"arn:aws:s3:::\($b)/\($p)/*",Condition:{ArnNotEquals:{"aws:PrincipalArn":$s}}},
  {Sid:"RicartiGateAPreviewNoScanTagOnWrite",Effect:"Deny",Principal:"*",Action:"s3:PutObject",Resource:"arn:aws:s3:::\($b)/\($p)/*",
   Condition:{"ForAnyValue:StringEquals":{"s3:RequestObjectTagKeys":[$k]},ArnNotEquals:{"aws:PrincipalArn":$s}}}]')
+OUR_STMTS=$(jq -c "[.[] | $NJ]" <<<"$OUR_STMTS")
 
 # ============================================================================== BUCKET-WIDE SAFETY CHECKS
 bucket_safety() {
@@ -515,7 +518,10 @@ if [[ "$MODE" == rollback ]]; then
   # Quarantine guard: while preview/ holds any file or version, the deny statements stay (removing them could expose files)
   PV=$(rd '' s3api list-object-versions --bucket "$BUCKET" --prefix "$PREFIX/" --max-items 1 | jq '[(.Versions // [])[], (.DeleteMarkers // [])[]] | length')
   KEPT=0; keep() { warn "KEPT: $1"; KEPT=$((KEPT+1)); }
-  minus_added() { jq -c --argjson b "${2:-[]}" --argjson a "${3:-[]}" '. as $cur | ([$a[] | select(. as $x | ($b|index([$x]))|not)]) as $added | [$cur[] | select(. as $x | ($added|index([$x]))|not)]' <<<"$1"; }
+  minus_added() {   # entries of $1 that Gate A added (in $3 but not in $2); compared in AWS-normalized form, originals returned
+    local b a; b=$(jq -c "[.[] | $NJ]" <<<"${2:-[]}"); a=$(jq -c "[.[] | $NJ]" <<<"${3:-[]}")
+    jq -c --argjson b "$b" --argjson a "$a" "def nj: walk(if type==\"array\" and length==1 then .[0] else . end);
+      ([\$a[] | select(. as \$x | (\$b | index([\$x])) | not)]) as \$added | [.[] | select((nj) as \$x | (\$added | index([\$x])) | not)]" <<<"$1"; }
   while IFS= read -r e; do
     T=$(jq -r .target <<<"$e"); BEF=$(jq -c .before <<<"$e"); AFT=$(jq -c .after <<<"$e"); IDN=$(jq -r .ident <<<"$e")
     [[ "$T" == stack-update ]] && continue
