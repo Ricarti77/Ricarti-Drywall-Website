@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =====================================================================================================
-#  RICARTI DRYWALL — GATE A v3: isolated Preview for website document uploads
+#  RICARTI DRYWALL — GATE A v3.1: isolated Preview for website document uploads
 #  AWS CloudShell, Canada (Central) ca-central-1, signed in with AdministratorAccess.
 #
 #    bash ricarti-gate-a.sh d1-check    read-only: proves what ClaudeReadOnlyAudit can and cannot do (IAM simulator)
@@ -14,11 +14,18 @@
 #  Safety model
 #  - One run at a time (lock). Every mutation is journaled BEFORE it is made (intent), then marked done, then
 #    re-read from AWS and marked confirmed. An interrupted run is reconciled automatically at the next start.
-#  - Fail closed: any AWS error other than the specific "not found" for that call stops the script.
-#  - Not in Gate A (deferred until data safety is independently established): DynamoDB TTL, and every S3
-#    lifecycle rule that expires objects or versions. The only lifecycle rule added aborts unfinished uploads.
-#  - Nothing pre-existing is deleted: no stack, bucket, object, object version, rule, policy statement or record.
+#  - Drift check: immediately before every write (apply and rollback) the setting is read again; if it differs
+#    from the value this run planned from, the script stops without writing.
+#  - Fail closed: any AWS error other than the specific "not found" (code AND message) for that call stops the script.
+#  - The bucket's lifecycle configuration is NEVER written. Existing rules are classified: a rule that deletes current
+#    files in preview/ stops the script; an existing old-version expiry rule must be approved by you at apply
+#    (recorded with a fingerprint; verify fails if the rule later changes). DynamoDB TTL stays off.
+#  - Nothing pre-existing is deleted or turned off: no stack, bucket, object, version, rule, policy statement, record,
+#    encryption, versioning, ownership or public-access setting.
 #  - Scope: bucket folder preview/ and the Preview Vercel environment only.
+#  Remaining concurrency limit: S3 bucket-policy/CORS writes have no compare-and-swap in AWS. A console change made in
+#  the ~1 second between the pre-write re-read and the write could be overwritten; the post-write re-read then stops
+#  the run if our value is not present, and CloudTrail records both writes. Make no AWS console changes during a run.
 # =====================================================================================================
 set -Eeuo pipefail
 shopt -s inherit_errexit
@@ -68,12 +75,14 @@ command -v flock >/dev/null || die "flock missing (preinstalled in CloudShell)"
 exec 9>"$WORK/.lock"
 flock -n 9 || die "Another run of this script is in progress (lock $WORK/.lock). Wait for it to finish."
 
-# rd ABSENT_CODES aws-args...  read; prints JSON; listed "not found" codes -> empty; anything else stops (fail closed)
+# rd ABSENT aws-args...  read; prints JSON. ABSENT = "Code1|Code2" or "Code~message-regex": only that exact "not found"
+#   answer means absent (empty output); any other error (access denied, throttling, validation...) stops (fail closed)
 rd() {
-  local absent="$1"; shift; local out code
+  local absent="$1"; shift; local out code codes msgre=""
   if out=$(aws "$@" --output json 2>"$ERRF"); then printf '%s' "$out"; return 0; fi
   code=$(sed -nE 's/.*An error occurred \(([^)]+)\).*/\1/p' "$ERRF" | head -1)
-  if [[ -n "$absent" && -n "$code" && "$code" =~ ^($absent)$ ]]; then return 0; fi
+  codes="${absent%%~*}"; [[ "$absent" == *~* ]] && msgre="${absent#*~}"
+  if [[ -n "$codes" && -n "$code" && "$code" =~ ^($codes)$ ]] && { [[ -z "$msgre" ]] || grep -Eq "$msgre" "$ERRF"; }; then return 0; fi
   printf '\n%s[STOPPED]%s AWS read failed (%s): aws %s\n  %s\n' "$R" "$N" "${code:-no error code}" "$*" "$(head -c 400 "$ERRF")" >&2
   exit 2
 }
@@ -84,7 +93,7 @@ wr() {
   printf '\n%s[STOPPED]%s AWS change failed: aws %s\n  %s\n' "$R" "$N" "$*" "$(head -c 400 "$ERRF")" >&2
   exit 3
 }
-canon() { jq -cS . 2>/dev/null <<<"${1:-null}" || echo null; }
+canon() { jq -cS . 2>/dev/null <<<"${1:-null}" || echo "\"unparseable-$RANDOM$RANDOM\""; }   # never equal to anything
 has()   { jq -e --argjson n "${2:-null}" 'contains($n)' <<<"${1:-null}" >/dev/null 2>&1; }   # $1 contains $2 (recursive subset)
 SEQ=$( [[ -f "$JOURNAL" ]] && wc -l <"$JOURNAL" | tr -d ' ' || echo 0 )
 jw() {  # jw PHASE ID TARGET BEFORE AFTER [IDENT] [MODE]   append one journal line (fsync'd)
@@ -107,7 +116,7 @@ cur() {
     policy)     d=$(rd 'NoSuchBucketPolicy' s3api get-bucket-policy --bucket "$BUCKET"); if [[ -n "$d" ]]; then jq -r .Policy <<<"$d" | jq -c .; else echo '{"Version":"2012-10-17","Statement":[]}'; fi;;
     notification) d=$(rd '' s3api get-bucket-notification-configuration --bucket "$BUCKET"); jq -c '. // {}' <<<"${d:-null}";;
     gsi1)       d=$(rd '' dynamodb describe-table --table-name "$TABLE"); jq -c '[.Table.GlobalSecondaryIndexes[]? | select(.IndexName=="gsi1") | {IndexName, IndexStatus}][0] // null' <<<"$d";;
-    stack)      d=$(rd 'ValidationError' cloudformation describe-stacks --stack-name "$STACK"); if [[ -n "$d" ]]; then jq -c '.Stacks[0] | {StackId, StackStatus}' <<<"$d"; else echo null; fi;;
+    stack)      d=$(rd 'ValidationError~does not exist' cloudformation describe-stacks --stack-name "$STACK"); if [[ -n "$d" ]]; then jq -c '.Stacks[0] | {StackId, StackStatus}' <<<"$d"; else echo null; fi;;
     logbucket)  d=$(rd 'NoSuchBucket' s3api get-bucket-location --bucket "$LOGBUCKET"); [[ -n "$d" ]] && echo '{"exists":true}' || echo null;;
     logbucket-pab) d=$(rd 'NoSuchPublicAccessBlockConfiguration|NoSuchBucket' s3api get-public-access-block --bucket "$LOGBUCKET"); jq -c '.PublicAccessBlockConfiguration // null' <<<"${d:-null}";;
     logbucket-lifecycle) d=$(rd 'NoSuchLifecycleConfiguration|NoSuchBucket' s3api get-bucket-lifecycle-configuration --bucket "$LOGBUCKET"); jq -c '{Rules: (.Rules // [])}' <<<"${d:-null}";;
@@ -124,7 +133,12 @@ cur() {
 mutate() {
   local t="$1" d="$2" b="$3" a="$4"; shift 4; [[ "$1" == -- ]] && shift
   if [[ "$MODE" != apply && "$MODE" != rollback ]]; then todo "WOULD: $d"; return 0; fi
-  local id="$MODE-$STAMP-$((SEQ+1))" now
+  local id="$MODE-$STAMP-$((SEQ+1))" now pre
+  pre=$(cur "$t")                                        # drift check immediately before the write
+  if [[ "$(canon "$pre")" != "$(canon "$b")" ]]; then
+    jw drift "$id" "$t" "$b" "$pre"
+    die "$t changed in AWS after this run read it (someone or something else modified it). Nothing was written. Run plan again."
+  fi
   todo "$d"; jw intent "$id" "$t" "$b" "$a"; wr "$@" >/dev/null; jw done "$id" "$t" "$b" "$a"
   now=$(cur "$t")
   if [[ "$a" == null && "$now" != null ]]; then        # deletions that AWS finishes in the background (stack, index)
@@ -268,11 +282,26 @@ PLANS=$(rd '' guardduty list-malware-protection-plans)
 TRAILS=$(rd '' cloudtrail describe-trails --include-shadow-trails)
 ANALYZERS=$(rd '' accessanalyzer list-analyzers --type ACCOUNT)
 GSI_NOW=$(jq -c '[.Table.GlobalSecondaryIndexes[]? | select(.IndexName=="gsi1") | {k:[.KeySchema[]|.AttributeName+":"+.KeyType], p:.Projection.ProjectionType}]' <<<"$TDESC")
-stack_out() { local d; d=$(rd 'ValidationError' cloudformation describe-stacks --stack-name "$STACK"); jq -r --arg k "$1" '.Stacks[0].Outputs[]? | select(.OutputKey==$k) | .OutputValue' <<<"${d:-null}"; }
-stack_res() { local d; [[ -z "$STACK_STATUS" ]] && return 0; d=$(rd 'ValidationError' cloudformation describe-stack-resources --stack-name "$STACK" --logical-resource-id "$1"); jq -r '.StackResources[0].PhysicalResourceId // empty' <<<"${d:-null}"; }
+stack_out() { local d; d=$(rd 'ValidationError~does not exist' cloudformation describe-stacks --stack-name "$STACK"); jq -r --arg k "$1" '.Stacks[0].Outputs[]? | select(.OutputKey==$k) | .OutputValue' <<<"${d:-null}"; }
+stack_res() { local d; [[ -z "$STACK_STATUS" ]] && return 0; d=$(rd 'ValidationError~does not exist' cloudformation describe-stack-resources --stack-name "$STACK" --logical-resource-id "$1"); jq -r '.StackResources[0].PhysicalResourceId // empty' <<<"${d:-null}"; }
 
 # Desired Gate A values (no rule here deletes anything)
-OUR_LC=$(jq -nc --arg p "$PREFIX/" '[{ID:"ricarti-preview-abort-incomplete-1-day",Status:"Enabled",Filter:{Prefix:$p},AbortIncompleteMultipartUpload:{DaysAfterInitiation:1}}]')
+# Existing lifecycle rules that reach preview/, classified. Gate A NEVER writes the bucket's lifecycle configuration.
+#   deletes-current: Expiration with Days or Date (ExpiredObjectDeleteMarker alone, true or false, deletes no file data)
+LC_PREVIEW=$(jq -c --arg p "$PREFIX/" '[.Rules[] | (.Filter.Prefix // .Filter.And.Prefix // .Prefix // "") as $rp
+   | select(($p|startswith($rp)) or ($rp|startswith($p)))
+   | . + {_scope: (if $rp == "" then "whole bucket" else $rp end),
+          _filtered: ([.Filter.Tag, .Filter.And.Tags, .Filter.ObjectSizeGreaterThan, .Filter.And.ObjectSizeGreaterThan, .Filter.ObjectSizeLessThan, .Filter.And.ObjectSizeLessThan] | map(select(. != null)) | length > 0),
+          _cls: (if .Status != "Enabled" then "disabled (inactive)"
+                 elif ((.Expiration.Days // .Expiration.Date) != null) then "DELETES CURRENT FILES"
+                 elif .NoncurrentVersionExpiration != null then "deletes old versions only"
+                 else "deletes no file data" end)}]' <<<"$L_NOW")
+LC_DESTRUCTIVE=$(jq -c '[.[] | select(._cls=="DELETES CURRENT FILES") | (.ID // "no-id")]' <<<"$LC_PREVIEW")
+LC_OLDVER=$(jq -c '[.[] | select(._cls=="deletes old versions only") | del(._scope, ._filtered, ._cls)] | sort_by(.ID // "")' <<<"$LC_PREVIEW")
+LC_FPRINT=$(canon "$LC_OLDVER" | sha256sum | cut -c1-16)
+LC_ABORT=$(jq -c '[.[] | select(.Status=="Enabled" and (._filtered|not) and ((.AbortIncompleteMultipartUpload.DaysAfterInitiation // 999) <= 7)) | (.ID // "no-id")]' <<<"$LC_PREVIEW")
+NEED_ACK=0
+ACKED() { [[ -f "$JOURNAL" ]] && jq -se --arg f "$LC_FPRINT" '[.[] | select(.target=="lifecycle-approval" and .phase=="approved" and .mode=="apply" and .ident==$f)] | length > 0' "$JOURNAL" >/dev/null 2>&1; }
 OUR_CORS=$(jq -nc '[{ID:"ricarti-preview-uploads",AllowedMethods:["PUT"],AllowedHeaders:["content-type"],ExposeHeaders:["ETag"],MaxAgeSeconds:3000,
  AllowedOrigins:["https://ricarti-drywall-website-*-ricarti.vercel.app"]}]')
 OUR_STMTS=$(jq -nc --arg b "$BUCKET" --arg p "$PREFIX" --arg s "$SCAN_ROLE_ARN" --arg k "$SCAN_TAG" '[
@@ -289,11 +318,19 @@ OUR_STMTS=$(jq -nc --arg b "$BUCKET" --arg p "$PREFIX" --arg s "$SCAN_ROLE_ARN" 
 bucket_safety() {
   say "Existing bucket-wide settings that could affect Preview isolation or existing data"
   local bad=0 d
-  # Lifecycle rules (not ours) that expire objects or versions and reach preview/
-  d=$(jq -c --arg p "$PREFIX/" '[.Rules[] | select((.ID // "")|startswith("ricarti-preview-")|not) | select(.Status=="Enabled")
-       | (.Filter.Prefix // .Filter.And.Prefix // .Prefix // "") as $rp | select(($p|startswith($rp)) or ($rp|startswith($p)))
-       | select(.Expiration != null or .NoncurrentVersionExpiration != null) | .ID]' <<<"$L_NOW")
-  [[ "$d" == "[]" ]] && ok "No existing lifecycle rule can expire files or versions in $PREFIX/" || { warn "Existing lifecycle rule(s) would delete files in $PREFIX/: $d"; bad=1; }
+  # Lifecycle rules that reach preview/ (read only; never rewritten)
+  while IFS= read -r d; do echo "    lifecycle: $d"; done < <(jq -r '.[] | "\(.ID // "no-id") [\(._scope)\(if ._filtered then ", tag/size filter" else "" end)] \(._cls)\(if .AbortIncompleteMultipartUpload then "; aborts unfinished uploads after \(.AbortIncompleteMultipartUpload.DaysAfterInitiation) day(s)" else "" end)\(if .Expiration.ExpiredObjectDeleteMarker == true then "; removes orphan delete markers (no file data)" else "" end)\(if .NoncurrentVersionExpiration then "; old versions removed \(.NoncurrentVersionExpiration.NoncurrentDays) days after replacement" else "" end)"' <<<"$LC_PREVIEW")
+  [[ "$LC_DESTRUCTIVE" == "[]" ]] && ok "No lifecycle rule deletes current files in $PREFIX/" || { warn "Lifecycle rule(s) delete current files in $PREFIX/: $LC_DESTRUCTIVE"; bad=1; }
+  [[ "$LC_ABORT" != "[]" ]] && ok "Unfinished uploads in $PREFIX/ cleaned up by existing rule(s) $LC_ABORT (kept as is)" \
+    || { warn "No enabled rule aborts unfinished uploads in $PREFIX/ within 7 days (Gate A does not write lifecycle rules)"; bad=1; }
+  if [[ "$LC_OLDVER" != "[]" ]]; then
+    if ACKED; then ok "Old-version rule(s) $(jq -c '[.[].ID]' <<<"$LC_OLDVER") kept, approved by you (fingerprint $LC_FPRINT, unchanged since approval)"
+    elif [[ "$MODE" == verify ]]; then warn "Old-version rule(s) $(jq -c '[.[].ID]' <<<"$LC_OLDVER") not approved, or changed since approval (fingerprint now $LC_FPRINT)"; bad=1
+    else NEED_ACK=1; warn "Existing rule(s) $(jq -c '[.[].ID]' <<<"$LC_OLDVER") permanently delete OLD versions in $PREFIX/ (current files never). Kept unchanged; your approval is asked at apply."; fi
+  fi
+  # Preview folder content (count only; names are never printed)
+  d=$(rd '' s3api list-object-versions --bucket "$BUCKET" --prefix "$PREFIX/" | jq '[(.Versions // [])[], (.DeleteMarkers // [])[]] | length')
+  ok "Preview folder $PREFIX/ currently holds $d version(s)/delete marker(s); nothing outside $PREFIX/ is used"
   # Bucket policy statements (not ours) that ALLOW anyone outside this account
   d=$(jq -c --arg a "$ACCOUNT" '[.Statement[] | select((.Sid // "")|startswith("RicartiGateA")|not) | select(.Effect=="Allow")
        | select((.Principal=="*") or (.Principal.AWS? // "" | tostring | test($a)|not)) | (.Sid // "no-sid")]' <<<"$POL_NOW")
@@ -318,7 +355,7 @@ bucket_safety() {
   [[ "$d" == "[]" ]] && ok "No inventory exports" || warn "Inventory exports exist (review only): $d"
   # Account-level public access block
   d=$(rd 'NoSuchPublicAccessBlockConfiguration' s3control get-public-access-block --account-id "$ACCOUNT" | jq -c '.PublicAccessBlockConfiguration // null')
-  [[ "$d" != null ]] && jq -e '[.[]]|all' <<<"$d" >/dev/null && ok "Account-level public access block: all on" || warn "Account-level public access block not fully on (bucket-level block still applies)"
+  [[ "$d" != null ]] && jq -e '[.[]]|all' <<<"$d" >/dev/null && ok "Account-level public access block: all on" || warn "Account-level public access block not fully on. Not changed by Gate A (separate approval item); the bucket-level block protects this bucket"
   return $bad
 }
 
@@ -393,8 +430,7 @@ if [[ "$MODE" == verify ]]; then
   chk "ACLs disabled (BucketOwnerEnforced)" "$(is "$(jq -r '.Rules[0].ObjectOwnership // empty' <<<"$O_NOW")" BucketOwnerEnforced)"
   chk "Default encryption SSE-S3" "$(is "$ENC_ALG" AES256)"
   chk "Versioning Enabled" "$(is "$(jq -r .Status <<<"$V_NOW")" Enabled)"
-  chk "Lifecycle: Gate A rule present (aborts unfinished uploads only)" "$(jq -r --argjson o "$OUR_LC" '. as $d | [$o[] | select(. as $x | ($d.Rules|index([$x])))] | length == 1' <<<"$L_NOW")"
-  chk "Lifecycle: no Gate A rule expires files or versions" "$(jq -r '[.Rules[] | select(.ID|startswith("ricarti-preview-")) | select(.Expiration != null or .NoncurrentVersionExpiration != null)] | length == 0' <<<"$L_NOW")"
+  chk "Lifecycle configuration: no rule written by Gate A (existing rules untouched)" "$(jq -r '[.Rules[] | select((.ID // "")|startswith("ricarti-preview-"))] | length == 0' <<<"$L_NOW")"
   chk "CORS: Preview upload rule present exactly" "$(jq -r --argjson o "$OUR_CORS" '[.CORSRules[] | select(. == $o[0])] | length == 1' <<<"$C_NOW")"
   chk "Bucket policy: the 4 Gate A statements present exactly" "$(jq -r --argjson o "$OUR_STMTS" '. as $d | [$o[] | select(. as $x | ($d.Statement|index([$x])))] | length == 4' <<<"$POL_NOW")"
   chk "Table TTL NOT enabled (deferred until data safety is established)" "$(jq -r '(.TimeToLiveDescription.TimeToLiveStatus // "DISABLED") | test("DISABLED")' <<<"${TTL:-null}")"
@@ -499,18 +535,17 @@ if [[ "$MODE" == rollback ]]; then
         [[ "$(canon "$CURL")" == "$(canon "$NEWL")" ]] && { ok "policy: Gate A statements already gone"; continue; }
         if [[ "$NEWL" == "[]" ]]; then mutate policy "Remove bucket policy (it held only Gate A statements)" "$NOW" '{"Version":"2012-10-17","Statement":[]}' -- s3api delete-bucket-policy --bucket "$BUCKET"
         else NEWDOC=$(jq -c --argjson s "$NEWL" '.Statement=$s' <<<"$NOW"); mutate policy "Remove only the Gate A policy statements" "$NOW" "$NEWDOC" -- s3api put-bucket-policy --bucket "$BUCKET" --policy "$NEWDOC"; fi;;
-      lifecycle|cors)
-        F=$([[ "$T" == lifecycle ]] && echo Rules || echo CORSRules)
+      lifecycle|lifecycle-approval) ok "lifecycle: never changed by Gate A v3.1; nothing to reverse";;
+      cors)
+        F=CORSRules
         CURL=$(jq -c ".$F" <<<"$NOW"); NEWL=$(minus_added "$CURL" "$(jq -c ".$F // []" <<<"$BEF")" "$(jq -c ".$F // []" <<<"$AFT")")
         [[ "$(canon "$CURL")" == "$(canon "$NEWL")" ]] && { ok "$T: Gate A entries already gone"; continue; }
         [[ "$(canon "$NOW")" != "$(canon "$AFT")" ]] && warn "$T has other changes made after Gate A; those are kept"
         if [[ "$NEWL" == "[]" ]]; then
-          [[ "$T" == lifecycle ]] && mutate lifecycle "Remove lifecycle (it held only the Gate A rule)" "$NOW" '{"Rules":[]}' -- s3api delete-bucket-lifecycle --bucket "$BUCKET"
-          [[ "$T" == cors ]] && mutate cors "Remove CORS (it held only the Gate A rule)" "$NOW" '{"CORSRules":[]}' -- s3api delete-bucket-cors --bucket "$BUCKET"
+          mutate cors "Remove CORS (it held only the Gate A rule)" "$NOW" '{"CORSRules":[]}' -- s3api delete-bucket-cors --bucket "$BUCKET"
         else
           NEWDOC=$(jq -c --arg f "$F" --argjson l "$NEWL" '{($f): $l}' <<<'{}')
-          [[ "$T" == lifecycle ]] && mutate lifecycle "Remove only the Gate A lifecycle rule" "$NOW" "$NEWDOC" -- s3api put-bucket-lifecycle-configuration --bucket "$BUCKET" --lifecycle-configuration "$NEWDOC"
-          [[ "$T" == cors ]] && mutate cors "Remove only the Gate A CORS rule" "$NOW" "$NEWDOC" -- s3api put-bucket-cors --bucket "$BUCKET" --cors-configuration "$NEWDOC"
+          mutate cors "Remove only the Gate A CORS rule" "$NOW" "$NEWDOC" -- s3api put-bucket-cors --bucket "$BUCKET" --cors-configuration "$NEWDOC"
         fi;;
       pab|ownership|encryption)
         keep "$T: protective setting left on (turning protection off is never automatic)";;
@@ -566,10 +601,16 @@ for s in $(jq -r '.[].Sid' <<<"$OUR_STMTS"); do
   HAVE=$(jq -c --arg s "$s" '[.Statement[]? | select(.Sid==$s)][0] // empty' <<<"$POL_NOW"); WANT=$(jq -c --arg s "$s" '.[] | select(.Sid==$s)' <<<"$OUR_STMTS")
   [[ -z "$HAVE" || "$(canon "$HAVE")" == "$(canon "$WANT")" ]] || die "Bucket policy statement $s exists with different content"
 done
-H=$(jq -c '[.Rules[] | select(.ID=="ricarti-preview-abort-incomplete-1-day")]' <<<"$L_NOW"); [[ "$H" == "[]" || "$(canon "$H")" == "$(canon "$OUR_LC")" ]] || die "Lifecycle rule ricarti-preview-abort-incomplete-1-day exists with different content"
 H=$(jq -c '[.CORSRules[] | select(.ID=="ricarti-preview-uploads")]' <<<"$C_NOW"); [[ "$H" == "[]" || "$(canon "$H")" == "$(canon "$OUR_CORS")" ]] || die "CORS rule ricarti-preview-uploads exists with different content"
 bucket_safety || die "An existing bucket-wide setting could affect Preview isolation or existing data (marked [review] above)"
-ok "No conflict. Scope: $PREFIX/ in the bucket, the Preview role, the existing table (no TTL, no expiring rules)."
+if [[ "$NEED_ACK" == 1 && "$MODE" == apply ]]; then
+  say "Your approval: keep the existing old-version rule(s) on the whole bucket, including $PREFIX/"
+  jq -r '.[] | "    \(.ID): old (replaced or deleted) versions are permanently removed \(.NoncurrentVersionExpiration.NoncurrentDays) days later; current files are never touched"' <<<"$LC_OLDVER"
+  echo "    Gate A does not change this rule. If it is changed later, verify fails until you approve again."
+  read -r -p "Type KEEP to approve keeping it as is (anything else cancels; nothing has been changed yet): " A; [[ "$A" == KEEP ]] || die "Cancelled; nothing was changed"
+  jw approved "apply-$STAMP-lcack" lifecycle-approval "$LC_OLDVER" "$LC_OLDVER" "$LC_FPRINT"; ok "Approval recorded (fingerprint $LC_FPRINT)"
+elif [[ "$NEED_ACK" == 1 ]]; then todo "WOULD ask your approval (type KEEP) to keep the existing old-version rule(s) unchanged"; fi
+ok "No conflict. Scope: $PREFIX/ in the bucket, the Preview role, the existing table (TTL stays off; lifecycle never written)."
 
 say "A-2 Bucket protections (add protection only; no object touched)"
 P_WANT='{"BlockPublicAcls":true,"IgnorePublicAcls":true,"BlockPublicPolicy":true,"RestrictPublicBuckets":true}'
@@ -580,11 +621,8 @@ E_WANT='{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"
 [[ "$ENC_ALG" == AES256 ]] && ok "Default encryption SSE-S3: kept" || mutate encryption "Turn on default encryption (SSE-S3)" "$E_NOW" "$E_WANT" -- s3api put-bucket-encryption --bucket "$BUCKET" --server-side-encryption-configuration '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"},"BucketKeyEnabled":true}]}'
 [[ "$(jq -r .Status <<<"$V_NOW")" == Enabled ]] && ok "Versioning on" || mutate versioning "Turn on versioning (keeps every version; nothing is ever expired by Gate A)" "$V_NOW" '{"Status":"Enabled"}' -- s3api put-bucket-versioning --bucket "$BUCKET" --versioning-configuration Status=Enabled
 
-say "A-2 Preview folder $PREFIX/: unfinished-upload cleanup, browser uploads, scan-tag protections"
-L_NEW=$(jq -c --argjson o "$OUR_LC" '. as $d | {Rules: ($d.Rules + [$o[] | select(. as $x | ($d.Rules|index([$x]))|not)])}' <<<"$L_NOW")
-[[ "$(canon "$L_NEW")" == "$(canon "$L_NOW")" ]] && ok "Lifecycle rule in place" || \
-  mutate lifecycle "Lifecycle: abort unfinished uploads in $PREFIX/ after 1 day (no file or version is ever expired). Keeps $(jq '.Rules|length' <<<"$L_NOW") existing rule(s)" \
-    "$L_NOW" "$L_NEW" -- s3api put-bucket-lifecycle-configuration --bucket "$BUCKET" --lifecycle-configuration "$L_NEW"
+say "A-2 Preview folder $PREFIX/: browser uploads (CORS) and scan-tag protections (bucket policy)"
+ok "Lifecycle configuration: not written by Gate A (existing rules kept exactly as they are)"
 C_NEW=$(jq -c --argjson o "$OUR_CORS" '. as $d | {CORSRules: ($d.CORSRules + [$o[] | select(. as $x | ($d.CORSRules|index([$x]))|not)])}' <<<"$C_NOW")
 [[ "$(canon "$C_NEW")" == "$(canon "$C_NOW")" ]] && ok "CORS rule in place" || \
   mutate cors "CORS: uploads (PUT) from this project's Preview addresses only. Keeps $(jq '.CORSRules|length' <<<"$C_NOW") existing rule(s)" \
@@ -788,12 +826,13 @@ rd '' cloudformation validate-template --template-body "file://$TEMPLATE" >/dev/
 PARAMS=(BucketName="$BUCKET" TableName="$TABLE" VercelTeamSlug="$TEAM" VercelProjectName="$PROJECT" VercelEnvironment=preview KeyPrefix="$PREFIX"
         CreateOidcProvider="$CREATE_OIDC" ExistingOidcProviderArn="$OIDC_PARAM" CreateBudget="$CREATE_BUDGET" BudgetEmail=cris@ricartidrywall.ca)
 if [[ "$MODE" == apply ]]; then
+  [[ "$(canon "$(cur stack)")" == "$(canon "$STK")" ]] || die "Stack $STACK changed after this run read it. Nothing was deployed. Run plan again."
   SID="apply-$STAMP-stack"; jw intent "$SID" stack "$STK" '{"StackStatus":"CREATE_COMPLETE"}'
   todo "Create/update stack (2-5 minutes)"
   if ! aws cloudformation deploy --stack-name "$STACK" --template-file "$TEMPLATE" --capabilities CAPABILITY_NAMED_IAM \
        --no-fail-on-empty-changeset --parameter-overrides "${PARAMS[@]}" --tags "${TAGS[@]}" 2>"$ERRF"; then
     NOWS=$(cur stack); jw failed "$SID" stack "$STK" "$NOWS" "$(jq -r '.StackId // empty' <<<"$NOWS")"
-    rd 'ValidationError' cloudformation describe-stack-events --stack-name "$STACK" | jq -r '.StackEvents[]? | select(.ResourceStatus|test("FAILED")) | "    \(.LogicalResourceId): \(.ResourceStatusReason)"' | head -6
+    rd 'ValidationError~does not exist' cloudformation describe-stack-events --stack-name "$STACK" | jq -r '.StackEvents[]? | select(.ResourceStatus|test("FAILED")) | "    \(.LogicalResourceId): \(.ResourceStatusReason)"' | head -6
     die "Stack failed and AWS rolled it back. It is NOT deleted automatically. $(head -c 300 "$ERRF")"
   fi
   NOWS=$(cur stack); jw done "$SID" stack "$STK" '{"StackStatus":"CREATE_COMPLETE"}'
@@ -815,15 +854,15 @@ else
     mutate logbucket "Create private log bucket $LOGBUCKET" null '{"exists":true}' -- s3api create-bucket --bucket "$LOGBUCKET" --create-bucket-configuration LocationConstraint="$REGION"
   fi
   LPAB='{"BlockPublicAcls":true,"IgnorePublicAcls":true,"BlockPublicPolicy":true,"RestrictPublicBuckets":true}'
-  has "$(cur logbucket-pab)" "$LPAB" && ok "Log bucket: public access blocked" || mutate logbucket-pab "Log bucket: block public access" null "$LPAB" -- s3api put-public-access-block --bucket "$LOGBUCKET" --public-access-block-configuration "$LPAB"
+  has "$(cur logbucket-pab)" "$LPAB" && ok "Log bucket: public access blocked" || mutate logbucket-pab "Log bucket: block public access" "$(cur logbucket-pab)" "$LPAB" -- s3api put-public-access-block --bucket "$LOGBUCKET" --public-access-block-configuration "$LPAB"
   LLC='{"Rules":[{"ID":"ricarti-logs-365-days","Status":"Enabled","Filter":{"Prefix":""},"Expiration":{"Days":365},"AbortIncompleteMultipartUpload":{"DaysAfterInitiation":1}}]}'
-  has "$(cur logbucket-lifecycle)" "$LLC" && ok "Log bucket: 365-day retention" || mutate logbucket-lifecycle "Log bucket: keep audit logs 365 days (this bucket holds only logs)" null "$LLC" -- s3api put-bucket-lifecycle-configuration --bucket "$LOGBUCKET" --lifecycle-configuration "$LLC"
+  has "$(cur logbucket-lifecycle)" "$LLC" && ok "Log bucket: 365-day retention" || mutate logbucket-lifecycle "Log bucket: keep audit logs 365 days (this bucket holds only logs)" "$(cur logbucket-lifecycle)" "$LLC" -- s3api put-bucket-lifecycle-configuration --bucket "$LOGBUCKET" --lifecycle-configuration "$LLC"
   TRAIL_ARN="arn:aws:cloudtrail:${REGION}:${ACCOUNT}:trail/${TRAIL}"
   LOGPOL=$(jq -nc --arg b "$LOGBUCKET" --arg a "$ACCOUNT" --arg t "$TRAIL_ARN" '{Version:"2012-10-17",Statement:[
     {Sid:"CloudTrailAclCheck",Effect:"Allow",Principal:{Service:"cloudtrail.amazonaws.com"},Action:"s3:GetBucketAcl",Resource:"arn:aws:s3:::\($b)",Condition:{StringEquals:{"aws:SourceArn":$t}}},
     {Sid:"CloudTrailWrite",Effect:"Allow",Principal:{Service:"cloudtrail.amazonaws.com"},Action:"s3:PutObject",Resource:"arn:aws:s3:::\($b)/AWSLogs/\($a)/*",Condition:{StringEquals:{"aws:SourceArn":$t,"s3:x-amz-acl":"bucket-owner-full-control"}}},
     {Sid:"DenyInsecureTransport",Effect:"Deny",Principal:"*",Action:"s3:*",Resource:["arn:aws:s3:::\($b)","arn:aws:s3:::\($b)/*"],Condition:{Bool:{"aws:SecureTransport":"false"}}}]}')
-  has "$(cur logbucket-policy)" "$LOGPOL" && ok "Log bucket policy in place" || mutate logbucket-policy "Log bucket policy: only this trail may write; TLS only" null "$LOGPOL" -- s3api put-bucket-policy --bucket "$LOGBUCKET" --policy "$LOGPOL"
+  has "$(cur logbucket-policy)" "$LOGPOL" && ok "Log bucket policy in place" || mutate logbucket-policy "Log bucket policy: only this trail may write; TLS only" "$(cur logbucket-policy)" "$LOGPOL" -- s3api put-bucket-policy --bucket "$LOGBUCKET" --policy "$LOGPOL"
   [[ "$(cur trail)" != null ]] && ok "Trail $TRAIL exists" || mutate trail "Create multi-region trail $TRAIL (management events, log-file validation)" null '{"IsMultiRegionTrail":true}' -- \
     cloudtrail create-trail --name "$TRAIL" --s3-bucket-name "$LOGBUCKET" --is-multi-region-trail --include-global-service-events --enable-log-file-validation \
     --tags-list Key=Company,Value=RicartiDrywall Key=Project,Value=DigitalTransformation

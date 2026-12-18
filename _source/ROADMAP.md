@@ -339,7 +339,7 @@ Redirects go in `vercel.json` (`redirects`, permanent) at launch only, with owne
   existing single-key table via RD_DDB_KEY=enquiryId), api/cron/notify-retry.js (Vercel Cron every 10 min, CRON_SECRET).
 - Store off = production behaviour unchanged. Store failure = automatic fallback to email-only.
 - Tests: node --test tests/*.test.js (no AWS needed). Infrastructure: infra/aws/website-uploads.yaml (OIDC role, GuardDuty
-  plan on pending/, budget USD 5/10/20) and infra/aws/bucket-lifecycle.json; deployed only after Gate A approval.
+  plan on pending/, budget USD 5/10/20) ; Gate A script infra/aws/ricarti-gate-a.sh (never writes the bucket lifecycle; existing rules kept). Deployed only after approval.
 - Env (per Vercel environment): RD_UPLOADS_ENABLED, RD_S3_BUCKET, RD_DDB_TABLE, RD_DDB_KEY, AWS_ROLE_ARN, AWS_REGION,
   RD_UPLOAD_SESSION_SECRET (>= 32 chars, Sensitive), CRON_SECRET.
 - Still to build: estimate-page upload client for multipart/resume, owner portal (Microsoft 365), privacy texts.
