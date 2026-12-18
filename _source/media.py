@@ -30,6 +30,8 @@ PHOTOS = {
  'arch-groin-vault': ('05_IMG_2823', 'Groin-vault ceiling meeting arched windows.', '50% 40%'),
  'arch-sunburst': ('04_IMG_3013', 'Sunburst ceiling medallion, taped.', '50% 30%'),
  'arch-curved-stair': ('05_IMG_9789', 'Curved wall following a staircase.', '50% 45%'),
+ 'arch-niche-wall': ('R05_2025-08-07_9_50_15', 'Feature wall of arched niches and shelves, finished smooth.', '50% 35%'),
+ 'arch-tiered-ceiling': ('R05_2025-12-15_9_59_47', 'Tiered oval ceiling with layered rings, finished in drywall.', '50% 45%'),
  'arch-curve-measure': ('05_IMG_8684', 'Checking a curved detail with a tape measure.', '50% 45%'),
  # Glen Park Project (owner photos 9 Dec 2026; see add_glen.py)
  'glen-stair-guard': ('G12_IMG_0404', 'Curved guard walls around the stair opening, under the raked soffit.', '50% 50%'),
