@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =====================================================================================================
-#  RICARTI DRYWALL — GATE A v3.3: isolated Preview for website document uploads
+#  RICARTI DRYWALL — GATE A v3.4: isolated Preview for website document uploads
 #  AWS CloudShell, Canada (Central) ca-central-1, signed in with AdministratorAccess.
 #
 #    bash ricarti-gate-a.sh d1-check    read-only: proves what ClaudeReadOnlyAudit can and cannot do (IAM simulator)
@@ -456,7 +456,9 @@ if [[ "$MODE" == verify ]]; then
       . != null and .Status == "ACTIVE" and .ProtectedResource.S3Bucket.BucketName == $b and .ProtectedResource.S3Bucket.ObjectPrefixes == [$p]
       and .Actions.Tagging.Status == "ENABLED" and .Role == $r' <<<"${MP:-null}")"
   BN=$(rd 'NotFoundException' budgets describe-notifications-for-budget --account-id "$ACCOUNT" --budget-name "$BUDGET")
-  chk "Budget alerts at 5, 10, 20 actual and 20 forecast" "$(jq -r '. != null and ([.Notifications[] | "\(.NotificationType):\(.Threshold)"] | sort) == ["ACTUAL:10","ACTUAL:20","ACTUAL:5","FORECASTED:20"]' <<<"${BN:-null}")"
+  # AWS returns thresholds as decimals (5.0); compare as numbers, not text
+  chk "Budget alerts at 5, 10, 20 actual and 20 forecast" "$(jq -r '. != null and ([.Notifications[] | [.NotificationType, (.Threshold|tonumber), .ComparisonOperator, (.ThresholdType // "PERCENTAGE")]] | sort)
+      == [["ACTUAL",5,"GREATER_THAN","ABSOLUTE_VALUE"],["ACTUAL",10,"GREATER_THAN","ABSOLUTE_VALUE"],["ACTUAL",20,"GREATER_THAN","ABSOLUTE_VALUE"],["FORECASTED",20,"GREATER_THAN","ABSOLUTE_VALUE"]]' <<<"${BN:-null}")"
   chk "Audit trail logging (multi-region)" "$(jq -r '.IsLogging' <<<"$(cur trail-logging)")"
   chk "Access Analyzer active" "$(jq -r '[.analyzers[] | select(.status=="ACTIVE")] | length > 0' <<<"$ANALYZERS")"
   bucket_safety || chk "Existing bucket-wide settings safe for Preview" false

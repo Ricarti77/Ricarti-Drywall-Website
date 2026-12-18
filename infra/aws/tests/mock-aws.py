@@ -199,7 +199,7 @@ if svc=='budgets':
         out({"Budget":{}})
     if op=='describe-notifications-for-budget':
         if not S.get('stack'): err('NotFoundException')
-        out({"Notifications":[{"NotificationType":"ACTUAL","Threshold":5},{"NotificationType":"ACTUAL","Threshold":10},{"NotificationType":"ACTUAL","Threshold":20},{"NotificationType":"FORECASTED","Threshold":20}]})
+        print('{"Notifications":[' + ','.join('{"NotificationType":"%s","ComparisonOperator":"GREATER_THAN","Threshold":%s,"ThresholdType":"ABSOLUTE_VALUE","NotificationState":"OK"}' % (t, v) for t, v in (("ACTUAL","5.0"),("ACTUAL","10.0"),("ACTUAL","20.0"),("FORECASTED","20.0"))) + ']}'); sys.exit(0)   # AWS returns decimals
 if svc=='guardduty':
     if op=='list-malware-protection-plans': out({"MalwareProtectionPlans":[{"MalwareProtectionPlanId":"plan1"}] if S.get('stack') else []})
     if op=='get-malware-protection-plan': out({"Status":"ACTIVE","Role":"arn:aws:iam::137806983223:role/ricarti-guardduty-s3-malware-scan","ProtectedResource":{"S3Bucket":{"BucketName":"ricarti-private-documents-137806983223-ca-central-1-an","ObjectPrefixes":["preview/"]}},"Actions":{"Tagging":{"Status":"ENABLED"}}})
