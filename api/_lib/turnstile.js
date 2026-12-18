@@ -47,7 +47,7 @@ function seen(h, ref) {
   return v && v.ref !== ref;
 }
 
-export async function verifyTurnstile(token, ip, fetchImpl = fetch, ref = '') {
+export async function verifyTurnstile(token, ip, fetchImpl = fetch, ref = '', action = ACTION) {
   if (!turnstileOn()) return isProd() ? { result: 'misconfigured', code: 'no-secret' } : { result: 'off' };
   if (!token || typeof token !== 'string' || token.length > 2048) return { result: 'fail', code: 'missing' };
   const h = hash(token);
@@ -66,7 +66,7 @@ export async function verifyTurnstile(token, ip, fetchImpl = fetch, ref = '') {
   } finally { clearTimeout(t); }
   if (!j || j.success !== true) return { result: 'fail', code: ((j && j['error-codes']) || ['rejected']).join('|').slice(0, 60) };
   if (!hostAllowed(j.hostname)) return { result: 'fail', code: 'hostname:' + String(j.hostname || '').slice(0, 60) };
-  if (j.action !== ACTION) return { result: 'fail', code: 'action' };
+  if (j.action !== action) return { result: 'fail', code: 'action' };
   used.set(h, { ref, t: Date.now() });
   return { result: 'pass' };
 }

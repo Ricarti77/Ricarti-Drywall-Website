@@ -13,7 +13,8 @@ import { record, dispatch } from './_lib/crm.js';
 import { configured as graphConfigured } from './_lib/graph.js';
 import { configured as resendConfigured } from './_lib/resend.js';
 import { verifyTurnstile } from './_lib/turnstile.js';
-import { getStore, recordEnquiry, markNotified, files as storedFiles } from './_lib/store.js';
+import { getStore, recordEnquiry, markNotified, listEnquiry, files as storedFiles } from './_lib/store.js';
+import { portalEnabled, portalBase } from './_lib/owner.js';
 import { provider, sendOffice, sendAck } from './_lib/notify.js';
 
 const switchedOff = () => String(process.env.RD_ENQUIRY_ENABLED || '').trim().toLowerCase() === 'false';
@@ -77,7 +78,8 @@ export default async function handler(req, res, deps = {}) {
     } catch (e) { log({ ref: data.id, event: 'store-error', step: 'files', code: e && e.name }); store = null; }
   }
 
-  const rec = record(data, { channel: mailer === 'graph' ? 'microsoft-graph' : 'resend', stored: !!store });
+  const portal = store && portalEnabled() ? portalBase(req) : '';     // base address for the VIEW PROJECT FILES button
+  const rec = record(data, { channel: mailer === 'graph' ? 'microsoft-graph' : 'resend', stored: !!store, ...(portal ? { portal } : {}) });
 
   // Durable record BEFORE any email.
   if (store) {
@@ -86,6 +88,7 @@ export default async function handler(req, res, deps = {}) {
       if (!r.fresh) { log({ ref: data.id, event: 'duplicate', stored: r.existing && r.existing.status }); return reply(res, 200, 'accepted', data.id, 'duplicate'); }
       // Submitted: remove the 24-hour draft expiry from every attached file row, so TTL can never delete them.
       for (const f of await storedFiles(store, data.id)) if (f.expiresAt !== undefined && f.status !== 'removed') await store.update(f.pk, f.sk, { expiresAt: undefined, submittedAt: new Date().toISOString() });
+      try { await listEnquiry(store, data.id); } catch (e) { log({ ref: data.id, event: 'store-error', step: 'list', code: e && e.name }); }
     } catch (e) { log({ ref: data.id, event: 'store-error', step: 'record', code: e && e.name }); store = null; }
   }
 

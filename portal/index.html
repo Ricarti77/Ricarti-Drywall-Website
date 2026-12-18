@@ -2,71 +2,208 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Owner portal · Ricarti Drywall</title>
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Project files · Ricarti Drywall</title>
+<link href="/assets/fonts/cormorant-garamond.woff" rel="preload" as="font" type="font/woff" crossorigin>
+<link href="/assets/fonts/archivo.woff" rel="preload" as="font" type="font/woff" crossorigin>
 <style>
-:root{--ink:#1E1D1B;--bronze:#A8865A;--paper:#F7F5F1;--line:#E3DED5;--ok:#2F6B3F;--warn:#8A5A12;--bad:#9B2C2C}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
-header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
-header b{letter-spacing:.04em}header span{color:var(--bronze);font-size:13px}
-main{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:20px}
-@media (max-width:760px){main{grid-template-columns:1fr}}
-.banner{grid-column:1/-1;background:#FFF7E6;border:1px solid #F0D9A8;padding:10px 14px;border-radius:6px;font-size:14px}
-ul{list-style:none;margin:0;padding:0}li button{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
-li button[aria-current=true]{border-color:var(--bronze);box-shadow:0 0 0 2px rgba(168,134,90,.25)}
-.ref{font-weight:600}.muted{color:#6B675F;font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid currentColor;margin-left:6px}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
-section{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;min-height:200px;min-width:0;overflow-x:auto}
-main>div{min-width:0}td{overflow-wrap:anywhere}
-table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
-a.dl{color:var(--ink);font-weight:600}h2{margin:0 0 4px;font-size:20px}
+@font-face{font-family:'Cormorant Garamond';src:url(/assets/fonts/cormorant-garamond.woff) format('woff');font-weight:300 500;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/archivo.woff) format('woff');font-weight:400 600;font-display:swap}
+:root{--plaster:#F1EDE6;--paper:#FBF9F5;--hair:#D8D1C5;--ink:#161616;--muted:#5A554E;--stone:#8F8A82;--bronze:#A8865A;--graphite:#1E1D1B;--line-d:#33312E;
+  --ok:#2F6B3F;--warn:#8A5A12;--bad:#9B2C2C;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:Archivo,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.55 var(--sans);color:var(--ink);background:var(--plaster);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+header{background:var(--graphite);color:#fff;border-bottom:1px solid var(--bronze)}
+.bar{max-width:1180px;margin:0 auto;padding:16px clamp(16px,3vw,32px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mark{display:flex;flex-direction:column;line-height:1}.mark b{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.42em}
+.mark small{font-size:9px;letter-spacing:.62em;color:#cfc9bf;margin-top:6px}
+.who{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#cfc9bf}
+.who button{background:none;border:1px solid var(--line-d);color:#fff;padding:7px 12px;cursor:pointer;letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+.who button:hover{border-color:var(--bronze)}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);font-weight:600;margin:0 0 8px}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1}h1{font-size:clamp(30px,4vw,42px)}h2{font-size:26px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,3vw,32px) 60px}
+.card{background:var(--paper);border:1px solid var(--hair);padding:clamp(20px,3vw,32px)}
+.signin{max-width:460px;margin:clamp(20px,6vw,70px) auto}.signin p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--graphite);color:#fff;border:1px solid var(--bronze);padding:13px 22px;
+  font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn:hover{background:#000}.btn[disabled]{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--hair)}.btn.ghost:hover{border-color:var(--bronze)}
+.btn.small{padding:8px 12px;font-size:11px}
+.field{display:flex;gap:10px;margin-top:14px}.field input{flex:1;min-width:0;border:1px solid var(--hair);background:#fff;padding:12px 14px;font-size:20px;letter-spacing:.3em}
+.msg{margin-top:14px;font-size:14px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.grid{display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:24px}@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.side .open{display:flex;gap:8px;margin:0 0 16px}.side .open input{flex:1;min-width:0;border:1px solid var(--hair);background:#fff;padding:9px 10px;text-transform:uppercase}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.list button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--hair);padding:12px 4px;cursor:pointer;display:block}
+.list button:hover,.list button[aria-current=true]{background:var(--paper)}.list button[aria-current=true]{box-shadow:inset 3px 0 0 var(--bronze)}
+.ref{font-family:var(--serif);font-size:19px}.muted{color:var(--muted);font-size:13px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:18px 0 6px;padding:16px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.meta div span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}.meta div b{font-weight:400;overflow-wrap:anywhere}
+.files-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.file{background:#fff;border:1px solid var(--hair);display:flex;flex-direction:column;min-width:0}
+.thumb{aspect-ratio:4/3;background:var(--plaster);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--hair);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .ext{font-family:var(--serif);font-size:30px;letter-spacing:.2em;color:var(--stone)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.name{font-weight:600;font-size:14px;overflow-wrap:anywhere}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.note{font-size:12px;color:var(--muted);margin-top:18px}
+.empty{color:var(--muted);padding:30px 0}
 </style>
 </head>
 <body>
-<header><b>RICARTI DRYWALL · Owner portal</b><span id="mode"></span></header>
-<main>
-<p class="banner" id="banner" hidden></p>
-<div><ul id="list" aria-label="Enquiries"></ul></div>
-<section id="detail" aria-live="polite"><p class="muted">Select an enquiry.</p></section>
-</main>
+<header><div class="bar"><div class="mark"><b>RICARTI</b><small>DRYWALL</small></div><div class="who" id="who"></div></div></header>
+<main class="wrap" id="app" aria-live="polite"><p class="muted">Loading…</p></main>
 <script>
 (function () {
-  var list = document.getElementById('list'), detail = document.getElementById('detail'), banner = document.getElementById('banner');
-  var STATUS = { notified: ['Emailed to office', 'ok'], notify_pending: ['Saved — email retrying', 'warn'], received: ['Saved', 'warn'] };
-  var SCAN = { clean: ['Clean', 'ok'], pending: ['Scanning', 'warn'], 'threats-found': ['Malware — blocked', 'bad'], unsupported: ['Could not scan — blocked', 'bad'],
-               'scan-timeout': ['Scan timed out — blocked', 'bad'], failed: ['Scan failed — blocked', 'bad'], 'access_denied': ['Scan failed — blocked', 'bad'] };
+  var app = document.getElementById('app'), who = document.getElementById('who');
+  var qs = new URLSearchParams(location.search), wanted = (qs.get('ref') || '').toUpperCase();
+  var STATE = { clean: ['Cleared', 'ok'], scanning: ['Security scan in progress', 'warn'], infected: ['Malware found — deleted', 'bad'],
+    rejected: ['Wrong file type — deleted', 'bad'], 'scan-failed': ['Could not be scanned — blocked', 'bad'] };
   function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function size(b) { return b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; }
-  function badge(map, k) { var v = map[k] || [k, 'warn']; return el('span', 'badge ' + v[1], v[0]); }
-  function get(u) { return fetch(u, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
-  function show(ref, btn) {
-    [].forEach.call(list.querySelectorAll('button'), function (b) { b.setAttribute('aria-current', b === btn ? 'true' : 'false'); });
-    get('/api/portal/enquiries?ref=' + encodeURIComponent(ref)).then(function (j) {
-      var e = j.enquiry; detail.textContent = '';
-      var h = el('h2', null, e.ref); h.appendChild(badge(STATUS, e.status)); detail.appendChild(h);
-      detail.appendChild(el('p', 'muted', new Date(e.receivedAt).toLocaleString('en-CA') + ' · ' + e.customer_type + ' · ' + e.lang));
-      detail.appendChild(el('p', null, e.contact.name + (e.contact.company ? ' (' + e.contact.company + ')' : '') + ' · ' + e.contact.email + ' · ' + e.contact.phone));
-      detail.appendChild(el('p', null, e.project.location + ' · timeline: ' + e.project.timeline + ' · services: ' + e.services.join(', ')));
-      var t = el('table'), hr = el('tr'); ['#', 'File', 'Size', 'Status', ''].forEach(function (x) { hr.appendChild(el('th', null, x)); }); t.appendChild(hr);
-      e.files.forEach(function (f) {
-        var r = el('tr'); r.appendChild(el('td', null, String(f.index))); r.appendChild(el('td', null, f.name)); r.appendChild(el('td', null, size(f.size)));
-        var st = el('td'); st.appendChild(f.status === 'rejected' ? badge({ r: ['Wrong file type — deleted', 'bad'] }, 'r') : badge(SCAN, f.scan)); r.appendChild(st);
-        var d = el('td'); if (f.downloadable) { var a = el('a', 'dl', 'Download'); a.href = '#'; a.title = 'Synthetic data: no real file'; a.addEventListener('click', function (ev) { ev.preventDefault(); alertBox('Synthetic file — downloads use a 5-minute private link once Microsoft 365 sign-in is live.'); }); d.appendChild(a); } else d.appendChild(el('span', 'muted', 'Not available'));
-        r.appendChild(d); t.appendChild(r);
-      });
-      detail.appendChild(t);
-    }).catch(function () { detail.textContent = 'Could not load this enquiry.'; });
+  function size(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; }
+  function api(u, body) {
+    return fetch(u, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' }
+      : { headers: { Accept: 'application/json' }, cache: 'no-store', credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._http = r.status; return j; }); });
   }
-  function alertBox(msg) { banner.textContent = msg; banner.hidden = false; }
-  get('/api/portal/enquiries').then(function (j) {
-    document.getElementById('mode').textContent = j.mode === 'synthetic' ? 'PREVIEW · synthetic data' : '';
-    alertBox('Preview with invented sample enquiries. No customer data is shown. Microsoft 365 sign-in will protect the real portal.');
-    j.enquiries.forEach(function (e) {
-      var li = el('li'), b = el('button'); b.type = 'button';
-      b.appendChild(el('div', 'ref', e.ref)); b.firstChild.appendChild(badge(STATUS, e.status));
-      b.appendChild(el('div', null, e.name)); b.appendChild(el('div', 'muted', e.location + ' · ' + e.files + ' file(s)' + (e.attention ? ' · needs attention' : '')));
-      b.addEventListener('click', function () { show(e.ref, b); }); li.appendChild(b); list.appendChild(li);
+  function fileUrl(ref, i, mode) { return '/api/portal/file?ref=' + encodeURIComponent(ref) + '&i=' + i + '&mode=' + mode; }
+
+  // ---- sign-in ------------------------------------------------------------------------------------------------
+  function signIn(sentTo) {
+    who.textContent = '';
+    app.textContent = '';
+    var c = el('section', 'card signin');
+    c.appendChild(el('p', 'eyebrow', 'Owner portal'));
+    c.appendChild(el('h1', null, 'Project files'));
+    c.appendChild(el('p', null, 'For your security, we email a one-time sign-in code to ' + sentTo.join(', ') + '. Nobody else can receive it.'));
+    var ts = el('div'); ts.style.margin = '18px 0';
+    var send = el('button', 'btn', 'Email me a sign-in code'); send.type = 'button'; send.disabled = true;
+    var msg = el('p', 'msg');
+    c.appendChild(ts); c.appendChild(send); c.appendChild(msg);
+    var form = el('form'); form.hidden = true;
+    var f = el('div', 'field'), inp = el('input'); inp.inputMode = 'numeric'; inp.autocomplete = 'one-time-code'; inp.maxLength = 6; inp.placeholder = '••••••'; inp.setAttribute('aria-label', 'Sign-in code');
+    var go = el('button', 'btn', 'Sign in'); go.type = 'submit'; f.appendChild(inp); f.appendChild(go); form.appendChild(f); c.appendChild(form);
+    app.appendChild(c);
+    var token = '';
+    function renderTs() {
+      if (!window.turnstile) return setTimeout(renderTs, 200);
+      window.turnstile.render(ts, { sitekey: '0x4AAAAAAGezJnLCIhHt3IPu', action: 'portal', appearance: 'interaction-only',
+        callback: function (t) { token = t; send.disabled = false; }, 'expired-callback': function () { token = ''; send.disabled = true; } });
+    }
+    var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; document.head.appendChild(s); renderTs();
+    send.addEventListener('click', function () {
+      send.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
+      api('/api/portal/auth', { action: 'request', turnstile: token }).then(function (j) {
+        try { window.turnstile.reset(ts); } catch (e) {}
+        if (j.sent) { msg.className = 'msg ok'; msg.textContent = 'Code sent to ' + j.sentTo.join(', ') + '. It expires in 10 minutes.'; form.hidden = false; inp.focus(); send.textContent = 'Send a new code'; }
+        else { msg.className = 'msg bad'; msg.textContent = j.error === 'wait' ? 'A code was just sent. Please wait a minute before asking again.' : j.error === 'daily-limit' ? 'Too many codes today. Try again tomorrow.' : 'The code could not be sent. Please try again.'; }
+      });
     });
-  }).catch(function () { alertBox('The owner portal is not available here.'); });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault(); go.disabled = true;
+      api('/api/portal/auth', { action: 'verify', code: inp.value }).then(function (j) {
+        go.disabled = false;
+        if (j.signedIn) return start();
+        msg.className = 'msg bad'; msg.textContent = j.error === 'wrong' ? 'That code is not correct. ' + j.triesLeft + ' attempt(s) left.' : 'This code has expired. Please ask for a new one.';
+      });
+    });
+  }
+
+  // ---- signed in ----------------------------------------------------------------------------------------------
+  function shell() {
+    who.textContent = '';
+    who.appendChild(el('span', null, 'Owner portal'));
+    var out = el('button', null, 'Sign out'); out.type = 'button';
+    out.addEventListener('click', function () { api('/api/portal/auth', { action: 'logout' }).then(function () { location.href = '/portal'; }); });
+    who.appendChild(out);
+    app.textContent = '';
+    var g = el('div', 'grid'), side = el('aside', 'side'), detail = el('section', 'card'); detail.id = 'detail';
+    side.appendChild(el('p', 'eyebrow', 'Enquiries'));
+    var open = el('form', 'open'), refIn = el('input'); refIn.placeholder = 'RD-261218-ABCDE'; refIn.setAttribute('aria-label', 'Open an enquiry by reference');
+    var ob = el('button', 'btn small ghost', 'Open'); ob.type = 'submit'; open.appendChild(refIn); open.appendChild(ob); side.appendChild(open);
+    open.addEventListener('submit', function (ev) { ev.preventDefault(); show(refIn.value.trim().toUpperCase()); });
+    var list = el('ul', 'list'); side.appendChild(list);
+    g.appendChild(side); g.appendChild(detail); app.appendChild(g);
+    detail.appendChild(el('p', 'empty', 'Select an enquiry, or open one by its reference.'));
+    return { list: list, detail: detail };
+  }
+  var ui;
+  function loadList(current) {
+    api('/api/portal/enquiries').then(function (j) {
+      ui.list.textContent = '';
+      (j.enquiries || []).forEach(function (e) {
+        var li = el('li'), b = el('button'); b.type = 'button'; b.dataset.ref = e.ref;
+        b.appendChild(el('div', 'ref', e.ref)); b.appendChild(el('div', null, e.name + (e.company ? ' · ' + e.company : '')));
+        b.appendChild(el('div', 'muted', (e.receivedAt ? new Date(e.receivedAt).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' }) : '') + (e.location ? ' · ' + e.location : '')));
+        b.setAttribute('aria-current', e.ref === current ? 'true' : 'false');
+        b.addEventListener('click', function () { show(e.ref); }); li.appendChild(b); ui.list.appendChild(li);
+      });
+      if (!ui.list.children.length) ui.list.appendChild(el('li', 'muted', 'New enquiries appear here. Older ones open by reference.'));
+    });
+  }
+  function show(ref) {
+    if (!/^RD-\d{6}-[A-Z2-9]{5}$/.test(ref)) { ui.detail.textContent = ''; ui.detail.appendChild(el('p', 'msg bad', 'That is not a valid reference.')); return; }
+    history.replaceState(null, '', '/portal?ref=' + ref);
+    [].forEach.call(ui.list.querySelectorAll('button'), function (b) { b.setAttribute('aria-current', b.dataset.ref === ref ? 'true' : 'false'); });
+    ui.detail.textContent = ''; ui.detail.appendChild(el('p', 'muted', 'Checking files…'));
+    api('/api/portal/enquiries?ref=' + encodeURIComponent(ref)).then(function (j) {
+      if (j._http === 401) return start();
+      var d = ui.detail; d.textContent = '';
+      if (!j.enquiry) { d.appendChild(el('p', 'msg bad', 'Enquiry ' + ref + ' was not found.')); return; }
+      var e = j.enquiry;
+      d.appendChild(el('p', 'eyebrow', (e.customer_type === 'builder' ? 'Builder enquiry' : 'Homeowner enquiry')));
+      d.appendChild(el('h2', null, e.ref));
+      var m = el('div', 'meta');
+      [['Customer', e.contact.name + (e.contact.company ? ' — ' + e.contact.company : '')], ['Email', e.contact.email], ['Phone', e.contact.phone || '—'],
+       ['Location', e.location || '—'], ['Received', e.receivedAt ? new Date(e.receivedAt).toLocaleString('en-CA') : '—']].forEach(function (p) {
+        var x = el('div'); x.appendChild(el('span', null, p[0])); x.appendChild(el('b', null, p[1])); m.appendChild(x); });
+      d.appendChild(m);
+      var head = el('div', 'files-head'), ht = el('div');
+      ht.appendChild(el('p', 'eyebrow', 'Project files'));
+      var cleared = e.files.filter(function (f) { return f.downloadable; }), waiting = e.files.some(function (f) { return f.state === 'scanning'; });
+      ht.appendChild(el('p', 'muted', e.files.length + ' file(s) · ' + cleared.length + ' cleared' + (waiting ? ' · security scan in progress' : '')));
+      head.appendChild(ht);
+      var acts = el('div', 'row');
+      if (waiting) { var rf = el('button', 'btn small ghost', 'Refresh status'); rf.type = 'button'; rf.addEventListener('click', function () { show(ref); }); acts.appendChild(rf); }
+      if (cleared.length > 1) {
+        var all = el('button', 'btn small', 'Download all cleared (' + cleared.length + ')'); all.type = 'button';
+        all.addEventListener('click', function () { all.disabled = true; cleared.forEach(function (f, k) { setTimeout(function () {
+          var a = el('a'); a.href = fileUrl(e.ref, f.index, 'download'); a.download = ''; document.body.appendChild(a); a.click(); a.remove();
+          if (k === cleared.length - 1) all.disabled = false; }, k * 1200); }); });
+        acts.appendChild(all);
+      }
+      head.appendChild(acts); d.appendChild(head);
+      var grid = el('div', 'files');
+      if (!e.files.length) grid.appendChild(el('p', 'empty', 'No files were attached to this enquiry.'));
+      e.files.forEach(function (f) {
+        var card = el('article', 'file'), th = el('div', 'thumb');
+        if (f.downloadable && /^(jpg|jpeg|png)$/.test(f.ext)) { var img = el('img'); img.loading = 'lazy'; img.alt = f.name; img.src = fileUrl(e.ref, f.index, 'view'); th.appendChild(img); }
+        else th.appendChild(el('span', 'ext', (f.ext || '').toUpperCase()));
+        card.appendChild(th);
+        var b = el('div', 'body'); b.appendChild(el('div', 'name', f.name)); b.appendChild(el('div', 'muted', size(f.size)));
+        var st = STATE[f.state] || [f.state, 'warn']; b.appendChild(el('span', 'badge ' + st[1], st[0]));
+        var row = el('div', 'row');
+        if (f.preview) { var v = el('a', 'btn small ghost', 'Preview'); v.href = fileUrl(e.ref, f.index, 'view'); v.target = '_blank'; v.rel = 'noopener noreferrer'; row.appendChild(v); }
+        if (f.downloadable) { var dl = el('a', 'btn small', 'Download'); dl.href = fileUrl(e.ref, f.index, 'download'); row.appendChild(dl); }
+        b.appendChild(row); card.appendChild(b); grid.appendChild(card);
+      });
+      d.appendChild(grid);
+      d.appendChild(el('p', 'note', 'Every file is scanned for malware by Amazon GuardDuty and its content checked before it can be opened. Links open for 5 minutes and work only while you are signed in.'));
+      loadList(e.ref);
+    });
+  }
+  function start() {
+    api('/api/portal/auth').then(function (j) {
+      if (j._http === 404) { app.textContent = ''; app.appendChild(el('p', 'empty', 'The owner portal is not available here.')); return; }
+      if (!j.signedIn) return signIn(j.sentTo || []);
+      ui = shell(); loadList(wanted);
+      if (wanted) show(wanted);
+    });
+  }
+  start();
 })();
 </script>
 </body>

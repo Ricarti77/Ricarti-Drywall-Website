@@ -38,7 +38,10 @@ export function memoryStore() {
     },
     async query(pk, prefix) { return [...items.values()].filter((v) => v.pk === pk && v.sk.startsWith(prefix)).map((v) => structuredClone(v)).sort((a, b) => (a.sk < b.sk ? -1 : 1)); },
     async pendingNotify(limit = 25) { return this.listIndex('NOTIFY#pending', limit); },
-    async listIndex(key, limit = 25) { return [...items.values()].filter((v) => v.gsi1pk === key).slice(0, limit).map((v) => structuredClone(v)); },
+    async listIndex(key, limit = 25, { newestFirst = false } = {}) {
+      const l = [...items.values()].filter((v) => v.gsi1pk === key).sort((a, b) => (String(a.gsi1sk) < String(b.gsi1sk) ? -1 : 1));
+      return (newestFirst ? l.reverse() : l).slice(0, limit).map((v) => structuredClone(v));
+    },
   };
 }
 
@@ -95,9 +98,10 @@ export async function dynamoStore(opts = {}) {
       return r.Items || [];
     },
     async pendingNotify(limit = 25) { return this.listIndex('NOTIFY#pending', limit); },
-    async listIndex(key, limit = 25) {      // gsi1 work lists: NOTIFY#pending (office email to retry), SCAN#pending (scan result to read)
+    // gsi1 lists: NOTIFY#pending (office email to retry), SCAN#pending (scan result to read), ENQUIRIES (owner portal)
+    async listIndex(key, limit = 25, { newestFirst = false } = {}) {
       const r = await ddb.send(new lib.QueryCommand({ TableName: table, IndexName: 'gsi1', KeyConditionExpression: 'gsi1pk = :p',
-        ExpressionAttributeValues: { ':p': key }, Limit: limit }));
+        ExpressionAttributeValues: { ':p': key }, Limit: limit, ScanIndexForward: !newestFirst }));
       return r.Items || [];
     },
   };
@@ -153,4 +157,9 @@ export async function markNotified(store, ref, outcome, code) {
     status: ok ? 'notified' : 'notify_pending', lastOutcome: outcome, lastCode: code, attempts: ((cur && cur.attempts) || 0) + 1,
     notifiedAt: ok ? new Date().toISOString() : undefined, gsi1pk: ok ? undefined : 'NOTIFY#pending', gsi1sk: ok ? undefined : new Date().toISOString(),
   });
+}
+
+// Owner-portal list entry (its own row, so the enquiry row keeps gsi1 for the email-retry list).
+export async function listEnquiry(store, ref, receivedAt) {
+  await store.put({ pk: 'LIST#' + ref, sk: 'ENQ', ref, gsi1pk: 'ENQUIRIES', gsi1sk: receivedAt || new Date().toISOString() });
 }

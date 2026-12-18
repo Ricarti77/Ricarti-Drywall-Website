@@ -109,8 +109,10 @@ export function build(rec, flags) {
   }
 
   h += sectionTitle('Drawings & attachments');
+  const filesUrl = rec.delivery && rec.delivery.portal && got.length ? rec.delivery.portal + '/portal?ref=' + encodeURIComponent(rec.id) : '';
   if (got.length) {
     h += paragraph(esc(got.length + ' file(s) received in private storage. Each file is checked for malware before it can be opened.'));
+    if (filesUrl) h += button(filesUrl, 'VIEW PROJECT FILES') + paragraph('Opens the private owner portal. Sign-in required; files open only after they pass the security checks.', { size: 12, lh: 18, color: C.stone, pad: '10px 32px 0 32px' });
     h += '<tr><td style="padding:8px 32px 0 32px">' + got.map((a) => '<p style="margin:0 0 4px 0;font-family:' + SANS + ';font-size:13px;line-height:19px;color:' + C.stone + '">' + esc(a.name) + ' &middot; ' + esc(size(a.size)) + '</p>').join('') + '</td></tr>';
   }
   if (notRec.length) {
@@ -140,7 +142,8 @@ export function build(rec, flags) {
     'REQUESTED SERVICES', ...(services.length ? services.map((s) => '- ' + s) : ['No specific service selected.']), '',
     ...(rec.project.description ? ['PROJECT DESCRIPTION', rec.project.description, ''] : []),
     'DRAWINGS & ATTACHMENTS',
-    ...(got.length ? [got.length + ' file(s) received in private storage. Each file is checked for malware before it can be opened.', ...got.map((a) => '- ' + a.name + ' (' + size(a.size) + ')')] : []),
+    ...(got.length ? [got.length + ' file(s) received in private storage. Each file is checked for malware before it can be opened.', ...got.map((a) => '- ' + a.name + ' (' + size(a.size) + ')'),
+      ...(filesUrl ? ['View project files (sign-in required): ' + filesUrl] : [])] : []),
     ...(notRec.length ? [(rec.delivery && rec.delivery.stored ? 'The customer selected ' + notRec.length + ' more file(s) that could not be uploaded:' : 'The customer selected ' + notRec.length + ' file(s), but online drawing upload is not enabled yet, so no files were received:'), ...notRec.map((a) => '- ' + a.name + ' (' + size(a.size) + ')')] : []),
     ...(!got.length && !notRec.length ? ['No drawings or files were attached.'] : []), '',
     'Reply to this email to answer the customer (' + rec.contact.email + ').',
