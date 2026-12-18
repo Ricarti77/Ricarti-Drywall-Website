@@ -72,7 +72,7 @@ export async function dynamoStore(opts = {}) {
       } catch (e) { if (isCond(e)) throw new Conflict('condition'); throw e; }
     },
     async add(pk, sk, deltas, limits) {
-      const names = {}, values = { ':zero': 0, ':exp': now() + 2 * DAY }, adds = [], conds = [];
+      const names = {}, values = { ':exp': now() + 2 * DAY }, adds = [], conds = [];
       Object.entries(deltas).forEach(([f, d], i) => {
         names['#a' + i] = f; values[':d' + i] = d; values[':m' + i] = limits[f] - d; adds.push(`#a${i} :d${i}`);
         conds.push(`(attribute_not_exists(#a${i}) OR #a${i} <= :m${i})`);
