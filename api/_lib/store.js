@@ -23,10 +23,11 @@ export function memoryStore() {
     async get(pk, sk) { const v = items.get(k(pk, sk)); return v ? structuredClone(v) : null; },
     async putNew(item) { const key = k(item.pk, item.sk); if (items.has(key)) throw new Conflict('exists'); items.set(key, structuredClone(item)); },
     async put(item) { items.set(k(item.pk, item.sk), structuredClone(item)); },
-    async update(pk, sk, fields, { expect } = {}) {
+    async update(pk, sk, fields, { expect, expectStatus } = {}) {
       const key = k(pk, sk); const cur = items.get(key);
       if (!cur) throw new Conflict('missing');
       if (expect && !expect(cur)) throw new Conflict('condition');
+      if (expectStatus && cur.status !== expectStatus) throw new Conflict('condition');
       for (const [f, v] of Object.entries(fields)) { if (v === undefined) delete cur[f]; else cur[f] = v; }
       return structuredClone(cur);
     },

@@ -44,7 +44,7 @@ test('portal sign-in: code goes only to the owner address, is single use, and se
   r = R(); await auth(req({ action: 'request', turnstile: 't', to: 'attacker@example.com' }), r, deps);
   assert.equal(r.code, 200); assert.equal(sent.length, 1); assert.deepEqual(sent[0].to, ['cris@ricartidrywall.ca'], 'recipient cannot be chosen');
   const code = /(\d{6})/.exec(sent[0].text)[1];
-  r = R(); await auth(req({ action: 'request', turnstile: 't' }), r, deps); assert.equal(r.code, 429, 'second code within 45 s refused');
+  r = R(); await auth(req({ action: 'request', turnstile: 't' }), r, deps); assert.equal(r.code, 429, 'second code in the same minute refused'); assert.equal(r.body.error, 'wait');
   r = R(); await auth(req({ action: 'verify', code: code === '000000' ? '111111' : '000000' }), r, deps); assert.equal(r.code, 401); assert.equal(r.body.triesLeft, 4);
   r = R(); await auth(req({ action: 'verify', code }), r, deps); assert.equal(r.code, 200);
   const c = r.headers['Set-Cookie']; assert.match(c, /^rd_owner=\d+\.[\w-]+\.[\w-]+; Path=\/; HttpOnly; Secure; SameSite=Lax; Max-Age=43200$/);
@@ -103,4 +103,32 @@ test('office email: VIEW PROJECT FILES button only with stored files and a porta
   assert.ok(withPortal.text.includes('View project files (sign-in required): https://ricartidrywall.ca/portal?ref=' + REF));
   assert.ok(!build(record(d, { stored: true }), {}).html.includes('VIEW PROJECT FILES'));
   assert.ok(!build(record({ ...d, attachments: [] }, { stored: true, portal: 'https://ricartidrywall.ca' }), {}).html.includes('VIEW PROJECT FILES'));
+});
+
+test('portal sign-in limits hold across server instances (shared table, concurrent requests)', async () => {
+  const store = memoryStore(); let text = '';
+  const mk = (ip) => ({ ...on, store, verifyTurnstile: async () => ({ result: 'pass' }), resendSend: async (m) => { text = m.text; return { outcome: 'accepted' }; } });
+  // Issuance: 10 different "instances" (fresh in-memory rate limiters do not matter: the counter is in the table) in one minute -> 1 code
+  const t0 = Date.parse('2026-12-19T10:00:00Z');
+  const rs = await Promise.all(Array.from({ length: 10 }, (_, k) => { const r = R(); return auth(req({ action: 'request', turnstile: 't' }, { 'x-forwarded-for': '192.0.2.' + k }), r, { ...mk(), now: t0 + k }).then(() => r.code); }));
+  assert.deepEqual(rs.filter((c) => c === 200).length, 1, 'exactly one code per minute');
+  // Daily cap: one code per minute for 12 minutes -> 10 codes, then refused
+  let ok = 1;
+  for (let m = 1; m <= 11; m++) { const r = R(); await auth(req({ action: 'request', turnstile: 't' }, { 'x-forwarded-for': '192.0.2.' + (50 + m) }), r, { ...mk(), now: t0 + m * 60000 }); if (r.code === 200) ok++; else assert.equal(r.body.error, 'daily-limit'); }
+  assert.equal(ok, 10, 'at most 10 codes a day');
+  // Attempts: 8 concurrent wrong guesses -> at most 5 counted, the rest refused as expired; then the right code is refused too
+  const code = /(\d{6})/.exec(text)[1], wrong = code === '111111' ? '222222' : '111111';
+  const now = t0 + 11 * 60000 + 1000;
+  const codes = await Promise.all(Array.from({ length: 8 }, (_, k) => { const r = R(); return auth(req({ action: 'verify', code: wrong }, { 'x-forwarded-for': '198.18.0.' + k }), r, { ...mk(), now }).then(() => r.body.error); }));
+  assert.equal(codes.filter((e) => e === 'wrong').length, 5); assert.equal(codes.filter((e) => e === 'expired').length, 3);
+  const r = R(); await auth(req({ action: 'verify', code }, { 'x-forwarded-for': '198.18.1.1' }), r, { ...mk(), now }); assert.equal(r.code, 401, 'locked after 5 attempts');
+});
+
+test('portal sign-in: a correct code works once even when sent twice at the same moment', async () => {
+  const store = memoryStore(); let text = '';
+  const deps = { ...on, store, verifyTurnstile: async () => ({ result: 'pass' }), resendSend: async (m) => { text = m.text; return { outcome: 'accepted' }; } };
+  await auth(req({ action: 'request', turnstile: 't' }, { 'x-forwarded-for': '203.0.113.60' }), R(), deps);
+  const code = /(\d{6})/.exec(text)[1];
+  const out = await Promise.all([1, 2].map((k) => { const r = R(); return auth(req({ action: 'verify', code }, { 'x-forwarded-for': '203.0.113.7' + k }), r, deps).then(() => r.code); }));
+  assert.deepEqual(out.sort(), [200, 401]);
 });

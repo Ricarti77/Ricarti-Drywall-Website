@@ -46,12 +46,15 @@ export default async function handler(req, res, deps = {}) {
     const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim();
     const ts = await (deps.verifyTurnstile || verifyTurnstile)(b.turnstile, ip, undefined, 'owner-' + Math.floor(now / 60000), 'portal');
     if (ts.result !== 'pass' && ts.result !== 'off') return json(res, ts.result === 'fail' ? 403 : 503, { error: 'captcha' });
-    const prev = await store.get(CODE_KEY.pk, CODE_KEY.sk);
-    if (prev && now - Date.parse(prev.sentAt) < 45e3) return json(res, 429, { error: 'wait', retryIn: 45 });
-    try { await store.add('AUTH#owner', 'DAY#' + new Date(now).toISOString().slice(0, 10), { n: 1 }, { n: CODES_PER_DAY }); }
+    // Issuance limits are atomic counters in the table, so they hold across every server instance:
+    // one code per minute, CODES_PER_DAY a day (conditional writes; a race cannot exceed either).
+    const day = new Date(now).toISOString().slice(0, 10), minute = new Date(now).toISOString().slice(0, 16);
+    try { await store.add('AUTH#owner', 'MIN#' + minute, { n: 1 }, { n: 1 }); }
+    catch (e) { if (e instanceof Conflict) return json(res, 429, { error: 'wait', retryIn: 60 }); throw e; }
+    try { await store.add('AUTH#owner', 'DAY#' + day, { n: 1 }, { n: CODES_PER_DAY }); }
     catch (e) { if (e instanceof Conflict) return json(res, 429, { error: 'daily-limit' }); throw e; }
     const code = newCode();
-    await store.put({ ...CODE_KEY, hash: hashCode(code), exp: now + CODE_SECONDS * 1000, tries: 0, sentAt: new Date(now).toISOString() });
+    await store.put({ ...CODE_KEY, status: 'active', hash: hashCode(code), exp: now + CODE_SECONDS * 1000, tries: 0, sentAt: new Date(now).toISOString() });
     const m = codeEmail(code);
     const r = await (deps.resendSend || resendSend)({ to: owners(), subject: m.subject, html: m.html, text: m.text, tags: [{ name: 'kind', value: 'owner-code' }] });
     ownerLog({ action: 'code-sent', outcome: r.outcome });
@@ -63,13 +66,19 @@ export default async function handler(req, res, deps = {}) {
     if (rateLimited('owner:' + clientKey(req))) return json(res, 429, { error: 'rate-limited' });
     const code = String(b.code || '').replace(/\D/g, '');
     const cur = await store.get(CODE_KEY.pk, CODE_KEY.sk);
-    if (!cur || !cur.hash || now > cur.exp || cur.tries >= CODE_TRIES) { ownerLog({ action: 'verify', outcome: 'expired' }); return json(res, 401, { error: 'expired' }); }
+    const expired = () => { ownerLog({ action: 'verify', outcome: 'expired' }); return json(res, 401, { error: 'expired' }); };
+    if (!cur || cur.status !== 'active' || !cur.hash || now > cur.exp) return expired();
+    // Every attempt is counted atomically BEFORE the code is compared, so 5 attempts is a hard limit across instances.
+    let tries;
+    try { tries = (await store.add(CODE_KEY.pk, CODE_KEY.sk, { tries: 1 }, { tries: CODE_TRIES })).tries; }
+    catch (e) { if (e instanceof Conflict) return expired(); throw e; }
     if (code.length !== 6 || hashCode(code) !== cur.hash) {
-      await store.update(CODE_KEY.pk, CODE_KEY.sk, { tries: (cur.tries || 0) + 1 });
       ownerLog({ action: 'verify', outcome: 'wrong' });
-      return json(res, 401, { error: 'wrong', triesLeft: Math.max(0, CODE_TRIES - (cur.tries || 0) - 1) });
+      return json(res, 401, { error: 'wrong', triesLeft: Math.max(0, CODE_TRIES - tries) });
     }
-    await store.update(CODE_KEY.pk, CODE_KEY.sk, { hash: undefined, usedAt: new Date(now).toISOString() });   // single use
+    // Single use: only one request can move the code from active to used (conditional write).
+    try { await store.update(CODE_KEY.pk, CODE_KEY.sk, { status: 'used', hash: undefined, usedAt: new Date(now).toISOString() }, { expectStatus: 'active' }); }
+    catch (e) { if (e instanceof Conflict) return expired(); throw e; }
     const token = issueSession(Math.floor(now / 1000));
     if (!token) return json(res, 503, { error: 'not-configured' });
     res.setHeader('Set-Cookie', sessionCookie(token));

@@ -47,10 +47,28 @@ Parameters:
     AllowedValues: ['true', 'false']
     Default: 'true'
     Description: false when the account budget already exists (one budget per account, not per environment)
+  CreateScanning:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+    Description: true only in the stack that owns the bucket's GuardDuty plan (AWS allows one plan per bucket)
+  ScanPending:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'false'
+    Description: Gate B - the same GuardDuty plan also scans the production folder pending/
+  CreateTable:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'false'
+    Description: Gate B - create the production enquiry table (kept if the stack is ever deleted)
 
 Conditions:
   MakeOidc: !Equals [!Ref CreateOidcProvider, 'true']
   MakeBudget: !Equals [!Ref CreateBudget, 'true']
+  MakeScan: !Equals [!Ref CreateScanning, 'true']
+  AlsoPending: !And [!Condition MakeScan, !Equals [!Ref ScanPending, 'true']]
+  MakeTable: !Equals [!Ref CreateTable, 'true']
 
 Resources:
   VercelOidcProvider:
@@ -98,6 +116,7 @@ Resources:
 
   MalwareScanRole:
     Type: AWS::IAM::Role
+    Condition: MakeScan
     Properties:
       RoleName: ricarti-guardduty-s3-malware-scan
       AssumeRolePolicyDocument:
@@ -123,21 +142,50 @@ Resources:
                 Resource: !Sub arn:aws:s3:::${BucketName}
               - Effect: Allow
                 Action: [s3:GetObject, s3:GetObjectVersion, s3:GetObjectTagging, s3:GetObjectVersionTagging, s3:PutObjectTagging, s3:PutObjectVersionTagging]
-                Resource: !Sub arn:aws:s3:::${BucketName}/${KeyPrefix}/*
+                Resource:
+                  - !Sub arn:aws:s3:::${BucketName}/${KeyPrefix}/*
+                  - !If [AlsoPending, !Sub 'arn:aws:s3:::${BucketName}/pending/*', !Ref AWS::NoValue]
               - Effect: Allow
                 Action: [s3:PutObject]
                 Resource: !Sub arn:aws:s3:::${BucketName}/malware-protection-resource-validation-object
 
   MalwareProtectionPlan:
     Type: AWS::GuardDuty::MalwareProtectionPlan
+    Condition: MakeScan
     Properties:
       Role: !GetAtt MalwareScanRole.Arn
       ProtectedResource:
         S3Bucket:
           BucketName: !Ref BucketName
-          ObjectPrefixes: [!Sub '${KeyPrefix}/']
+          ObjectPrefixes:                 # changing this list updates the plan in place (no interruption)
+            - !Sub '${KeyPrefix}/'
+            - !If [AlsoPending, 'pending/', !Ref AWS::NoValue]
       Actions:
         Tagging: { Status: ENABLED }    # adds GuardDutyMalwareScanStatus to every scanned object
+
+  EnquiryTable:
+    Type: AWS::DynamoDB::Table
+    Condition: MakeTable
+    DeletionPolicy: Retain                # never deleted with the stack: customer enquiries
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Ref TableName
+      BillingMode: PAY_PER_REQUEST
+      DeletionProtectionEnabled: true
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      AttributeDefinitions:
+        - { AttributeName: enquiryId, AttributeType: S }
+        - { AttributeName: gsi1pk, AttributeType: S }
+        - { AttributeName: gsi1sk, AttributeType: S }
+      KeySchema: [{ AttributeName: enquiryId, KeyType: HASH }]     # same key as the validated Preview table
+      GlobalSecondaryIndexes:
+        - IndexName: gsi1
+          KeySchema: [{ AttributeName: gsi1pk, KeyType: HASH }, { AttributeName: gsi1sk, KeyType: RANGE }]
+          Projection: { ProjectionType: ALL }
+      Tags:
+        - { Key: Company, Value: RicartiDrywall }
+        - { Key: Project, Value: DigitalTransformation }
+        - { Key: Environment, Value: !Ref VercelEnvironment }
 
   MonthlyBudget:
     Type: AWS::Budgets::Budget
@@ -164,9 +212,11 @@ Outputs:
     Description: Value for the Vercel environment variable AWS_ROLE_ARN
     Value: !GetAtt WebsiteUploadsRole.Arn
   MalwareScanRoleArn:
+    Condition: MakeScan
     Description: Role GuardDuty uses to scan uploads (the only principal allowed to tag them or read unscanned files)
     Value: !GetAtt MalwareScanRole.Arn
   MalwareProtectionPlanId:
+    Condition: MakeScan
     Value: !Ref MalwareProtectionPlan
   KeyPrefix:
     Value: !Ref KeyPrefix
