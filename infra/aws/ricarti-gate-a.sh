@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =====================================================================================================
-#  RICARTI DRYWALL — GATE A v3.2: isolated Preview for website document uploads
+#  RICARTI DRYWALL — GATE A v3.3: isolated Preview for website document uploads
 #  AWS CloudShell, Canada (Central) ca-central-1, signed in with AdministratorAccess.
 #
 #    bash ricarti-gate-a.sh d1-check    read-only: proves what ClaudeReadOnlyAudit can and cannot do (IAM simulator)
@@ -94,9 +94,14 @@ wr() {
   exit 3
 }
 # AWS returns IAM/S3 policy JSON normalized: a one-item list such as ["x"] may come back as "x". All comparisons use NJ.
-NJ='def nj: walk(if type=="array" and length==1 then .[0] else . end); nj'
+NJ='def nj: walk(if type=="array" and length==1 and (.[0]|type) != "object" then .[0] else . end); nj'
 canon() { jq -cS "$NJ" 2>/dev/null <<<"${1:-null}" || echo "\"unparseable-$RANDOM$RANDOM\""; }   # never equal to anything
-has()   { jq -e --argjson n "${2:-null}" "($NJ) as \$c | (\$n | $NJ) as \$w | \$c | contains(\$w)" <<<"${1:-null}" >/dev/null 2>&1; }   # $1 contains $2 (recursive subset)
+# has CURRENT EXPECTED: every expected element is present with EXACTLY equal values (no substring matching), after
+#   AWS normalization on both sides. Extra statements/rules added by others are allowed; any changed value is a mismatch.
+SUBSET='def sub($w): if ($w|type)=="object" then (. as $c | type=="object" and ([$w|to_entries[] | . as $e | ($c|has($e.key)) and ($c[$e.key] | sub($e.value))] | all))
+                elif ($w|type)=="array" then (. as $c | type=="array" and ([$w[] | . as $x | any($c[]; sub($x))] | all))
+                else . == $w end;'
+has()   { jq -e --argjson n "${2:-null}" "$SUBSET ($NJ) as \$c | (\$n | $NJ) as \$w | \$c | sub(\$w)" <<<"${1:-null}" >/dev/null 2>&1; }
 SEQ=$( [[ -f "$JOURNAL" ]] && wc -l <"$JOURNAL" | tr -d ' ' || echo 0 )
 jw() {  # jw PHASE ID TARGET BEFORE AFTER [IDENT] [MODE]   append one journal line (fsync'd)
   SEQ=$((SEQ+1))
@@ -520,7 +525,7 @@ if [[ "$MODE" == rollback ]]; then
   KEPT=0; keep() { warn "KEPT: $1"; KEPT=$((KEPT+1)); }
   minus_added() {   # entries of $1 that Gate A added (in $3 but not in $2); compared in AWS-normalized form, originals returned
     local b a; b=$(jq -c "[.[] | $NJ]" <<<"${2:-[]}"); a=$(jq -c "[.[] | $NJ]" <<<"${3:-[]}")
-    jq -c --argjson b "$b" --argjson a "$a" "def nj: walk(if type==\"array\" and length==1 then .[0] else . end);
+    jq -c --argjson b "$b" --argjson a "$a" "def nj: walk(if type==\"array\" and length==1 and (.[0]|type) != \"object\" then .[0] else . end);
       ([\$a[] | select(. as \$x | (\$b | index([\$x])) | not)]) as \$added | [.[] | select((nj) as \$x | (\$added | index([\$x])) | not)]" <<<"$1"; }
   while IFS= read -r e; do
     T=$(jq -r .target <<<"$e"); BEF=$(jq -c .before <<<"$e"); AFT=$(jq -c .after <<<"$e"); IDN=$(jq -r .ident <<<"$e")

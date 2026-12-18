@@ -109,6 +109,11 @@ run verify
 t "  ... verify passes" has "Gate A verified."
 run rollback 'ROLLBACK\n'
 t "  ... rollback removes only Gate A statements from the normalized policy" eq "$(st '[.buckets["'"$BKT"'"].pol | (.Statement | if type=="array" then .[] else . end) | .Sid]')" '["CrisExisting"]'
+fresh; OUT=$(printf 'APPLY\nKEEP\n' | bash "$V31" apply 2>&1)
+jq --arg b "$BKT" '(.buckets[$b].pol.Statement[] | select(.Sid=="RicartiGateAPreviewNoScanTagOnWrite") | .Condition."ForAnyValue:StringEquals"."s3:RequestObjectTagKeys") = "OtherTag"' "$MOCKSTATE" >"$MOCKSTATE.n" && mv "$MOCKSTATE.n" "$MOCKSTATE"
+run plan
+t "genuine difference in a Gate A statement is NOT masked: reconciliation stops" has "policy is neither its previous nor its intended value"
+t "  ... exit non-zero, nothing written" rc 1
 rm -f "$V31"
 fi
 
